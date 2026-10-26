@@ -14,8 +14,21 @@ from pydantic import BaseModel, Field
 from planfix.model.actions import ToolCall
 
 
+def _tool_first_as_enum(schema: dict) -> None:
+    """Emit `tool` as a one-value enum, listed first.
+
+    The SDK's schema transform drops `const` (pydantic's form for a one-value Literal), so
+    every step variant looked identical to the API grammar and the model could label a
+    step with one tool and fill in another tool's arguments. `enum` survives the transform.
+    """
+    props = schema["properties"]
+    tool = {"type": "string", "enum": [props.pop("tool")["const"]]}
+    schema["properties"] = {"tool": tool, **props}
+    schema["required"] = ["tool", *(r for r in schema["required"] if r != "tool")]
+
+
 class _Call(BaseModel):
-    model_config = {"extra": "forbid"}
+    model_config = {"extra": "forbid", "json_schema_extra": _tool_first_as_enum}
 
     def to_tool_call(self) -> ToolCall:
         return ToolCall(self.tool, self.model_dump(exclude={"tool"}))

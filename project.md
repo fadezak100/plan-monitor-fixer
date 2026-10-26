@@ -203,17 +203,28 @@ If behind, cut in this order: (1) self-critique baseline, (2) tasks 50 → 40,
 Done:
 - Repo, uv/Python 3.12, tau2 v2.0.0 submodule (Retail imports, 114 tasks).
 - Formal model (7 write tools), rules R1–R5 + WF, `simulate()` with per-step read/write sets.
-- 54 tests: per-rule unit tests; gold plans agree with tau2 (same end state); split
+- 55 tests: per-rule unit tests; gold plans agree with tau2 (same end state); split
   one-shot plans rejected by both at the same step; documented differences tested.
 - `data/candidates.csv`: 98 usable tasks (excl. 4, 5, 7, 64, 105, human transfers), 23 with
   R2 interaction potential. Model accepts all 98 gold plans.
 - 15 draft tasks in `data/tasks/` (10 interacting, 5 simple). **All still `draft`.**
 - Plan schema (structured outputs), LLM client with token/request logging, planner prompt,
-  `scripts/plan_one.py` smoke test (offline-tested with a fake client).
+  `scripts/plan_one.py` smoke test.
+- **Live dry run (Oct 26):** one planning call per draft task with `claude-opus-5-5`, effort
+  `medium`. All 15 plans were well-formed and rule-compliant (checker and tau2 agree);
+  13/15 met their goal. Calls used about 2–17k input tokens, 50–560 output tokens, and
+  the 5.4k-token system prompt was cached.
+  - Bug found and fixed: the SDK's schema transform dropped the `tool` const, so step
+    variants were indistinguishable to the grammar and address steps came back with
+    another tool's arguments. `tool` is now a one-value enum, listed first; the LLM wrapper
+    validates after logging, so invalid outputs raise `InvalidOutputError` and are logged.
+  - Both goal failures were goal over-specification, not planner errors: `t038` (cancel
+    reason not stated in the request) and `t098` ("the other card" is ambiguous). Notes are
+    in each task's `review.notes`; the cancel goal's `reason` is now optional.
 
-Open for the rest of week 1:
-- Live smoke test (needs API key).
-- Human review of the 15 drafts (goals over-specify payment methods, e.g. `t000`).
+Open (carry into week 2):
+- Human review of the 15 drafts. Goals over-specify payment methods and reasons (`t000`,
+  `t038`, `t098`).
 - Fill in `rules_review.md` encoder/reviewer names.
 
 Design notes from week 1:
@@ -222,6 +233,9 @@ Design notes from week 1:
   still open, and that is where R2–R4 errors happen.
 - **Address+items ordering is an interacting case for free.** policy.md locks an order after
   item modification, so the address must change first; tau2 accepts either order.
+- **The model may rarely fail on its first plan.** The dry run had zero rule violations. If
+  the pilot confirms this, there is little to repair; options are harder task variants,
+  dropping the listed confirmations, or a smaller model tier (team decision, Week 2 pilot).
 
 ## 10. Risks
 

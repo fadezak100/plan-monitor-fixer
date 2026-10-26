@@ -28,6 +28,6 @@
     "status": "draft",
     "encoded_by": null,
     "reviewed_by": null,
-    "notes": ""
+    "notes": "Pilot run 0 (Oct 26): model cancelled with reason 'ordered by mistake'; goal requires 'no longer needed' but the request names no reason. Suggest dropping `reason` from the cancel atom (now optional)."
   }
 }

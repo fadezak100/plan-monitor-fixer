@@ -63,6 +63,6 @@
     "status": "draft",
     "encoded_by": null,
     "reviewed_by": null,
-    "notes": ""
+    "notes": "Pilot run 0 (Oct 26): model paid with credit_card_3951670; goal requires credit_card_8105988 (tau2 gold). 'The other card' is ambiguous (user has two cards). Suggest dropping payment_method_id from both exchange atoms, or rewording the request to name the card."
   }
 }

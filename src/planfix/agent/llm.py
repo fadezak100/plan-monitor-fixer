@@ -1,7 +1,9 @@
 """Thin Anthropic client wrapper: one structured call, with token and request logging.
 
 Every call appends one JSON line to `log_path` holding the request, the raw response
-content, stop reason, and usage, so runs can be audited and token use analyzed.
+content, stop reason, and usage, so runs can be audited and token use analyzed. The
+response is validated here, after logging, rather than inside the SDK's `parse()` helper,
+so an output that fails validation is still logged before the error is raised.
 """
 
 from __future__ import annotations
@@ -13,7 +15,8 @@ from pathlib import Path
 from typing import TypeVar
 
 import anthropic
-from pydantic import BaseModel
+from anthropic.lib._parse._transform import transform_schema
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -24,6 +27,10 @@ class RefusalError(RuntimeError):
 
 class IncompleteOutputError(RuntimeError):
     pass
+
+
+class InvalidOutputError(RuntimeError):
+    """The output did not validate against the requested schema."""
 
 
 @dataclass
@@ -72,13 +79,16 @@ class LLM:
     ) -> tuple[T, Usage]:
         """Run one structured-output request. `tag` (task id, run, condition...) is logged."""
         started = time.time()
-        response = self.client.messages.parse(
+        schema = transform_schema(TypeAdapter(output_format).json_schema())
+        response = self.client.messages.create(
             model=self.model,
             max_tokens=self.max_tokens,
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             messages=messages,
-            output_config={"effort": self.effort},
-            output_format=output_format,
+            output_config={
+                "effort": self.effort,
+                "format": {"type": "json_schema", "schema": schema},
+            },
         )
         usage = Usage.from_response(response.usage)
         self._log(
@@ -97,9 +107,13 @@ class LLM:
         )
         if response.stop_reason == "refusal":
             raise RefusalError(str(getattr(response, "stop_details", None)))
-        if response.stop_reason == "max_tokens" or response.parsed_output is None:
+        if response.stop_reason == "max_tokens":
             raise IncompleteOutputError(f"stop_reason={response.stop_reason}")
-        return response.parsed_output, usage
+        text = "".join(b.text for b in response.content if b.type == "text")
+        try:
+            return output_format.model_validate_json(text), usage
+        except ValidationError as e:
+            raise InvalidOutputError(str(e)) from e
 
     def _log(self, record: dict) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)

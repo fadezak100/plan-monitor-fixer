@@ -29,7 +29,7 @@ class OrderStatus(_Atom):
 class CancelOrder(_Atom):
     kind: Literal["cancel"] = "cancel"
     order_id: str
-    reason: str
+    reason: str | None = None  # None: any valid reason
 
 
 class OrderItems(_Atom):
@@ -124,7 +124,7 @@ def _holds(a, s: State) -> bool:
         case "order_status":
             return o.status == a.status
         case "cancel":
-            return o.status == "cancelled" and o.cancel_reason == a.reason
+            return o.status == "cancelled" and (a.reason is None or o.cancel_reason == a.reason)
         case "order_items":
             if Counter(i.item_id for i in o.items) != Counter(a.item_ids):
                 return False
