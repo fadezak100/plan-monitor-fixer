@@ -1,0 +1,57 @@
+{
+  "task_id": "t071",
+  "source_task_id": "71",
+  "family_id": "f071",
+  "variant": "single",
+  "user_id": "ivan_khan_7475",
+  "request": "You name is Ivan Khan and your zip code is 28243.\n\nYou made some mistake and ordered an order sent to your son's address in Washington DC, and you want to modify it to your default address in Charlotte (you do not want to mention it, but it is in your user profile the agent can look up) because he is coming back home. You also want to adjust the desk lamp to be black color, and the backpack to be medium size and polyester material instead. If multiple colors are available for the backpack, you prefer grey. If the agent asks for payment method, you say GC initially, but when the agent asks you to confirm before proceeding, you change your mind to PayPal, and decide to only modify the backpack.\n\nYou are polite, optimistic, organized.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W5270061"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W5270061"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W5270061",
+        "item_ids": [
+          "5917587651",
+          "5810561222",
+          "7453605304"
+        ],
+        "payment_method_id": "paypal_7729105"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W5270061",
+        "address": {
+          "address1": "159 Hickory Lane",
+          "address2": "Suite 995",
+          "city": "Charlotte",
+          "country": "USA",
+          "state": "NC",
+          "zip": "28243"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

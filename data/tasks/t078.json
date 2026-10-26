@@ -1,0 +1,64 @@
+{
+  "task_id": "t078",
+  "source_task_id": "78",
+  "family_id": "f078",
+  "variant": "single",
+  "user_id": "yara_muller_8652",
+  "request": "Your name is Yara Muller and your email is yara.muller9246@example.com.\n\nYou have a couple requests.\nFor order #W5056519, you want to change the address to be the same as order #W8277957. For order #W5056519, you want to  exchange Makeup Kit {'skin tone': 'light', 'kit size': 'professional', 'brand': 'Brand B'} to {'skin tone': 'dark', 'brand': 'Brand A'}. Finally, you want to cancel order #W5995614 because you ordered by mistake.\n\nYou are sad, organized, pessimistic.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W5056519"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W5056519"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W5995614"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W5056519",
+        "item_ids": [
+          "1573035764"
+        ],
+        "payment_method_id": "credit_card_3095586"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W5056519",
+        "address": {
+          "address1": "380 Maple Drive",
+          "address2": "Suite 960",
+          "city": "San Diego",
+          "country": "USA",
+          "state": "CA",
+          "zip": "92101"
+        }
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W5995614",
+        "reason": "ordered by mistake"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

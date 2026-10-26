@@ -1,0 +1,34 @@
+{
+  "task_id": "t040",
+  "source_task_id": "40",
+  "family_id": "f040",
+  "variant": "single",
+  "user_id": "isabella_lopez_6490",
+  "request": "You are Isabella Lopez, and your email address is isabella.lopez3271@example.com.\n\nYou want to know how much balance does your gift card have. Also, for your recent order, whether you used your visa, mastercard, or amex credit card. You also wonder if you can apply the gift card balance to the order. If not, you want to change your payment method to visa, because the other two cards have a lot of balance.\n\nYou are a young college student under the pressure of final exams and student loans, so you are a bit anxious and want to get things done quickly.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_payment",
+      "target": "#W4923227"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_payment_method",
+        "order_id": "#W4923227",
+        "payment_method_id": "credit_card_8897086"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,38 @@
+# plan-monitor-fixer — Agentic Tool-Use Plan Monitor and Fixer
+
+CS884 Fall 2026 project (Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy).
+The Python package is `planfix` (`src/planfix`).
+Design, schedule and roles: [project.md](project.md).
+
+## Setup
+
+```bash
+git clone --recurse-submodules <repo>   # or: git submodule update --init
+uv sync                                  # Python 3.12, installs tau2 (pinned v2.0.0) from the submodule
+cp .env.example .env                     # add ANTHROPIC_API_KEY (or use `ant auth login`)
+uv run pytest                            # model unit tests + agreement tests against tau2
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/planfix/model/` | Formal model: `state.py`, `actions.py` (preconditions/effects), `rules.py` (R1–R5), `goals.py` |
+| `src/planfix/checker/` | `simulate()`: runs a plan on the model, returns a trace |
+| `src/planfix/feedback/` | Week 2: binary / full-trace / minimal-history feedback |
+| `src/planfix/agent/` | LLM client (token logging), plan schema, planner + prompts |
+| `src/planfix/tasks/` | Task schema and drafting from tau2 tasks |
+| `src/planfix/eval/` | tau2 bridge (ground truth); metrics and stats in weeks 4–5 |
+| `src/planfix/refspec/` | Week 2: independent reference model (see its README) |
+| `data/candidates.csv` | All usable tau2 Retail tasks with interaction features |
+| `data/tasks/` | Adapted tasks (drafts until reviewed — see `data/tasks/README.md`) |
+| `rules_review.md` | Independent rule sign-off |
+| `third_party/tau2-bench` | Pinned tau2-bench submodule |
+
+## Scripts
+
+```bash
+uv run python scripts/select_candidates.py        # rebuild data/candidates.csv, cross-check model vs tau2
+uv run python scripts/draft_tasks.py 0 20 21       # draft tasks into data/tasks/ (never overwrites)
+uv run python scripts/plan_one.py t000             # live smoke test: plan one task and check it
+```

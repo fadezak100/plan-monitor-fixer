@@ -1,0 +1,231 @@
+# Agentic Tool-Use Plans Monitor and Fixer
+
+**Team:** Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy — CS884, Fall 2026
+
+## Research question
+
+When an LLM agent plans a sequence of tool calls, does a deterministic checker that
+simulates the plan against formalized business rules — and feeds back *selected*
+failure history — help the model repair rule violations, especially when several rules
+interact? And does repairing one error introduce another?
+
+## Decisions
+
+| Decision | Choice |
+|---|---|
+| Benchmark | `sierra-research/tau2-bench` Retail, tag `v2.0.0` (commit `989d328`), git submodule |
+| Model | One Claude model via the Anthropic API, pinned model ID and effort level (current models do not accept temperature); no server-side fallbacks, refusals are logged |
+| Feedback conditions | Binary · Violation + full trace · Violation + minimal history (ours) · Self-critique (optional) |
+| Checker validation | Independent Python reference model (`refspec`) + exhaustive bounded-plan differential test |
+| Execution mode | Plan-then-execute: model gets the relevant DB slice and user confirmations up front and emits the full plan of write calls |
+
+## 1. System overview
+
+```
+Task (request + DB snapshot + confirmations)
+        │
+        ▼
+   Planner LLM ──► Plan = ordered list of write tool calls (JSON)
+        │
+        ▼
+   Checker (simulates plan on formal model)
+        ├─ valid + goal reached ──► execute in τ-bench env ──► score
+        └─ violation ──► Feedback generator (binary | full | minimal)
+                              │
+                              ▼
+                       Repair LLM (≤ 2 rounds) ──► back to Checker
+```
+
+## 2. Formal model (finite-state transition system)
+
+**State:** orders (status, items, payment method), user payment methods and gift-card
+balances, per-order flags (items modified / exchanged), authenticated user, set of
+confirmed actions.
+
+**Actions (tool subset):** `cancel_pending_order`, `modify_pending_order_items`,
+`modify_pending_order_address`, `modify_pending_order_payment`,
+`exchange_delivered_order_items`, `return_delivered_order_items`, `modify_user_address` —
+each with explicit preconditions (state read) and effects (state written). Effects mirror
+tau2's implementation; deliberate differences (where the model follows `policy.md` over
+tau2) are listed in `src/planfix/model/actions.py` and tested.
+
+**Rules** (from Retail `policy.md`):
+
+| ID | Rule | Interacts with |
+|---|---|---|
+| R1 | Status gating: cancel/modify only *pending*; return/exchange only *delivered* | R2 |
+| R2 | One-shot: item modify/exchange **once per order**, so all items must be batched | R3, R4 |
+| R3 | Replacement must be the same product, a different option, and available | R2 |
+| R4 | Payment: refund to original method or gift card; gift card must cover price difference | R2 |
+| R5 | Authentication and explicit user confirmation before any write | all |
+
+**Goal predicate:** per-task terminal-state condition, written by hand **from the
+disclosed user request only, never from hidden gold actions**.
+
+## 3. Checker and feedback
+
+- `simulate(plan, state0)` → per-step trace `(step, action, pre-state, post-state)`,
+  first violation, goal satisfied at end. Deterministic, no LLM.
+- **Binary:** "Plan is invalid."
+- **Full trace:** violated rule + failing step + every step with its state diff.
+- **Minimal history (ours):** violated rule + failing step + only the steps that
+  causally matter — backward slice from the failed precondition's read-set through
+  earlier steps' write-sets.
+- **Self-critique (optional):** model reviews its own plan, no checker.
+- A leakage test asserts feedback never contains gold-only information.
+
+## 4. Tasks
+
+- 40–50 Retail tasks adapted from the pinned tau2 commit into a schema: request, DB
+  slice, confirmations, goal predicate, rule tags, `family_id`.
+- **Matched variants:** each base task has an **isolated** version (one rule matters)
+  and an **interacting** version (2+ rules matter together); shared `family_id` for
+  clustering.
+- **Pilot set:** ~8 extra tasks, excluded from the main set, used to finalize prompts.
+- **Independent rule review:** the teammate who did *not* encode a rule checks it
+  against `policy.md`; sign-off recorded in `rules_review.md`.
+
+## 5. Experiment protocol
+
+1. **Initial plans:** each task × 3 runs; save all plans, initial errors, tokens.
+2. **Repairs:** every feedback condition runs from the **same saved failed plan**,
+   ≤ 2 repair rounds.
+3. **Ground truth:** success = checker finds no violation and goal holds, **and**
+   executing in the tau2 env gives the expected DB state.
+4. **Metrics:** initial error rate · full success · new errors introduced by repair ·
+   repair rounds used · input/output tokens.
+5. **Statistics:** paired comparisons between conditions on the same failed plans;
+   bootstrap CIs clustered by `family_id`; isolated vs. interacting reported separately.
+
+## 6. Checker validation
+
+- `refspec/`: a separately written model of the rules that shares no code with the
+  checker (written by a different teammate).
+- Enumerate every plan up to length k (k = 3) over each task's grounded actions; checker
+  and `refspec` verdicts and violated rules must match exactly.
+- Execute a sample in the tau2 env to find rules tau2 enforces differently; document
+  every deliberate difference.
+
+## 7. Repo layout
+
+```
+plan-monitor-fixer/
+├── pyproject.toml / uv.lock     # Python 3.12 via uv; tau2 is a submodule pinned at v2.0.0
+├── README.md  project.md  .env.example  .gitignore
+├── configs/                     # model id, temperature, k, repair budget, conditions
+├── src/planfix/
+│   ├── model/      state.py actions.py rules.py goals.py
+│   ├── checker/    simulate.py
+│   ├── feedback/   binary.py full_trace.py minimal.py
+│   ├── agent/      llm.py planner.py repair.py prompts/
+│   ├── tasks/      schema.py adapt.py
+│   ├── eval/       tau_oracle.py metrics.py stats.py
+│   └── refspec/    independent reference model
+├── data/tasks/  data/pilot/     # adapted task JSONs (released)
+├── runs/                        # saved plans and logs (gitignored, archived)
+├── scripts/                     # pilot, gen_plans, repair, validate_checker, analyze
+├── tests/
+└── paper/
+```
+
+## 8. Five-week schedule (Oct 26 – Nov 29, 2026)
+
+**Roles:** **A** = formal model, checker, feedback · **B** = tasks, rule review, tau2
+ground truth · **C** = LLM runner, `refspec` validation, statistics.
+`refspec` and the checker must be written by different people.
+
+### Week 1 (Oct 26 – Nov 1): Foundations
+
+| Owner | Work |
+|---|---|
+| A | State/action model (pre/effects for the 7 write tools); encode R1–R5; unit tests per rule |
+| B | Pin tau2-bench, confirm Retail imports; task schema; pick ~55 candidate tasks; adapt first ~15 |
+| C | Repo setup (uv, Python 3.11, configs, tests); LLM client with token logging; plan JSON schema; planner prompt draft |
+
+**Done when:** tau2 runs locally, R1–R5 pass unit tests, 15 tasks adapted, planner
+returns a well-formed plan for one task.
+
+### Week 2 (Nov 2 – 8): Checker, feedback, validation
+
+| Owner | Work |
+|---|---|
+| A | `simulate()` with trace, violations, goal check; binary / full / minimal (slicing) feedback; leakage test |
+| B | Finish 40–50 tasks with matched isolated/interacting variants + ~8 pilot tasks; cross-review rules vs `policy.md`; tau2 ground-truth scorer |
+| C | Independent `refspec`; harness enumerating all plans up to length 3 and diffing verdicts; repair prompt draft |
+
+**Done when:** checker and `refspec` agree on **every** plan up to length 3; all tasks
+adapted and reviewed; oracle scores gold plans as successful.
+
+### Week 3 (Nov 9 – 15): Pilot, freeze, initial plans
+
+| Owner | Work |
+|---|---|
+| All | Mon–Tue: run pilot, check the model makes enough errors, tune prompts |
+| All | Wed: freeze prompts, config, model ID (git tag `frozen-v1`) |
+| C | Wed–Fri: generate initial plans (tasks × 3 runs); save all plans and tokens |
+| A + B | Check all initial plans and score in tau2; record initial error rates |
+
+**Done when:** prompts frozen, all initial plans saved, initial error rate known for
+isolated vs. interacting. If too few plans fail, add interacting tasks or switch to a
+smaller model tier **before** the freeze.
+
+### Week 4 (Nov 16 – 22): Repair runs and scoring
+
+| Owner | Work |
+|---|---|
+| C | Run every feedback condition on the same saved failed plans, ≤ 2 repairs; reruns |
+| A | Count repair-introduced errors; investigate odd checker behaviour |
+| B | Score all final plans in tau2; manually spot-check checker/tau2 agreement |
+| C | Metrics and cluster-bootstrap code (by `family_id`) |
+
+**Done when:** full results table complete (initial errors, success, new errors after
+repair, repair rounds, tokens per condition and task type).
+
+### Week 5 (Nov 23 – 29): Analysis, write-up, release
+
+| Owner | Work |
+|---|---|
+| C | Paired comparisons with clustered CIs; isolated vs. interacting; figures |
+| A | Case studies: where minimal history helped and where repair introduced a new error |
+| B | Release cleanup: tasks, checker, `refspec`, README, reproduction instructions |
+| All | Paper: method, results, limitations; submit by Sat Nov 29 |
+
+### Critical path and cut list
+
+Critical path: **checker + `refspec` agree (W2) → prompt freeze (W3 Wed) → repair runs
+(W4)**.
+
+If behind, cut in this order: (1) self-critique baseline, (2) tasks 50 → 40,
+(3) validation plan length 3 → 2, (4) runs per task 3 → 2 (last resort).
+
+## 9. Week 1 status (Oct 26)
+
+Done:
+- Repo, uv/Python 3.12, tau2 v2.0.0 submodule (Retail imports, 114 tasks).
+- Formal model (7 write tools), rules R1–R5 + WF, `simulate()` with per-step read/write sets.
+- 54 tests: per-rule unit tests; gold plans agree with tau2 (same end state); split
+  one-shot plans rejected by both at the same step; documented differences tested.
+- `data/candidates.csv`: 98 usable tasks (excl. 4, 5, 7, 64, 105, human transfers), 23 with
+  R2 interaction potential. Model accepts all 98 gold plans.
+- 15 draft tasks in `data/tasks/` (10 interacting, 5 simple). **All still `draft`.**
+- Plan schema (structured outputs), LLM client with token/request logging, planner prompt,
+  `scripts/plan_one.py` smoke test (offline-tested with a fake client).
+
+Open for the rest of week 1:
+- Live smoke test (needs API key).
+- Human review of the 15 drafts (goals over-specify payment methods, e.g. `t000`).
+- Fill in `rules_review.md` encoder/reviewer names.
+
+Design notes from week 1:
+- **Confirmations narrow the plan.** Listing confirmed (tool, order) pairs tells the model
+  which tools to use on which orders. Batching, ordering, item choice and payment choice are
+  still open, and that is where R2–R4 errors happen.
+- **Address+items ordering is an interacting case for free.** policy.md locks an order after
+  item modification, so the address must change first; tau2 accepts either order.
+
+## 10. Risks
+
+- **Model rarely fails:** pilot measures base error rate; add interacting tasks or a smaller model.
+- **Model/tau2 rule mismatch:** caught by the validation diff; document deliberate differences.
+- **Feedback leaks the answer:** goals come only from the request; leakage test enforces it.
+- **Cost:** ~135 initial plans + a few hundred repair calls; hard token cap per run.

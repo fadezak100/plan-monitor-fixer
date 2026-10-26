@@ -1,0 +1,42 @@
+{
+  "task_id": "t021",
+  "source_task_id": "21",
+  "family_id": "f021",
+  "variant": "single",
+  "user_id": "ethan_garcia_1261",
+  "request": "You are Ethan Garcia, and you live in Denver, 80280.\n\nYou want to exchange your shoes to item ID 4107812777, and use your gift card to cover possible charges. But when the agent asks for final confirmation, you add another request and also want to change item ID 1656367028 to item ID 1421289881. IF the agent cannot find item with ID 1656367028, mention that it could be a product ID. You are not familiar with the domain and might confuse product and item ids, so ask the agent to figure out the details on its own if needed. You want to know your gift card balance after all these changes are complete.\n\nYou are a mysterious person and do not want to reveal much about yourself.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9911714"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9911714",
+        "item_ids": [
+          "2366567022",
+          "1421289881",
+          "4107812777",
+          "1763705424"
+        ],
+        "payment_method_id": "gift_card_4332117"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

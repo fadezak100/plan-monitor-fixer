@@ -1,0 +1,53 @@
+{
+  "task_id": "t100",
+  "source_task_id": "100",
+  "family_id": "f100",
+  "variant": "single",
+  "user_id": "liam_thomas_7882",
+  "request": "You name is Liam Thomas and your zip code is 85049.\n\nYou want to return your luggage set and get the exact same item but with red color, and return you skateboard in the same order to get a new one with features {'length': '34 inch', 'design': 'custom'}. For the pending order modification, you want to use your credit card. You also want to return the hiking boots.\n\nYou are pessimistic and an  insecure person.\nIf the agent says pending orders cannot be exchanged, ask for changing the order to your requirements.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W3295833"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W8488728"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W8488728",
+        "item_ids": [
+          "5676696062"
+        ],
+        "payment_method_id": "paypal_3650980"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W3295833",
+        "item_ids": [
+          "6956751343",
+          "7160999700",
+          "4063401924"
+        ],
+        "payment_method_id": "credit_card_3261838"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

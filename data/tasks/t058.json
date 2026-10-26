@@ -1,0 +1,44 @@
+{
+  "task_id": "t058",
+  "source_task_id": "58",
+  "family_id": "f058",
+  "variant": "single",
+  "user_id": "ivan_hernandez_6923",
+  "request": "You are ivan_hernandez_6923 living in San Diego, 92133.\n\nYou want to modify two items in an order you just received: a coffee machine and a laptop. For the coffee machine, you want to keep the capacity and type but change the pressure lower to 8 bar. If 8 bar is not possible, you want 9 bar. If 9 bar is not possible, you want 7 bar. If 7, 8, 9 are not possible, no exchange for the coffee machine. For the laptop, you want to exchange to the cheapest i7 or above, and you do not care about other specs. If a price difference is needed to pay, you would be angry but prefer gift card payment. If that is not possible, you would use the credit card.\n\nYou are polite but brief and firm.",
+  "confirmations": [
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W5838674"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W5838674",
+        "item_ids": [
+          "3478699712",
+          "7441167885"
+        ],
+        "new_item_ids": [
+          "3815173328",
+          "6017636844"
+        ],
+        "payment_method_id": "gift_card_9368765"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

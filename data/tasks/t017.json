@@ -1,0 +1,40 @@
+{
+  "task_id": "t017",
+  "source_task_id": "17",
+  "family_id": "f017",
+  "variant": "single",
+  "user_id": "fatima_johnson_7581",
+  "request": "You are Fatima Johnson in zipcode 78712.\n\nYou want to change #W8665881 to be delivered to Suite 641 instead.\n\nYou are a private person that does not want to reveal much about yourself.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W8665881"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_address",
+        "order_id": "#W8665881",
+        "address": {
+          "address1": "123 Elm Street",
+          "address2": "Suite 641",
+          "city": "Austin",
+          "country": "USA",
+          "state": "TX",
+          "zip": "78712"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,26 @@
+# Frozen at git tag frozen-v1 (week 3). Change only before the freeze.
+model:
+  id: claude-opus-5-5     # one pinned model for the whole study
+  effort: medium          # output_config.effort; sampling params are not accepted by current models
+  max_tokens: 16000
+  # No server-side refusal fallbacks: a fallback would silently switch models mid-study.
+  # Refusals are logged and counted instead.
+
+tau2:
+  tag: v2.0.0
+  commit: 989d3285ae669e49503324bdb9981bf14fccedeb
+  excluded_tasks: ["4", "5", "7", "64", "105"]  # tau2 issue reports / gold plan fails in tau2
+
+experiment:
+  runs_per_task: 3
+  max_repairs: 2
+  conditions: [binary, full_trace, minimal_history, self_critique]  # self_critique is first to cut
+  token_cap_per_run: 200000
+
+validation:
+  max_plan_len: 3
+
+paths:
+  tasks: data/tasks
+  pilot: data/pilot
+  runs: runs

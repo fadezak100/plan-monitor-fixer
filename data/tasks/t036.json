@@ -1,0 +1,43 @@
+{
+  "task_id": "t036",
+  "source_task_id": "36",
+  "family_id": "f036",
+  "variant": "single",
+  "user_id": "daiki_sanchez_3253",
+  "request": "Your name is Daiki Sanchez, and you live in 46236, your email is daikisanchez1479@example.com.\n\nYou just placed an order but you realize that your card has only $1131 credit left, but the order total is more than $1160. You wonder if the agent can help split the payment with another card. If not, you wonder what the most expensive item and its price, and if you can just cancel that item. If not, you wonder if you can switch all items to their cheapest options and bring the cost down to $1131. If so, do it. If not, you wonder if the agent can just cancel the order so that you can order again.\n\nYou are a bit anxious and want to get things done quickly, and you speak very briefly.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9348897"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9348897",
+        "item_ids": [
+          "6700049080",
+          "9879255677",
+          "5320792178",
+          "3234800602",
+          "9851293632"
+        ],
+        "payment_method_id": "credit_card_8853416"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

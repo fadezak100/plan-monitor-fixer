@@ -1,0 +1,42 @@
+{
+  "task_id": "t020",
+  "source_task_id": "20",
+  "family_id": "f020",
+  "variant": "single",
+  "user_id": "ethan_garcia_1261",
+  "request": "You are Ethan Garcia, and you live in Denver, 80280.\n\nYou just won a lottery, and you want to upgrade all your items to the most expensive variants (the new variants can have different features from the originals, but make sure the new shoe is still the same size). You only care about the size; the other specs are not important for the shoe or any other item. If for a given order the agent tells you that the upgrade is not possible, tell it to proceed with the next order and forget about this one. You want to pay the difference with your Giftcard. If the agent says giftcard is not possible, using PayPal is fine.\n\nYou are a mysterious person and do not want to reveal much about yourself.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9911714"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9911714",
+        "item_ids": [
+          "4579334072",
+          "1151293680",
+          "4107812777",
+          "2882812427"
+        ],
+        "payment_method_id": "gift_card_4332117"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}
