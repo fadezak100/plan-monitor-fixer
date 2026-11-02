@@ -76,8 +76,12 @@ class LLM:
 
     def parse(
         self, system: str, messages: list[dict], output_format: type[T], tag: dict | None = None
-    ) -> tuple[T, Usage]:
-        """Run one structured-output request. `tag` (task id, run, condition...) is logged."""
+    ) -> tuple[T, Usage, list[dict]]:
+        """Run one structured-output request. `tag` (task id, run, condition...) is logged.
+
+        Also returns the response content blocks, to be sent back unchanged as the
+        assistant turn in a follow-up request (thinking blocks included).
+        """
         started = time.time()
         schema = transform_schema(TypeAdapter(output_format).json_schema())
         response = self.client.messages.create(
@@ -91,6 +95,7 @@ class LLM:
             },
         )
         usage = Usage.from_response(response.usage)
+        content = [b.model_dump(mode="json") for b in response.content]
         self._log(
             {
                 "tag": tag or {},
@@ -101,7 +106,7 @@ class LLM:
                 "system": system,
                 "messages": messages,
                 "stop_reason": response.stop_reason,
-                "content": [b.model_dump(mode="json") for b in response.content],
+                "content": content,
                 "usage": usage.__dict__,
             }
         )
@@ -111,7 +116,7 @@ class LLM:
             raise IncompleteOutputError(f"stop_reason={response.stop_reason}")
         text = "".join(b.text for b in response.content if b.type == "text")
         try:
-            return output_format.model_validate_json(text), usage
+            return output_format.model_validate_json(text), usage, content
         except ValidationError as e:
             raise InvalidOutputError(str(e)) from e
 

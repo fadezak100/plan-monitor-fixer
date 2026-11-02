@@ -1,11 +1,15 @@
 """Bridge to the pinned tau2 Retail environment (ground-truth simulator).
 
-Week 1 scope: load the DB and tasks, and execute a list of write calls against a fresh
-copy of the DB. Full scoring (DB-hash comparison with the gold run) lands in week 2.
+Loads the DB and tasks, executes write calls against a fresh copy of the DB, and scores
+a plan. A plan counts as a ground-truth success when tau2 runs every call without error
+and the task's goal holds on tau2's resulting DB. We check the goal rather than comparing
+DB hashes with the gold run: once goals leave out details the request does not state (a
+payment method, a cancel reason), several end states are correct.
 """
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from functools import lru_cache
 
 from tau2.domains.retail.data_model import RetailDB
@@ -14,6 +18,7 @@ from tau2.domains.retail.tools import RetailTools
 from tau2.domains.retail.utils import RETAIL_DB_PATH
 
 from planfix.model.actions import ACTIONS, ToolCall
+from planfix.model.state import from_tau2_db
 
 
 @lru_cache(maxsize=1)
@@ -52,3 +57,20 @@ def execute(
         except (ValueError, TypeError, KeyError) as e:  # tau2 signals rule failures with ValueError
             errors.append((i, str(e)))
     return db, errors
+
+
+@dataclass
+class OracleResult:
+    errors: list[tuple[int, str]]  # (step, error) for each call tau2 rejected
+    unmet_goal: list[str]
+
+    @property
+    def success(self) -> bool:
+        return not self.errors and not self.unmet_goal
+
+
+def score(task, calls: list[ToolCall]) -> OracleResult:
+    """Run `calls` in tau2 and check the task's goal on the resulting DB."""
+    db, errors = execute(calls)
+    initial = from_tau2_db(fresh_db(), task.user_id)
+    return OracleResult(errors, task.goal.evaluate(initial, from_tau2_db(db, task.user_id)))

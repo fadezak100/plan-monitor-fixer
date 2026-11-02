@@ -31,8 +31,19 @@ def system_prompt() -> str:
     return template.replace("{policy}", Path(RETAIL_POLICY_PATH).read_text().strip())
 
 
-def user_prompt(task: AdaptedTask, db) -> str:
-    confirmations = "\n".join(f"- {c.tool} on {c.target}" for c in task.confirmations)
+HIDDEN_CONFIRMATIONS = (
+    "- Not listed. The customer confirmed exactly the actions their request asks for; "
+    "any other action is unconfirmed."
+)
+
+
+def user_prompt(task: AdaptedTask, db, show_confirmations: bool = True) -> str:
+    """`show_confirmations=False` withholds the (tool, order) list, which otherwise tells
+    the model which tools to use on which orders (a pilot setting, decided before freeze)."""
+    if show_confirmations:
+        confirmations = "\n".join(f"- {c.tool} on {c.target}" for c in task.confirmations)
+    else:
+        confirmations = HIDDEN_CONFIRMATIONS
     return (
         (PROMPTS / "planner_user.md")
         .read_text()
@@ -43,10 +54,13 @@ def user_prompt(task: AdaptedTask, db) -> str:
     )
 
 
-def plan(llm: LLM, task: AdaptedTask, db, run: int) -> tuple[Plan, Usage, list[dict]]:
-    """Returns the plan, its token usage, and the messages (repair rounds extend them)."""
-    messages = [{"role": "user", "content": user_prompt(task, db)}]
-    result, usage = llm.parse(
+def plan(
+    llm: LLM, task: AdaptedTask, db, run: int, show_confirmations: bool = True
+) -> tuple[Plan, Usage, list[dict]]:
+    """Returns the plan, its token usage, and the conversation so far (the request and the
+    model's answer); repair rounds extend it."""
+    messages = [{"role": "user", "content": user_prompt(task, db, show_confirmations)}]
+    result, usage, content = llm.parse(
         system_prompt(), messages, Plan, tag={"stage": "plan", "task_id": task.task_id, "run": run}
     )
-    return result, usage, messages
+    return result, usage, [*messages, {"role": "assistant", "content": content}]

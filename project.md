@@ -140,7 +140,7 @@ ground truth · **C** = LLM runner, `refspec` validation, statistics.
 |---|---|
 | A | State/action model (pre/effects for the 7 write tools); encode R1–R5; unit tests per rule |
 | B | Pin tau2-bench, confirm Retail imports; task schema; pick ~55 candidate tasks; adapt first ~15 |
-| C | Repo setup (uv, Python 3.11, configs, tests); LLM client with token logging; plan JSON schema; planner prompt draft |
+| C | Repo setup (uv, Python 3.12, configs, tests); LLM client with token logging; plan JSON schema; planner prompt draft |
 
 **Done when:** tau2 runs locally, R1–R5 pass unit tests, 15 tasks adapted, planner
 returns a well-formed plan for one task.
@@ -237,7 +237,45 @@ Design notes from week 1:
   the pilot confirms this, there is little to repair; options are harder task variants,
   dropping the listed confirmations, or a smaller model tier (team decision, Week 2 pilot).
 
-## 10. Risks
+## 10. Week 2 status (Oct 27)
+
+Done:
+- **Feedback** (`src/planfix/feedback/`): binary, full trace, and minimal history. Minimal
+  history is a backward slice: start from the keys whose values failed the precondition,
+  keep each earlier step that wrote one of them, add its reads. All three report the first
+  failing step only (with every violation on it), so conditions differ only in history.
+- **Leakage test** (`tests/test_feedback.py`): on rejected variants of every task's gold
+  plan, feedback is identical with and without the goal, and names no id outside the plan
+  and the orders it acts on.
+- **tau2 scoring** (`eval/tau_oracle.py: score`): success = tau2 runs every call without
+  error **and** the goal holds on tau2's DB. This replaces the planned DB-hash comparison,
+  since relaxed goals (no payment method, no cancel reason) allow several correct end
+  states. All gold plans score as successes.
+- **Repair loop** (`agent/repair.py`): append-only conversation (earlier answers, thinking
+  blocks included, are sent back unchanged), ≤ `max_repairs` rounds. Checker conditions stop
+  once no rule is broken; a compliant plan that misses the goal is not repaired (that would
+  reveal the goal). Self-critique never sees the checker and always runs every round.
+- **Validation harness** (`eval/validate.py`, `scripts/validate_checker.py`): per-task action
+  alphabet (gold calls, split batches, bad replacement items, other payment methods, other
+  cancel reason, single-item returns, cancels on unconfirmed orders), every plan up to
+  length k. The alphabets reach all five rules.
+  - `refspec` mode: exact (step, rule) match. Waiting on `refspec`.
+  - `tau2` mode, k = 3, all plans: **24,439 plans over all 25 tasks, 0 mismatches**
+    (a step the checker rejects only for a documented difference ends the comparison for
+    that plan). This checks the checker against tau2; it does not replace `refspec`.
+- **Error-rate probe** (`scripts/probe_error_rate.py`): tasks × runs under one setting
+  (`--model`, `--effort`, `--hide-confirmations`). Not run yet (costs API credits).
+- **10 new interacting drafts**: t037, t041, t072, t096, t099, t101, t102, t104, t109, t111
+  (skipped near-duplicates 42, 97, 112). 25 tasks total, all still `draft`.
+
+Open:
+- `refspec/` (a teammate who did not write the checker), then the refspec comparison.
+- Human review of 25 drafts; most goals fix a payment method the request does not name.
+- Isolated variants (`tNNN-iso.json`) for the 20 interacting tasks; pilot set.
+- Run the error-rate probe and choose the setting before more tasks are written.
+- Repair prompt wording is the feedback text plus one instruction; tune in the pilot.
+
+## 11. Risks
 
 - **Model rarely fails:** pilot measures base error rate; add interacting tasks or a smaller model.
 - **Model/tau2 rule mismatch:** caught by the validation diff; document deliberate differences.

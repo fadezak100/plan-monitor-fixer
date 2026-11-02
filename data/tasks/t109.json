@@ -1,0 +1,74 @@
+{
+  "task_id": "t109",
+  "source_task_id": "109",
+  "family_id": "f109",
+  "variant": "single",
+  "user_id": "sophia_martin_8570",
+  "request": "You name is Sophia Martin and your email is sophia.martin4832@example.com.\n\nYou live on Elm Avenue in Houston, and recently you moved to a new house on the same street and bought a luggage set sent to this new address. But you realize you have another order sent to the old address, and you want to change your wrong order address to the new home, and also your user default address to the new home. You do not want to reveal your address but the agent should be able to look it up in orders You do not want to reveal your address and insist the agent should be able to look it up in orders. You also want to exchange your tablet to the cheapest one due to moving costs.\n\nYou are organized and outgoing.  Make sure to mention the two address changes then the exchange.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W1603792"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "sophia_martin_8570"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W1603792"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "592 Elm Avenue",
+          "address2": "Suite 978",
+          "city": "Houston",
+          "country": "USA",
+          "state": "TX",
+          "zip": "77242"
+        }
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W1603792",
+        "item_ids": [
+          "5606522780",
+          "1120917161",
+          "5635439102",
+          "4537595158",
+          "2106335193"
+        ],
+        "payment_method_id": "credit_card_5694100"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W1603792",
+        "address": {
+          "address1": "592 Elm Avenue",
+          "address2": "Suite 978",
+          "city": "Houston",
+          "country": "USA",
+          "state": "TX",
+          "zip": "77242"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}
