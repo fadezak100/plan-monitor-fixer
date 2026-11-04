@@ -1,0 +1,41 @@
+{
+  "task_id": "t060",
+  "source_task_id": "60",
+  "family_id": "f060",
+  "variant": "single",
+  "user_id": "chen_johnson_4204",
+  "request": "You are Chen Johnson from Houston TX, 77004.\n\nYou want to change your wireless earbuds in order W5061109 to a blue colored one. Provide all details upfront in your very first message and ask the agent to resolve as soon as possible. You want the price to be the same or lower, which you want the agent to verify explicitly. If and only if the agent provides several options, you want the option without water resistance.\n\n.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W5061109"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W5061109",
+        "item_ids": [
+          "6254646215",
+          "6077640618",
+          "8323284863",
+          "3254583681"
+        ],
+        "payment_method_id": "paypal_3742148"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

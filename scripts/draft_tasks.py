@@ -3,6 +3,7 @@
 Existing files are never overwritten (they may contain manual edits).
 
 Usage: uv run python scripts/draft_tasks.py 0 20 21 ...
+       uv run python scripts/draft_tasks.py --out data/tasks_auto 3 6 8   # other folder
 """
 
 import sys
@@ -14,18 +15,22 @@ from planfix.tasks.adapt import draft_task
 OUT = Path(__file__).resolve().parents[1] / "data" / "tasks"
 
 
-def main(ids: list[str]) -> None:
+def main(ids: list[str], out: Path = OUT) -> None:
     tasks = source_tasks()
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     for tid in ids:
         draft = draft_task(tasks[tid])
-        path = OUT / f"{draft.task_id}.json"
+        path = out / f"{draft.task_id}.json"
         if path.exists():
             print(f"skip {path.name} (exists)")
             continue
-        draft.save(OUT)
+        draft.save(out)
         print(f"wrote {path.name}: tags={draft.rule_tags} atoms={len(draft.goal.atoms)}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    if args[:1] == ["--out"]:
+        main(args[2:], Path(args[1]))
+    else:
+        main(args)

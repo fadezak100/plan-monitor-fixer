@@ -1,0 +1,55 @@
+{
+  "task_id": "t016",
+  "source_task_id": "16",
+  "family_id": "f016",
+  "variant": "single",
+  "user_id": "fatima_johnson_7581",
+  "request": "You are Fatima Johnson in zipcode 78712.\n\nYou want to cancel all pending orders (since they are no longer needed) and return the watch you have received (but nothing else), and you want to know the total amount you can get back.\n\nYou are a private person that does not want to reveal much about yourself.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W5199551"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W8665881"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W9389413"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W5199551",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W8665881",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W9389413",
+        "item_ids": [
+          "2554056026"
+        ],
+        "payment_method_id": "paypal_5364164"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

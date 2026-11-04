@@ -1,0 +1,40 @@
+{
+  "task_id": "t073",
+  "source_task_id": "73",
+  "family_id": "f073",
+  "variant": "single",
+  "user_id": "fatima_wilson_7472",
+  "request": "You name is Fatima Wilson and your email is fatima.wilson5721@example.com.\n\nYou want to return everything you just bought except the coffee machine.\n\nYou are polite, flexible, creative.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W5272531"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W5272531",
+        "item_ids": [
+          "2698416822",
+          "3320557165",
+          "7228247242",
+          "8098621301"
+        ],
+        "payment_method_id": "credit_card_6824399"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

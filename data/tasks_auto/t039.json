@@ -1,0 +1,38 @@
+{
+  "task_id": "t039",
+  "source_task_id": "39",
+  "family_id": "f039",
+  "variant": "single",
+  "user_id": "fatima_taylor_3452",
+  "request": "You are fatima_taylor_3452, and you just moved from Florida (32169) to Phoenix (85033).\n\nYou just moved from Florida to Phoenix. Unfortunately your address is still the old one, and you want to update it. Your current address should be in your recent order (you can mention this to the agent), and you do not want to reveal it. Also, you want to know what is the price of the cheapest available t-shirt right now, and if you can order it through the agent.\n\nYou are a funny person with lots of jokes, and you want to make the agent laugh.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "fatima_taylor_3452"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "157 Oak Street",
+          "address2": "Suite 258",
+          "city": "Phoenix",
+          "country": "USA",
+          "state": "AZ",
+          "zip": "85033"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

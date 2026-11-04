@@ -1,0 +1,63 @@
+{
+  "task_id": "g053-long",
+  "source_task_id": "generated",
+  "family_id": "g053",
+  "variant": "interacting",
+  "user_id": "emma_smith_8564",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Emma Smith, zip 10192.\n\nAgent: Thank you, Emma. I've found your account. What can I do for you today?\n\nCustomer: Out of curiosity, what other options does the Digital Camera come in?\n\nAgent: Here are some of the Digital Camera options: resolution: 30MP, zoom: 5x, storage: CF card at $2929.62; resolution: 30MP, zoom: 10x, storage: CF card at $3070.64 (out of stock); resolution: 30MP, zoom: 3x, storage: SD card at $2875.61; resolution: 20MP, zoom: 5x, storage: CF card at $3280.31; resolution: 24MP, zoom: 3x, storage: SD card at $2895.55; resolution: 30MP, zoom: 3x, storage: CF card at $2922.97; resolution: 20MP, zoom: 5x, storage: SD card at $3204.43 (out of stock); resolution: 20MP, zoom: 10x, storage: CF card at $3101.43 (out of stock).\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: First, in order #W2417020, please change the Laptop (screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: space grey) to the version with screen size: 15-inch, processor: i7, ram: 32GB, storage: 1TB SSD, color: space grey.\n\nAgent: Okay, I've written that down.\n\nCustomer: Hmm, actually, maybe I should do something about order #W5605613 too... No, forget it, leave that one exactly as it is.\n\nAgent: Okay, I won't make any changes to order #W5605613.\n\nCustomer: Out of curiosity, what other options does the Action Camera come in?\n\nAgent: Here are some of the Action Camera options: resolution: 4K, waterproof: yes, color: black at $466.75; resolution: 5K, waterproof: no, color: silver at $503.58 (out of stock); resolution: 5K, waterproof: yes, color: silver at $497.39 (out of stock); resolution: 1080p, waterproof: yes, color: black at $503.51; resolution: 4K, waterproof: no, color: black at $522.86 (out of stock); resolution: 4K, waterproof: yes, color: silver at $481.50; resolution: 5K, waterproof: no, color: black at $523.66; resolution: 1080p, waterproof: no, color: black at $466.76 (out of stock).\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my gift card (balance $62.00); my PayPal account.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Before we do anything, can you remind me what's in order #W3614011? I honestly can't remember.\n\nAgent: Order #W3614011 is currently 'pending' and contains: Action Camera (resolution: 1080p, waterproof: yes, color: silver), $538.60; Air Purifier (room size: medium, filter type: HEPA, features: quiet operation), $535.97; Sneakers (size: 8, color: gray, material: canvas), $197.37.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Before we do anything, can you remind me what's in order #W5605613? I honestly can't remember.\n\nAgent: Order #W5605613 is currently 'delivered' and contains: Digital Camera (resolution: 30MP, zoom: 5x, storage: SD card), $2909.87.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: No worries at all, take your time.\n\nCustomer: Order #W2417020 should also go to my parents' house instead: 4293 Hillcrest Boulevard, Suite 931, Boston, MA 02154, USA.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the Sneakers come in?\n\nAgent: Here are some of the Sneakers options: size: 11, color: red, material: leather at $203.82 (out of stock); size: 11, color: black, material: synthetic at $207.75 (out of stock); size: 10, color: gray, material: leather at $189.50; size: 6, color: black, material: synthetic at $186.45; size: 8, color: gray, material: canvas at $197.37 (out of stock).\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: No worries at all, take your time.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Out of curiosity, what other options does the Air Purifier come in?\n\nAgent: Here are some of the Air Purifier options: room size: large, filter type: HEPA, features: night mode at $547.55; room size: small, filter type: HEPA, features: quiet operation at $502.70; room size: small, filter type: ionic, features: quiet operation at $543.68; room size: large, filter type: HEPA, features: smart sensors at $523.31 (out of stock); room size: medium, filter type: HEPA, features: smart sensors at $504.19 (out of stock); room size: medium, filter type: carbon, features: night mode at $506.15 (out of stock); room size: medium, filter type: HEPA, features: quiet operation at $535.97; room size: small, filter type: HEPA, features: night mode at $518.31.\n\nCustomer: Out of curiosity, what other options does the Laptop come in?\n\nAgent: Here are some of the Laptop options: screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: space grey at $2674.40 (out of stock); screen size: 15-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: space grey at $2520.52; screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: silver at $2346.49 (out of stock); screen size: 17-inch, processor: i7, ram: 32GB, storage: 1TB SSD, color: black at $2508.06; screen size: 13-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: silver at $2372.97 (out of stock); screen size: 13-inch, processor: i9, ram: 8GB, storage: 1TB SSD, color: space grey at $2548.73 (out of stock); screen size: 15-inch, processor: i9, ram: 32GB, storage: 512GB SSD, color: black at $2701.89; screen size: 15-inch, processor: i5, ram: 16GB, storage: 512GB SSD, color: space grey at $2291.87 (out of stock).\n\nCustomer: And please switch the payment for order #W2417020 to my PayPal account, and use it for any price difference too.\n\nAgent: Okay, I've written that down.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 243 Hillcrest Drive, Suite 113, New York, NY 10192, USA.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W2417020"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W2417020"
+    },
+    {
+      "tool": "modify_pending_order_payment",
+      "target": "#W2417020"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W2417020",
+        "item_ids": [
+          "6017636844"
+        ],
+        "payment_method_id": "paypal_6228291"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W2417020",
+        "address": {
+          "address1": "4293 Hillcrest Boulevard",
+          "address2": "Suite 931",
+          "city": "Boston",
+          "country": "USA",
+          "state": "MA",
+          "zip": "02154"
+        }
+      },
+      {
+        "kind": "order_payment_method",
+        "order_id": "#W2417020",
+        "payment_method_id": "paypal_6228291"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=addr_pay_items; generated by scripts/generate_trap_tasks.py seed=884"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task_id": "t043",
+  "source_task_id": "43",
+  "family_id": "f043",
+  "variant": "single",
+  "user_id": "lucas_santos_6600",
+  "request": "You are Lucas (lucas_santos_6600), you live in Denver CO 80239, and your daughter lives in Chicago.\n\nYou ordered some things for your daughter but she has not received them, so you want to know which address the order was sent to, the tracking number, and if the order is still in transit. You also want to check if the storage of the tablet you ordered. Lastly, you want to change your default address to your daughter's address so that you don't have to change it every time you order something for her.\n\nYou are a lonely man and you want to talk to the agent for a while.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "lucas_santos_6600"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "943 Maple Drive",
+          "address2": "Suite 356",
+          "city": "Chicago",
+          "country": "USA",
+          "state": "IL",
+          "zip": "60621"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

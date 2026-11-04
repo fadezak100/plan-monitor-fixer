@@ -1,0 +1,42 @@
+{
+  "task_id": "t081",
+  "source_task_id": "81",
+  "family_id": "f081",
+  "variant": "single",
+  "user_id": "james_kim_7213",
+  "request": "You name is James Kim and your email is james.kim1995@example.com.\n\nDue to some life changes, you no longer need hiking boots, watch, keyboard, charger, jacket, and running shoes. If cancelling part of the order is not possible, you don't care, just cancel the whole order.\n\nYou are sad, independent, polite.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3289292"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W9722559"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W3289292",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W9722559",
+        "reason": "no longer needed"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

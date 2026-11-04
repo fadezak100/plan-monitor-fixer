@@ -1,0 +1,41 @@
+{
+  "task_id": "t077",
+  "source_task_id": "77",
+  "family_id": "f077",
+  "variant": "single",
+  "user_id": "ivan_johnson_6036",
+  "request": "You name is Ivan Johnson and your zip code is 94183.\n\nYou ordered a perfume and you just tried a little bit and you like it a lot. You want to get the maximum size available for it.\n\nIf the agent cannot help with placing a new order, ask to exchange your current bottle for the largest size available.",
+  "confirmations": [
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W1671835"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W1671835",
+        "item_ids": [
+          "5081446110"
+        ],
+        "new_item_ids": [
+          "3399869890"
+        ],
+        "payment_method_id": "paypal_6918118"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "t085",
+  "source_task_id": "85",
+  "family_id": "f085",
+  "variant": "single",
+  "user_id": "yusuf_hernandez_6785",
+  "request": "You name is Yusuf Hernandez and your email is yusuf.hernandez8836@example.com.\n\nYou want to exchange your Fleece Jacket for a large red Fleece Jacket with a half zipper\n\nYou are shy, rigid.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W2466703"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W2466703",
+        "item_ids": [
+          "7848293342",
+          "4894369688",
+          "8733974883"
+        ],
+        "payment_method_id": "paypal_7529813"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

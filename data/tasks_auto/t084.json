@@ -1,0 +1,37 @@
+{
+  "task_id": "t084",
+  "source_task_id": "84",
+  "family_id": "f084",
+  "variant": "single",
+  "user_id": "chen_silva_7485",
+  "request": "You name is Chen Silva and your zip code is 46281.\n\nYou received two tablets and you only need one. You want to return the less expensive one and refund to credit card. But when the agent asks for confirmation, you change your mind and return the more expensive one and ask for a refund to gift card.\n\nYou are messy, flexible, outgoing.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W9571698"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W9571698",
+        "item_ids": [
+          "6065192424"
+        ],
+        "payment_method_id": "gift_card_7250692"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

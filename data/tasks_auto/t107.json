@@ -1,0 +1,56 @@
+{
+  "task_id": "t107",
+  "source_task_id": "107",
+  "family_id": "f107",
+  "variant": "single",
+  "user_id": "yara_ito_8499",
+  "request": "You name is Yara Ito and your zip code is 75284.\n\nYou received hiking boots that seem like they were already worn, you are unhappy about it and want to ask for a new pair with the same specs. If the agent doesn't allow the exchange, get the hiking boots with a size 9 but made of leather, they also need to be waterproof. You also want to exchange your jigsaw to a more fancy theme, with 500 pieces less. But you want to keep the same difficulty level.\n\nYou are happy but messy.",
+  "confirmations": [
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W1304208"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W8353027"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W1304208",
+        "item_ids": [
+          "1615379700"
+        ],
+        "new_item_ids": [
+          "8106223139"
+        ],
+        "payment_method_id": "paypal_1679017"
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W8353027",
+        "item_ids": [
+          "6245746168"
+        ],
+        "new_item_ids": [
+          "3112842858"
+        ],
+        "payment_method_id": "paypal_1679017"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

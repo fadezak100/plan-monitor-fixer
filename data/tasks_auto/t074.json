@@ -1,0 +1,47 @@
+{
+  "task_id": "t074",
+  "source_task_id": "74",
+  "family_id": "f074",
+  "variant": "single",
+  "user_id": "lei_li_6575",
+  "request": "You name is Lei Li and your zip code is 85033.\n\nYou recently bought a laptop, but you want to exchange it to i9 CPU. If multiple storage options are available, you prefer 256GB SSD. If multiple colors are available, you prefer silver. You also have a pending order with five items (you don't remember order ID), and you want to cancel it because you no longer need them.\n\nYou are insecure and shy.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3189752"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W5166363"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W5166363",
+        "item_ids": [
+          "3265035808"
+        ],
+        "payment_method_id": "credit_card_4466831"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W3189752",
+        "reason": "no longer needed"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

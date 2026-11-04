@@ -1,0 +1,37 @@
+{
+  "task_id": "t089",
+  "source_task_id": "89",
+  "family_id": "f089",
+  "variant": "single",
+  "user_id": "raj_santos_9079",
+  "request": "You name is Raj Santos and your zip code is 98157.\n\nYou want to know what is the cheapest available mechanical keyboard right now and its options. If it is less than 200 bucks you want to exchange your current one to it. If not, you want to return your current one.\n\nYou are dependent, flexible.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W4680753"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W4680753",
+        "item_ids": [
+          "9690244451"
+        ],
+        "payment_method_id": "paypal_2417743"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

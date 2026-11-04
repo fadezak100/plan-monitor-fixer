@@ -1,0 +1,41 @@
+{
+  "task_id": "t106",
+  "source_task_id": "106",
+  "family_id": "f106",
+  "variant": "single",
+  "user_id": "sofia_thomas_1518",
+  "request": "You name is Sofia Thomas and your emails are sofia.thomas3019@example.com and sofia.thomas3069@example.com.\n\nYou want to exchange your T-Shirt because it is too big, one size smaller would be good. You like the cotton feeling. If multiple colors are available, you prefer black.\n\nYou are dependent, pessimistic, direct.",
+  "confirmations": [
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W3388163"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W3388163",
+        "item_ids": [
+          "9354168549"
+        ],
+        "new_item_ids": [
+          "2060066974"
+        ],
+        "payment_method_id": "paypal_5334408"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

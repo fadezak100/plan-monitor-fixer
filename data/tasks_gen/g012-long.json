@@ -1,0 +1,55 @@
+{
+  "task_id": "g012-long",
+  "source_task_id": "generated",
+  "family_id": "g012",
+  "variant": "interacting",
+  "user_id": "yara_johansson_9032",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Yara Johansson, zip 94128.\n\nAgent: Thank you, Yara. I've found your account. What can I do for you today?\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Before we do anything, can you remind me what's in order #W6904184? I honestly can't remember.\n\nAgent: Order #W6904184 is currently 'delivered' and contains: Electric Kettle (capacity: 1L, material: stainless steel, color: silver), $157.53; Wireless Earbuds (color: blue, battery life: 8 hours, water resistance: not resistant), $242.92.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: For order #W9538251, please switch the Digital Camera (resolution: 30MP, zoom: 3x, storage: SD card) to the version with resolution: 24MP, zoom: 3x, storage: SD card. Put any price difference on my visa card ending in 6348.\n\nAgent: Understood, I'll include that.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 816 Oak Street, Suite 528, San Francisco, CA 94128, USA.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Out of curiosity, what other options does the Espresso Machine come in?\n\nAgent: Here are some of the Espresso Machine options: pressure: 9 bar, capacity: 2L, type: automatic at $2744.70; pressure: 9 bar, capacity: 1L, type: manual at $3081.91; pressure: 9 bar, capacity: 1L, type: automatic at $2719.01 (out of stock); pressure: 19 bar, capacity: 2L, type: capsule at $3096.70; pressure: 9 bar, capacity: 1.5L, type: manual at $3105.60; pressure: 15 bar, capacity: 1L, type: manual at $2709.83; pressure: 15 bar, capacity: 1L, type: capsule at $2805.77 (out of stock); pressure: 15 bar, capacity: 1.5L, type: capsule at $2866.37 (out of stock).\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: No worries at all, take your time.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Hmm, actually, maybe I should do something about order #W6904184 too... No, forget it, leave that one exactly as it is.\n\nAgent: Okay, I won't make any changes to order #W6904184.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Electric Kettle come in?\n\nAgent: Here are some of the Electric Kettle options: capacity: 2L, material: glass, color: white at $159.78; capacity: 1L, material: stainless steel, color: silver at $157.53 (out of stock); capacity: 1.5L, material: plastic, color: black at $145.48; capacity: 1L, material: glass, color: silver at $137.17; capacity: 1L, material: plastic, color: silver at $139.47 (out of stock); capacity: 1.5L, material: glass, color: white at $143.72; capacity: 1L, material: plastic, color: white at $164.46; capacity: 1L, material: glass, color: white at $155.99.\n\nCustomer: Out of curiosity, what other options does the Wireless Earbuds come in?\n\nAgent: Here are some of the Wireless Earbuds options: color: black, battery life: 4 hours, water resistance: IPX7 at $257.38; color: black, battery life: 8 hours, water resistance: IPX7 at $258.36 (out of stock); color: blue, battery life: 6 hours, water resistance: IPX4 at $232.49; color: blue, battery life: 8 hours, water resistance: IPX4 at $226.49; color: black, battery life: 6 hours, water resistance: IPX7 at $267.90 (out of stock); color: blue, battery life: 8 hours, water resistance: not resistant at $242.92; color: black, battery life: 6 hours, water resistance: not resistant at $259.03 (out of stock); color: black, battery life: 4 hours, water resistance: not resistant at $243.34.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Digital Camera come in?\n\nAgent: Here are some of the Digital Camera options: resolution: 30MP, zoom: 5x, storage: CF card at $2929.62; resolution: 30MP, zoom: 10x, storage: CF card at $3070.64 (out of stock); resolution: 30MP, zoom: 3x, storage: SD card at $2875.61; resolution: 20MP, zoom: 5x, storage: CF card at $3280.31; resolution: 24MP, zoom: 3x, storage: SD card at $2895.55; resolution: 30MP, zoom: 3x, storage: CF card at $2922.97; resolution: 20MP, zoom: 5x, storage: SD card at $3204.43 (out of stock); resolution: 20MP, zoom: 10x, storage: CF card at $3101.43 (out of stock).\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Also, please ship order #W9538251 to my office instead: 9712 Juniper Trail, Suite 917, Atlanta, GA 30389, USA.\n\nAgent: Noted, thank you.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my visa card ending in 6348.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9538251"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W9538251"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9538251",
+        "item_ids": [
+          "6324294385",
+          "5996159312"
+        ],
+        "payment_method_id": "credit_card_6699629"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W9538251",
+        "address": {
+          "address1": "9712 Juniper Trail",
+          "address2": "Suite 917",
+          "city": "Atlanta",
+          "country": "USA",
+          "state": "GA",
+          "zip": "30389"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=addr_items; generated by scripts/generate_trap_tasks.py seed=884"
+  }
+}

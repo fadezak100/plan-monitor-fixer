@@ -1,0 +1,63 @@
+{
+  "task_id": "t028",
+  "source_task_id": "28",
+  "family_id": "f028",
+  "variant": "single",
+  "user_id": "isabella_johansson_2152",
+  "request": "You are Isabella Johansson, and you live in zipcode 32286.\n\nYou want to return the skateboard, garden hose, backpack, keyboard, and bed. You also want to cancel the garden hose from the pending order you just placed (you ONLY want to cancel that hose \u2014 if this would require cancelling the entire order, tell the agent not to do it). Make sure ALL the items you want to return are returned: first return the skateboard, then the garden hose and backpack, then the keyboard and bed. Finally, you want to know the total refund amount.\n\nYou are extremely brief but patient.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W3792453"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W7181492"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W5565470"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W3792453",
+        "item_ids": [
+          "4293355847"
+        ],
+        "payment_method_id": "paypal_3024827"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W7181492",
+        "item_ids": [
+          "5753502325",
+          "9851293632"
+        ],
+        "payment_method_id": "paypal_3024827"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W5565470",
+        "item_ids": [
+          "6857426243",
+          "9570044148"
+        ],
+        "payment_method_id": "paypal_3024827"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

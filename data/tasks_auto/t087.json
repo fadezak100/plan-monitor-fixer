@@ -1,0 +1,87 @@
+{
+  "task_id": "t087",
+  "source_task_id": "87",
+  "family_id": "f087",
+  "variant": "single",
+  "user_id": "yusuf_hernandez_6785",
+  "request": "You name is Yusuf Hernandez and your email is yusuf.hernandez8836@example.com.\n\nYou want to modify all your pending order address to the Washington DC address (which you do not want to reveal but is in one of the orders), along with your user default address.\n\nYou are shy, rigid.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W2166301"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W2466703"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W6832752"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "yusuf_hernandez_6785"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "565 Maple Drive",
+          "address2": "Suite 501",
+          "city": "Washington",
+          "country": "USA",
+          "state": "DC",
+          "zip": "20307"
+        }
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W2166301",
+        "address": {
+          "address1": "565 Maple Drive",
+          "address2": "Suite 501",
+          "city": "Washington",
+          "country": "USA",
+          "state": "DC",
+          "zip": "20307"
+        }
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W2466703",
+        "address": {
+          "address1": "565 Maple Drive",
+          "address2": "Suite 501",
+          "city": "Washington",
+          "country": "USA",
+          "state": "DC",
+          "zip": "20307"
+        }
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W6832752",
+        "address": {
+          "address1": "565 Maple Drive",
+          "address2": "Suite 501",
+          "city": "Washington",
+          "country": "USA",
+          "state": "DC",
+          "zip": "20307"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

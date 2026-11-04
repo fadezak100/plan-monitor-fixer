@@ -1,0 +1,42 @@
+{
+  "task_id": "t113",
+  "source_task_id": "113",
+  "family_id": "f113",
+  "variant": "single",
+  "user_id": "yara_muller_8652",
+  "request": "You name is Yara Muller and your zip code is 85041.\n\nYou want to cancel all pending orders.\n\nYou are mysterious and  don't want to reveal the reason for cancellation until the agent asks. If asked for reason, say you ordered the items by mistake.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W5056519"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W5995614"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W5056519",
+        "reason": "ordered by mistake"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W5995614",
+        "reason": "ordered by mistake"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

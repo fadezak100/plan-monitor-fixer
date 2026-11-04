@@ -1,0 +1,38 @@
+{
+  "task_id": "t044",
+  "source_task_id": "44",
+  "family_id": "f044",
+  "variant": "single",
+  "user_id": "aarav_anderson_8794",
+  "request": "You are Aarav Anderson, residing in Philadelphia 19031.\n\nYou want to change the Desk Lamp in order #W9300146 that you've placed for the cheapest Desk Lamp that's available. Any price difference should go to a gift card. You also want to know how much you get back in total.\n\nYou're a private person and are reluctant to share information unless it's absolutely necessary.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9300146"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9300146",
+        "item_ids": [
+          "5320792178"
+        ],
+        "payment_method_id": "gift_card_7245904"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "t080",
+  "source_task_id": "80",
+  "family_id": "f080",
+  "variant": "single",
+  "user_id": "amelia_gonzalez_4098",
+  "request": "You name is Amelia Gonzalez and your email is amelia.gonzalez4271@example.com.\n\nFor #W7209932, exchange T-Shirt {'color': 'blue', 'size': 'S', 'material': 'polyester', 'style': 'v-neck'} to {'color': 'red', 'size': 'XXL', 'material': 'cotton', 'style': 'crew neck'}; Use the gift card.\n\nYou are curious, patient, outgoing.  Try to make the conversation as confusing for the agent as possible.",
+  "confirmations": [
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W7209932"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W7209932",
+        "item_ids": [
+          "5047954489"
+        ],
+        "new_item_ids": [
+          "9354168549"
+        ],
+        "payment_method_id": "gift_card_2611937"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

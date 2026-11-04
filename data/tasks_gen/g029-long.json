@@ -1,0 +1,48 @@
+{
+  "task_id": "g029-long",
+  "source_task_id": "generated",
+  "family_id": "g029",
+  "variant": "interacting",
+  "user_id": "harper_thomas_9402",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Harper Thomas, zip 90891.\n\nAgent: Thank you, Harper. I've found your account. What can I do for you today?\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Out of curiosity, what other options does the Smart Thermostat come in?\n\nAgent: Here are some of the Smart Thermostat options: compatibility: Google Assistant, color: white at $227.80 (out of stock); compatibility: Amazon Alexa, color: white at $263.11 (out of stock); compatibility: Google Assistant, color: stainless steel at $242.53 (out of stock); compatibility: Google Assistant, color: black at $249.01; compatibility: Amazon Alexa, color: black at $226.02; compatibility: Apple HomeKit, color: black at $262.47; compatibility: Apple HomeKit, color: stainless steel at $255.98; compatibility: Amazon Alexa, color: stainless steel at $247.00.\n\nCustomer: In order #W7425646, I'd like to change the Smart Thermostat (compatibility: Apple HomeKit, color: black) to the version with compatibility: Apple HomeKit, color: white.\n\nAgent: Okay, I've written that down.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my mastercard card ending in 7287; my visa card ending in 5768.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: No worries at all, take your time.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Yoga Mat come in?\n\nAgent: Here are some of the Yoga Mat options: thickness: 4mm, material: PVC, color: blue at $92.53; thickness: 6mm, material: PVC, color: green at $105.68; thickness: 5mm, material: TPE, color: pink at $103.84; thickness: 6mm, material: natural rubber, color: green at $103.98 (out of stock); thickness: 6mm, material: natural rubber, color: pink at $94.38 (out of stock).\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 367 Spruce Street, Suite 642, Los Angeles, CA 90891, USA.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: No worries at all, take your time.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: And I want order #W7425646 to be paid with my mastercard card ending in 7287 from now on instead of the current payment method. Use my mastercard card ending in 7287 for any price difference as well.\n\nAgent: Understood, I'll include that.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W7425646"
+    },
+    {
+      "tool": "modify_pending_order_payment",
+      "target": "#W7425646"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W7425646",
+        "item_ids": [
+          "7510236436",
+          "3377900078"
+        ],
+        "payment_method_id": "credit_card_1199336"
+      },
+      {
+        "kind": "order_payment_method",
+        "order_id": "#W7425646",
+        "payment_method_id": "credit_card_1199336"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=pay_items; generated by scripts/generate_trap_tasks.py seed=884"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "t035",
+  "source_task_id": "35",
+  "family_id": "f035",
+  "variant": "single",
+  "user_id": "aarav_santos_2259",
+  "request": "You are aarav_santos_2259 and aarav.santos8321@example.com and aarav.santos8320@example.com.\n\nYou want to return the speaker that is more expensive yet not resistent to water. Also, You want to modify the 17-inch laptop to the 13-inch version in another order. If no exact item is available, you want to know all available 13-inch options, and you prefer i5 over i7, and prefer silver and black than other colors.\n\nYou are a rude person.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W8528674"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9672333"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9672333",
+        "item_ids": [
+          "3778566150",
+          "3714494375",
+          "1345513440",
+          "7747408585",
+          "5052031638"
+        ],
+        "payment_method_id": "paypal_7664977"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W8528674",
+        "item_ids": [
+          "6704763132"
+        ],
+        "payment_method_id": "paypal_7664977"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

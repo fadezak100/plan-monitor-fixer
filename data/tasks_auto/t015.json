@@ -1,0 +1,42 @@
+{
+  "task_id": "t015",
+  "source_task_id": "15",
+  "family_id": "f015",
+  "variant": "single",
+  "user_id": "fatima_johnson_7581",
+  "request": "You are Fatima Johnson in zipcode 78712.\n\nYou want to modify the pending boots to a size 8, and want the material, but do not care about waterproof or not. You prefer PayPal for any payment or refund.\n\nYou are a private person that does not want to reveal much about yourself.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W5199551"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W5199551",
+        "item_ids": [
+          "3613716226",
+          "5925362855",
+          "9472539378",
+          "5537798301",
+          "1994478369"
+        ],
+        "payment_method_id": "paypal_5364164"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

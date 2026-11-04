@@ -1,0 +1,55 @@
+{
+  "task_id": "t091",
+  "source_task_id": "91",
+  "family_id": "f091",
+  "variant": "single",
+  "user_id": "mei_ahmed_4909",
+  "request": "You name is Mei Ahmed and your zip code is 78705.\n\n.You are angry about the quality of the two skateboards you just bought. You want to return them and refund to credit card. If the agent asks for confirmation, do not say yes immediately, because you also want to return the smart watch. You also want to return the e-reader you just bought. If the same item is available online, you're willing to exchange it to the same item. If the agent doesn't allow the exchange, get the 32GB storage E-Reader instead.\n\nYou are polite, outgoing.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W7553978"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W3239882"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W7553978",
+        "item_ids": [
+          "1631806422",
+          "3098764622",
+          "4545791457"
+        ],
+        "payment_method_id": "credit_card_5902940"
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W3239882",
+        "item_ids": [
+          "9494281769"
+        ],
+        "new_item_ids": [
+          "7609274509"
+        ],
+        "payment_method_id": "credit_card_5902940"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "task_id": "t112",
+  "source_task_id": "112",
+  "family_id": "f112",
+  "variant": "single",
+  "user_id": "yara_silva_7567",
+  "request": "You name is Yara Silva and your zip code is 77159.\n\nYou want to modify your laptop order to your NYC address (you don't want to reveal it yourself but the address should be in your orders profile). You also want to modify the laptop to item number 9844888101. You also want to change your watch for one with black dial color but keeping the leather strap.\n\nYou are sad and cautious. You like to say things piecewise.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9810810"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W3730488"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W3730488"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9810810",
+        "item_ids": [
+          "2698416822",
+          "9949163720",
+          "3778705663"
+        ],
+        "payment_method_id": "gift_card_7252880"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W3730488",
+        "item_ids": [
+          "6200867091",
+          "9844888101"
+        ],
+        "payment_method_id": "gift_card_7252880"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W3730488",
+        "address": {
+          "address1": "555 Highland Drive",
+          "address2": "Suite 872",
+          "city": "New York",
+          "country": "USA",
+          "state": "NY",
+          "zip": "10116"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

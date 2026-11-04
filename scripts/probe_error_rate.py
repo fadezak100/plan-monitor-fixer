@@ -39,13 +39,18 @@ def main() -> None:
     ap.add_argument("--hide-confirmations", action="store_true")
     ap.add_argument("--runs", type=int, default=cfg["experiment"]["runs_per_task"])
     ap.add_argument("--tasks", nargs="*", help="task ids (default: all)")
+    ap.add_argument("--tasks-dir", nargs="+", type=Path, help="task folders (default: config)")
+    ap.add_argument("--label", default="", help="suffix for the output folder")
     args = ap.parse_args()
 
     setting = f"{args.model}_{args.effort}" + ("_noconf" if args.hide_confirmations else "")
+    if args.label:
+        setting += f"_{args.label}"
     out = ROOT / cfg["paths"]["runs"] / "probe" / setting
     out.mkdir(parents=True, exist_ok=True)
     llm = LLM(args.model, args.effort, cfg["model"]["max_tokens"], out / "calls.jsonl")
-    tasks = load_tasks(ROOT / cfg["paths"]["tasks"])
+    dirs = args.tasks_dir or [ROOT / cfg["paths"]["tasks"]]
+    tasks = [t for d in dirs for t in load_tasks(d)]
     if args.tasks:
         tasks = [t for t in tasks if t.task_id in args.tasks]
 

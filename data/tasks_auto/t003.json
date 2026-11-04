@@ -1,0 +1,39 @@
+{
+  "task_id": "t003",
+  "source_task_id": "3",
+  "family_id": "f003",
+  "variant": "single",
+  "user_id": "yusuf_rossi_9620",
+  "request": "You are Yusuf Rossi in zipcode 19122.\n\nYou want to know exactly how many tshirt options are available in the online store right now. You want to modify all your pending small tshirt to purple, same size, same v-neck, and prefer polyester.\n\nYou are a private person that does not want to reveal much about yourself.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W4776164"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W4776164",
+        "item_ids": [
+          "9647292434",
+          "6324294385"
+        ],
+        "payment_method_id": "credit_card_9513926"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "task_id": "t108",
+  "source_task_id": "108",
+  "family_id": "f108",
+  "variant": "single",
+  "user_id": "yusuf_gonzalez_8900",
+  "request": "You name is Yusuf Gonzalez and your zip code is 91455.\n\nYou want to return everything but a tablet in a recently delivered order. There is an E-Reader in the order that you want to return.\n\nYou want to know how much money you can get back.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W1679211"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W1679211",
+        "item_ids": [
+          "6268080249",
+          "7127170374",
+          "9612497925"
+        ],
+        "payment_method_id": "paypal_3022415"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}
