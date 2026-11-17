@@ -22,13 +22,15 @@ uv run pytest                            # model unit tests + agreement tests ag
 | `src/planfix/feedback/` | Week 2: binary / full-trace / minimal-history feedback |
 | `src/planfix/agent/` | LLM client (token logging), plan schema, planner + prompts |
 | `src/planfix/tasks/` | Task schema and drafting from tau2 tasks |
-| `src/planfix/eval/` | tau2 bridge (ground truth); metrics and stats in weeks 4–5 |
+| `src/planfix/eval/` | tau2 bridge (ground truth), checker validation, outcome metrics, cluster bootstrap |
 | `src/planfix/refspec/` | Week 2: independent reference model (see its README) |
 | `data/candidates.csv` | All usable tau2 Retail tasks with interaction features |
 | `data/tasks/` | Adapted tasks (drafts until reviewed — see `data/tasks/README.md`) |
 | `data/tasks_gen/` | **Main set:** 100 generated ordering-trap families, each in a plain and a long-context form |
 | `data/tasks_gen_plans.json` | The generator's valid and mention-order plans per family (never shown to the model) |
 | `rules_review.md` | Independent rule sign-off |
+| `results/` | Saved initial plans, repairs and outcomes behind the paper's numbers |
+| `paper/` | Draft (`paper.md`) and figures |
 | `third_party/tau2-bench` | Pinned tau2-bench submodule |
 
 ## Scripts
@@ -41,4 +43,8 @@ uv run python scripts/generate_trap_tasks.py       # rebuild data/tasks_gen/ (ma
 uv run python scripts/validate_checker.py tau2     # checker vs tau2 on bounded plans over the main set
 uv run python scripts/gen_plans.py                 # week 3: initial plans (tasks x 3 runs) -> runs/initial/
 uv run python scripts/gen_plans.py --summary       # initial error rates from the saved plans
+uv run python scripts/run_repairs.py               # week 4: every feedback condition on the failed plans -> runs/repair/
+uv run python scripts/analyze.py                   # results tables with clustered bootstrap CIs
+uv run python scripts/make_figures.py              # paper/figures/
+uv run python scripts/export_results.py            # runs/ -> results/ (tracked, no raw API logs)
 ```

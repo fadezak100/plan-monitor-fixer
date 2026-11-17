@@ -21,12 +21,14 @@ from planfix.agent.plan_schema import Plan
 from planfix.agent.planner import system_prompt
 from planfix.checker.simulate import Trace, simulate
 from planfix.feedback import RENDERERS
+from planfix.feedback.exploratory import EXPLORATORY
 from planfix.model.actions import ToolCall
 from planfix.model.state import State
 from planfix.tasks.schema import AdaptedTask
 
 SELF_CRITIQUE = (Path(__file__).parent / "prompts" / "self_critique.md").read_text().strip()
-CONDITIONS = (*RENDERERS, "self_critique")
+CONDITIONS = (*RENDERERS, "self_critique")  # the frozen study
+ALL_RENDERERS = {**RENDERERS, **EXPLORATORY}  # plus post-freeze exploratory variants
 
 
 @dataclass
@@ -42,7 +44,7 @@ class Round:
 def feedback_for(condition: str, trace: Trace) -> str:
     if condition == "self_critique":
         return SELF_CRITIQUE
-    return RENDERERS[condition](trace)
+    return ALL_RENDERERS[condition](trace)
 
 
 def repair(
@@ -60,8 +62,10 @@ def repair(
     `initial` is the state the plan starts from (with the task's confirmations). Returns
     the rounds actually run; `messages` is not modified.
     """
-    if condition not in CONDITIONS:
-        raise ValueError(f"unknown condition {condition!r}; expected one of {CONDITIONS}")
+    if condition not in CONDITIONS and condition not in EXPLORATORY:
+        raise ValueError(
+            f"unknown condition {condition!r}; expected one of {(*CONDITIONS, *EXPLORATORY)}"
+        )
     messages = list(messages)
     rounds: list[Round] = []
     for index in range(1, max_rounds + 1):
