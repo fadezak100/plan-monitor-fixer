@@ -9,6 +9,7 @@ so an output that fails validation is still logged before the error is raised.
 from __future__ import annotations
 
 import json
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -73,11 +74,16 @@ class LLM:
         self.max_tokens = max_tokens
         self.log_path = log_path
         self.client = client or anthropic.Anthropic()
+        self._log_lock = threading.Lock()  # runners call parse() from several threads
 
     def parse(
         self, system: str, messages: list[dict], output_format: type[T], tag: dict | None = None
-    ) -> tuple[T, Usage]:
-        """Run one structured-output request. `tag` (task id, run, condition...) is logged."""
+    ) -> tuple[T, Usage, list[dict]]:
+        """Run one structured-output request. `tag` (task id, run, condition...) is logged.
+
+        Also returns the response content blocks, to be sent back unchanged as the
+        assistant turn in a follow-up request (thinking blocks included).
+        """
         started = time.time()
         schema = transform_schema(TypeAdapter(output_format).json_schema())
         response = self.client.messages.create(
@@ -91,6 +97,7 @@ class LLM:
             },
         )
         usage = Usage.from_response(response.usage)
+        content = [b.model_dump(mode="json") for b in response.content]
         self._log(
             {
                 "tag": tag or {},
@@ -101,7 +108,7 @@ class LLM:
                 "system": system,
                 "messages": messages,
                 "stop_reason": response.stop_reason,
-                "content": [b.model_dump(mode="json") for b in response.content],
+                "content": content,
                 "usage": usage.__dict__,
             }
         )
@@ -111,11 +118,11 @@ class LLM:
             raise IncompleteOutputError(f"stop_reason={response.stop_reason}")
         text = "".join(b.text for b in response.content if b.type == "text")
         try:
-            return output_format.model_validate_json(text), usage
+            return output_format.model_validate_json(text), usage, content
         except ValidationError as e:
             raise InvalidOutputError(str(e)) from e
 
     def _log(self, record: dict) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.log_path.open("a") as f:
+        with self._log_lock, self.log_path.open("a") as f:
             f.write(json.dumps(record) + "\n")

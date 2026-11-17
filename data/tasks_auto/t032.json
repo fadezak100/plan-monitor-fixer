@@ -1,0 +1,55 @@
+{
+  "task_id": "t032",
+  "source_task_id": "32",
+  "family_id": "f032",
+  "variant": "single",
+  "user_id": "olivia_lopez_3865",
+  "request": "You are Olivia Lopez, and you live in Texas in zipcode 76171.\n\nYou just lost your tablet you just received and are in a bad mood. You want to know the tracking number of the order, and if the agent can help you refund or reorder the tablet. (You know it's a long shot, but you want to try). If not, cancel the charger you just bought, because it goes with the tablet... Also cancel the boot and kettle, and return the sneaker.\n\nYou like to do one thing at a time, and reveal minimal information about yourself.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W9373487"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W5481803"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W7449508"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W9373487",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W5481803",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W7449508",
+        "item_ids": [
+          "6477915553"
+        ],
+        "payment_method_id": "gift_card_7711863"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

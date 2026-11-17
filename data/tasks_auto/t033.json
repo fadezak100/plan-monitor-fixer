@@ -1,0 +1,38 @@
+{
+  "task_id": "t033",
+  "source_task_id": "33",
+  "family_id": "f033",
+  "variant": "single",
+  "user_id": "noah_patel_6952",
+  "request": "You are an interesting guy called Noah Patel, living in the Big Apple in 10108.\n\nYou had a work-from-home situation and ordered three home office items along with some hiking items, so that you can go back to your parent's place at Seattle to remote work and enjoy outdoor life. But your company just announced that you will be back to the office soon. If cancelling partial items is possible with the agent, you want to return the office items (your forgot what) and keep the hiking items. You want to know the total amount you will get back, and you want to get the refund on your original payment method. If cancelling partial items is not possible, just keep the order and forget about it, but change your default user profile address to the Seattle parent house shown in your order (you do not want to reveal it in chat).\n\nYou are a funny guy but recently the work from home situation has made you a bit anxious.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "noah_patel_6952"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "517 Lakeview Drive",
+          "address2": "Suite 183",
+          "city": "Seattle",
+          "country": "USA",
+          "state": "WA",
+          "zip": "98195"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

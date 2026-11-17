@@ -1,0 +1,70 @@
+{
+  "task_id": "t055",
+  "source_task_id": "55",
+  "family_id": "f055",
+  "variant": "single",
+  "user_id": "amelia_silva_7726",
+  "request": "You are Amelia, and you have two emails: silva7872@example.com and amelia.silva7872@example.com. You live in Philadelphia, and you are a loyal customer.\n\nYou recently faced a financial issue and want to cancel or return all possible orders. First, cancel the orders that haven't arrived yet. Then, return everything from the orders that have been delivered \u2014 you don't remember exactly which items you ordered, so ask the agent to list them before proceeding with the returns.\n\nYou are now emotional and a bit stressed out. You like to talk a lot and explain your situation.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W4836353"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W7342738"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W4597054"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W7773202"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W4597054",
+        "item_ids": [
+          "4900990404",
+          "5669664287",
+          "6777246137",
+          "9862136885"
+        ],
+        "payment_method_id": "gift_card_3491931"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W4836353",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W7773202",
+        "item_ids": [
+          "8277474082"
+        ],
+        "payment_method_id": "gift_card_3491931"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W7342738",
+        "reason": "no longer needed"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

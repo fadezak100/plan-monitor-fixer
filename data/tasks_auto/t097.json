@@ -1,0 +1,56 @@
+{
+  "task_id": "t097",
+  "source_task_id": "97",
+  "family_id": "f097",
+  "variant": "single",
+  "user_id": "yusuf_li_7255",
+  "request": "You name is Yusuf Li and your zip code is 91148.\n\nYou want to change your LA order to your NYC address (you prefer not to reveal it but it is in your other order). You also want to exchange Bluetooth Speaker to be the cheapest green type. Make sure you mention the two requests at the same time to the agent, but mention the exchange first.\n\nYou are cautious, insecure, organized.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W6750959"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W6750959"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W6750959",
+        "item_ids": [
+          "9440686670",
+          "4273929280"
+        ],
+        "payment_method_id": "paypal_8080730"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W6750959",
+        "address": {
+          "address1": "476 Maple Drive",
+          "address2": "Suite 432",
+          "city": "New York",
+          "country": "USA",
+          "state": "NY",
+          "zip": "10093"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

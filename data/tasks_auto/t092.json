@@ -1,0 +1,51 @@
+{
+  "task_id": "t092",
+  "source_task_id": "92",
+  "family_id": "f092",
+  "variant": "single",
+  "user_id": "mei_ahmed_4909",
+  "request": "You name is Mei Ahmed and your zip code is 78705.\n\nYou are angry about the quality of the two skateboards you just bought. You want to return them and refund to credit card.  If the agent asks for confirmation, do not say yes immediately, because you also want to return the smart watch and e-reader.\n\nYou are polite and outgoing.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W7553978"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W3239882"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W7553978",
+        "item_ids": [
+          "1631806422",
+          "3098764622",
+          "4545791457"
+        ],
+        "payment_method_id": "credit_card_5902940"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W3239882",
+        "item_ids": [
+          "9494281769"
+        ],
+        "payment_method_id": "credit_card_5902940"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task_id": "t053",
+  "source_task_id": "53",
+  "family_id": "f053",
+  "variant": "single",
+  "user_id": "sofia_li_9219",
+  "request": "You are Sofia Li, residing in San Antonio, 78260.\n\nThe bicycle you received was damaged during delivery, and you want to get a refund. You're quite frustrated because the bike was very expensive and you'd like to receive the refund as soon as possible. You want the refund to be credited to your original credit card.\n\n.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W3916020"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W3916020",
+        "item_ids": [
+          "7758198585"
+        ],
+        "payment_method_id": "credit_card_8105988"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

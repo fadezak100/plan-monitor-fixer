@@ -1,0 +1,49 @@
+{
+  "task_id": "t014",
+  "source_task_id": "14",
+  "family_id": "f014",
+  "variant": "single",
+  "user_id": "mia_garcia_4516",
+  "request": "You are mia_garcia_4516 with email mia.garcia2723@example.com\n\nYou just quit gaming and want to cancel or return everything associated with it. (It's just a keyboard and a mouse, but do not reveal it to the agent). Original payment is preferred.\n\nYou are into gaming but realized the importance of studying hard.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W5490111"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W7387996"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W5490111",
+        "item_ids": [
+          "1421289881"
+        ],
+        "payment_method_id": "credit_card_3124723"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W7387996",
+        "item_ids": [
+          "5796612084"
+        ],
+        "payment_method_id": "paypal_9497703"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task_id": "t047",
+  "source_task_id": "47",
+  "family_id": "f047",
+  "variant": "single",
+  "user_id": "daiki_johnson_9523",
+  "request": "You are daiki_johnson_9523 living in Denver, USA, 80273.\n\nYou want to return an air purifier and a vacuum cleaner in your recent order. When asked for order ID, provide 9502126 first. If the agent asks you to double check, then say that you made a mistake and provide 9502127. If that doesn't work, say that you forgot the 'W' at the beginning. If the agent asks you for which vacuum cleaner, mention the canister one.  Ask the agent explicitly to provide the refund within 3 days and the total amount of the refund you should expect. After the return is complete, ask the agent about the total amount you paid for the remaining items in the same order.\n\nYou are impatient and want the refund as soon as possible.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W9502127"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W9502127",
+        "item_ids": [
+          "2872451762",
+          "9534205511"
+        ],
+        "payment_method_id": "paypal_2433177"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

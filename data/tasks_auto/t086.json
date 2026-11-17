@@ -1,0 +1,55 @@
+{
+  "task_id": "t086",
+  "source_task_id": "86",
+  "family_id": "f086",
+  "variant": "single",
+  "user_id": "yusuf_hernandez_6785",
+  "request": "You name is Yusuf Hernandez and your email is yusuf.hernandez8836@example.com.\n\nYou want to exchange your Fleece Jacket to red color and half zipper. You also want to want to change your default address to your Washington DC address (which you do not want to reveal but is in one of the orders).\n\nYou are shy, rigid.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W2466703"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "yusuf_hernandez_6785"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "565 Maple Drive",
+          "address2": "Suite 501",
+          "city": "Washington",
+          "country": "USA",
+          "state": "DC",
+          "zip": "20307"
+        }
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W2466703",
+        "item_ids": [
+          "7848293342",
+          "4894369688",
+          "8733974883"
+        ],
+        "payment_method_id": "paypal_7529813"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

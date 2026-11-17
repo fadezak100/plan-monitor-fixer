@@ -1,0 +1,33 @@
+{
+  "task_id": "t066",
+  "source_task_id": "66",
+  "family_id": "f066",
+  "variant": "single",
+  "user_id": "aarav_lee_1982",
+  "request": "You are Aarav Lee. You live in Phoenix, AZ 85025.\n\nYou want to change the luggage set in your order for a coat.  Your goal is to change the order. If there is no way to do that, return the item specifically. If there are any issues, cancel the entire order.\n\n.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3361211"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W3361211",
+        "reason": "no longer needed"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

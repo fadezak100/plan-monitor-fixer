@@ -1,0 +1,41 @@
+{
+  "task_id": "t018",
+  "source_task_id": "18",
+  "family_id": "f018",
+  "variant": "single",
+  "user_id": "mei_davis_8935",
+  "request": "You are Mei Davis in zipcode 80217.\n\nYou want to return the office chair because it came with some broken pieces. But if the agent asks you for confirm, you say you want to rethink for a while, and then change your mind to exchange for the same item. If the agent mentions that the same product is not available, ask for a gray office chair with fixed armrest made of leather instead.\n\nYou are in debt and sad today, but very brief.",
+  "confirmations": [
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W2890441"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W2890441",
+        "item_ids": [
+          "8069050545"
+        ],
+        "new_item_ids": [
+          "1071497737"
+        ],
+        "payment_method_id": "credit_card_1061405"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

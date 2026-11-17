@@ -1,0 +1,44 @@
+{
+  "task_id": "t022",
+  "source_task_id": "22",
+  "family_id": "f022",
+  "variant": "single",
+  "user_id": "ethan_garcia_1261",
+  "request": "You are Ethan Garcia, and you live in Denver, 80280.\n\nYou want to change your user address and all possible order addresses to be 101 Highway, New York, 10001 (including the orders). Once the agent has confirmed the changes for the default address AND the order addresses, then you regret it and want to change the user address back to the original address.\n\nYou are a mysterious person and do not want to reveal much about yourself.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "ethan_garcia_1261"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W9911714"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_address",
+        "order_id": "#W9911714",
+        "address": {
+          "address1": "101 Highway",
+          "address2": "",
+          "city": "New York",
+          "country": "USA",
+          "state": "NY",
+          "zip": "10001"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

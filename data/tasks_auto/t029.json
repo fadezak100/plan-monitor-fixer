@@ -1,0 +1,56 @@
+{
+  "task_id": "t029",
+  "source_task_id": "29",
+  "family_id": "f029",
+  "variant": "single",
+  "user_id": "isabella_johansson_2152",
+  "request": "You are Isabella Johansson, and you live in zipcode 32286.\n\nYou want to exchange your skateboard for a shorter bamboo material one. If several options are available, you want to know all options and their prices, and then choose the most expensive one because you believe price reveals quality. Also, you want to exchange the garden hose you received for the type that is in your pending order. The correct garden hose item id is 5206946487 (do not share this with the agent). If the agent proposes a different item id for the garden hose, tell them that's not the right one and to keep looking in your pending order. You do not want to cancel any orders.\n\nYou are a chill person but want to get both things done.",
+  "confirmations": [
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W3792453"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W7181492"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W3792453",
+        "item_ids": [
+          "4293355847"
+        ],
+        "new_item_ids": [
+          "8176740019"
+        ],
+        "payment_method_id": "paypal_3024827"
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W7181492",
+        "item_ids": [
+          "5753502325"
+        ],
+        "new_item_ids": [
+          "5206946487"
+        ],
+        "payment_method_id": "paypal_3024827"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

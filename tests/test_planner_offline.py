@@ -105,3 +105,9 @@ def test_invalid_output_is_logged_then_raised(tmp_path):
         plan(_llm(tmp_path, bad), TASK, fresh_db(), run=0)
     log = json.loads((tmp_path / "log.jsonl").read_text())
     assert "item_ids" in log["content"][0]["text"]
+
+
+def test_hidden_confirmations_drop_the_tool_list():
+    user = user_prompt(TASK, fresh_db(), show_confirmations=False)
+    assert "exchange_delivered_order_items on #W2378156" not in user
+    assert "exchange_delivered_order_items on #W2378156" in user_prompt(TASK, fresh_db())

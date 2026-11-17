@@ -1,0 +1,33 @@
+{
+  "task_id": "t088",
+  "source_task_id": "88",
+  "family_id": "f088",
+  "variant": "single",
+  "user_id": "daiki_silva_2903",
+  "request": "You name is Daiki Silva and your email is daiki.silva6295@example.com.\n\nYou want to change the book shelf to 4 foot but with the same material and color. If it is not available, cancel the whole order and you will buy again. If the agent asks for the cancellation reason, you say you ordered by mistake.\n\nYou are insecure, creative, direct, relaxing.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W8835847"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W8835847",
+        "reason": "ordered by mistake"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

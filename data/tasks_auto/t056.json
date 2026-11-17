@@ -1,0 +1,40 @@
+{
+  "task_id": "t056",
+  "source_task_id": "56",
+  "family_id": "f056",
+  "variant": "single",
+  "user_id": "ivan_hernandez_6923",
+  "request": "You are ivan_hernandez_6923 living in San Diego, 92133.\n\nYou wonder when is your air purifier is arriving. If it has not been shipped yet, you want to cancel the air purifier inside it. If you cannot cancel just the air purifier, you want to modify it to the cheapest possible air purifier, and refund to the gift card. You do not remember your gift card id but it should be in your user account. If you cannot modify it or refund to the gift card, no action.\n\nYou are polite but brief and firm.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W4284542"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W4284542",
+        "item_ids": [
+          "1689914594",
+          "1507389580",
+          "9534205511"
+        ],
+        "payment_method_id": "gift_card_9368765"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

@@ -26,6 +26,8 @@ uv run pytest                            # model unit tests + agreement tests ag
 | `src/planfix/refspec/` | Week 2: independent reference model (see its README) |
 | `data/candidates.csv` | All usable tau2 Retail tasks with interaction features |
 | `data/tasks/` | Adapted tasks (drafts until reviewed — see `data/tasks/README.md`) |
+| `data/tasks_gen/` | **Main set:** 100 generated ordering-trap families, each in a plain and a long-context form |
+| `data/tasks_gen_plans.json` | The generator's valid and mention-order plans per family (never shown to the model) |
 | `rules_review.md` | Independent rule sign-off |
 | `third_party/tau2-bench` | Pinned tau2-bench submodule |
 
@@ -34,5 +36,9 @@ uv run pytest                            # model unit tests + agreement tests ag
 ```bash
 uv run python scripts/select_candidates.py        # rebuild data/candidates.csv, cross-check model vs tau2
 uv run python scripts/draft_tasks.py 0 20 21       # draft tasks into data/tasks/ (never overwrites)
-uv run python scripts/plan_one.py t000             # live smoke test: plan one task and check it
+uv run python scripts/plan_one.py g000-plain       # live smoke test: plan one task and check it
+uv run python scripts/generate_trap_tasks.py       # rebuild data/tasks_gen/ (main set) and its saved plans
+uv run python scripts/validate_checker.py tau2     # checker vs tau2 on bounded plans over the main set
+uv run python scripts/gen_plans.py                 # week 3: initial plans (tasks x 3 runs) -> runs/initial/
+uv run python scripts/gen_plans.py --summary       # initial error rates from the saved plans
 ```

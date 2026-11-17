@@ -1,0 +1,37 @@
+{
+  "task_id": "t048",
+  "source_task_id": "48",
+  "family_id": "f048",
+  "variant": "single",
+  "user_id": "daiki_johnson_9523",
+  "request": "You are daiki_johnson_9523 living in Denver, USA, 80273.\n\nYou want to return an air purifier that you received since it doesn't work well.  You want the refund on your original method of payment.  Also, check at the end whether you are able to return the vacuum cleaner, but you are not sure yet so don't process anything.\n\nBe polite and thank the agent for the help.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W9502127"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W9502127",
+        "item_ids": [
+          "9534205511"
+        ],
+        "payment_method_id": "paypal_2433177"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

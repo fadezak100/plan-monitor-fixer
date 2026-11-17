@@ -1,0 +1,37 @@
+{
+  "task_id": "t019",
+  "source_task_id": "19",
+  "family_id": "f019",
+  "variant": "single",
+  "user_id": "mei_davis_8935",
+  "request": "You are Mei Davis in zipcode 80217.\n\nYou want to return the water bottle, and exchange the pet bed and office chair to the cheapest version. Mention the two things together and you want to get both done. If and only if you can only do one of the two things, you prefer to do whatever saves you most money. Ask the agent how much money you can save in both options.\n\nYou are in debt and sad today, but very brief.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W2890441"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W2890441",
+        "item_ids": [
+          "2366567022"
+        ],
+        "payment_method_id": "credit_card_1061405"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

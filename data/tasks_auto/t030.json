@@ -1,0 +1,58 @@
+{
+  "task_id": "t030",
+  "source_task_id": "30",
+  "family_id": "f030",
+  "variant": "single",
+  "user_id": "olivia_lopez_3865",
+  "request": "You are Olivia Lopez, and you live in Texas in zipcode 76171.\n\nYou just received your tablet and it was damaged when you opened the package. You want to know the tracking number of that order first. Also if the agent can help you exchange or return the tablet (you prefer exchange for the same item, but if it is not available just return it). If tablet is returned, also cancel the charger you just bought, because it goes with the tablet. And finally, return the sneaker.\n\nYou like to do one thing at a time, and reveal minimal information about yourself.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W2692684"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W9373487"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W7449508"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W9373487",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W2692684",
+        "item_ids": [
+          "3788616824"
+        ],
+        "payment_method_id": "gift_card_7711863"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W7449508",
+        "item_ids": [
+          "6477915553"
+        ],
+        "payment_method_id": "gift_card_7711863"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

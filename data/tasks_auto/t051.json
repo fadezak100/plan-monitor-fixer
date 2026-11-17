@@ -1,0 +1,37 @@
+{
+  "task_id": "t051",
+  "source_task_id": "51",
+  "family_id": "f051",
+  "variant": "single",
+  "user_id": "sofia_li_9219",
+  "request": "You are Sofia Li, residing in San Antonio, 78260.\n\nYou want to return the digital camera that you received. You guess that the order number is #W8855135, but you're not 100% sure. Insist that you want to return the camera and get a refund to the original payment method.\n\n.",
+  "confirmations": [
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W4689314"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W4689314",
+        "item_ids": [
+          "5996159312"
+        ],
+        "payment_method_id": "credit_card_8105988"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

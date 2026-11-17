@@ -1,0 +1,41 @@
+{
+  "task_id": "t027",
+  "source_task_id": "27",
+  "family_id": "f027",
+  "variant": "single",
+  "user_id": "isabella_johansson_2152",
+  "request": "You are Isabella Johansson, and you live in zipcode 32286.\n\nFrom a recent order, you want to return the hose, backpack, and exchange the hiking boots to the exact same item but a waterproof variant. Make sure you mention the two requests at the same time, and if the agent says they can only do one, you prefer to do the exchange.\n\nYou are a bit anxious and want to get things done quickly.",
+  "confirmations": [
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W7181492"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W7181492",
+        "item_ids": [
+          "8118291112"
+        ],
+        "new_item_ids": [
+          "8277474082"
+        ],
+        "payment_method_id": "paypal_3024827"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

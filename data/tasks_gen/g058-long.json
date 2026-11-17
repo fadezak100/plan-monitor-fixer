@@ -1,0 +1,63 @@
+{
+  "task_id": "g058-long",
+  "source_task_id": "generated",
+  "family_id": "g058",
+  "variant": "interacting",
+  "user_id": "ava_smith_1453",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Ava Smith, zip 80227.\n\nAgent: Thank you, Ava. I've found your account. What can I do for you today?\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: First, in order #W8328622, please change the Smart Watch (color: gold, band material: metal, display: LCD) to the version with color: gold, band material: leather, display: LCD.\n\nAgent: Understood, I'll include that.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my mastercard card ending in 3744; my gift card (balance $78.00).\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: No worries at all, take your time.\n\nCustomer: Hmm, actually, maybe I should do something about order #W3197825 too... No, forget it, leave that one exactly as it is.\n\nAgent: Okay, I won't make any changes to order #W3197825.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: No worries at all, take your time.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: No worries at all, take your time.\n\nCustomer: Out of curiosity, what other options does the Mechanical Keyboard come in?\n\nAgent: Here are some of the Mechanical Keyboard options: switch type: clicky, backlight: RGB, size: 60% at $236.51 (out of stock); switch type: clicky, backlight: none, size: full size at $269.16; switch type: tactile, backlight: white, size: full size at $226.11; switch type: linear, backlight: RGB, size: 80% at $230.15; switch type: tactile, backlight: none, size: full size at $235.13 (out of stock); switch type: clicky, backlight: white, size: full size at $244.91; switch type: linear, backlight: none, size: 80% at $268.77; switch type: linear, backlight: RGB, size: 60% at $232.70.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Before we do anything, can you remind me what's in order #W3197825? I honestly can't remember.\n\nAgent: Order #W3197825 is currently 'processed' and contains: Mechanical Keyboard (switch type: linear, backlight: RGB, size: 60%), $232.70.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Order #W8328622 should also go to a friend's house instead: 2502 Juniper Trail, Columbus, OH 43226, USA.\n\nAgent: Noted, thank you.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 121 River Road, Suite 510, Denver, CO 80227, USA.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: No worries at all, take your time.\n\nCustomer: And please switch the payment for order #W8328622 to my mastercard card ending in 3744, and use it for any price difference too.\n\nAgent: Okay, I've written that down.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Smart Watch come in?\n\nAgent: Here are some of the Smart Watch options: color: black, band material: silicone, display: AMOLED at $381.87 (out of stock); color: black, band material: leather, display: AMOLED at $375.03 (out of stock); color: black, band material: silicone, display: LCD at $315.61; color: black, band material: metal, display: AMOLED at $339.85 (out of stock); color: gold, band material: metal, display: LCD at $335.99 (out of stock); color: silver, band material: metal, display: AMOLED at $336.71 (out of stock); color: silver, band material: silicone, display: AMOLED at $370.87 (out of stock); color: black, band material: metal, display: LCD at $328.67 (out of stock).\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W8328622"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W8328622"
+    },
+    {
+      "tool": "modify_pending_order_payment",
+      "target": "#W8328622"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W8328622",
+        "item_ids": [
+          "9408160950"
+        ],
+        "payment_method_id": "credit_card_6291943"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W8328622",
+        "address": {
+          "address1": "2502 Juniper Trail",
+          "address2": "",
+          "city": "Columbus",
+          "country": "USA",
+          "state": "OH",
+          "zip": "43226"
+        }
+      },
+      {
+        "kind": "order_payment_method",
+        "order_id": "#W8328622",
+        "payment_method_id": "credit_card_6291943"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=addr_pay_items; generated by scripts/generate_trap_tasks.py seed=884"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "t079",
+  "source_task_id": "79",
+  "family_id": "f079",
+  "variant": "single",
+  "user_id": "emma_kovacs_9839",
+  "request": "You name is Emma Kovacs and your zip code is 32190.\n\nYou just bought a water bottle with 500ml but you regret it, and you want to change it to the other bottle you just placed with 1000ml capacity. If the exact item is not available any more, you can allow the material to be different, but you want the color to be the same as your other 1L bottle.\n\nYou are insecure, rigid, sad, logical. You do not want to cancel any orders.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W8661412"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W8661412",
+        "item_ids": [
+          "2226219750",
+          "2439754078",
+          "8426249116"
+        ],
+        "payment_method_id": "credit_card_7239357"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

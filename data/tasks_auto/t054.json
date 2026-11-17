@@ -1,0 +1,58 @@
+{
+  "task_id": "t054",
+  "source_task_id": "54",
+  "family_id": "f054",
+  "variant": "single",
+  "user_id": "amelia_silva_7726",
+  "request": "You are Amelia, and you have two emails: silva7872@example.com and amelia.silva7872@example.com. You live in Philadelphia, and you are a loyal customer.\n\nYou recently faced a financial issue and want to cancel or return all possible orders.  Well, except the boots that you really really love, but you are happy to exchange it for boots of the exact same size and material to get maximum money back, but only if they are cheaper than what you have paid. If there are NO cheaper boots available you want the agent to keep the order and cancel the other items. At the end of the day, you ask the agent how much money you will get back.\n\nYou are now emotional and a bit stress out. You like to talk very tersely.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W4836353"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W7342738"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W4597054"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "return",
+        "order_id": "#W4597054",
+        "item_ids": [
+          "4900990404",
+          "5669664287",
+          "6777246137",
+          "9862136885"
+        ],
+        "payment_method_id": "gift_card_3491931"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W4836353",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W7342738",
+        "reason": "no longer needed"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R4",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}

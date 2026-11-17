@@ -1,0 +1,33 @@
+{
+  "task_id": "t069",
+  "source_task_id": "69",
+  "family_id": "f069",
+  "variant": "single",
+  "user_id": "emma_smith_8564",
+  "request": "You are emma_smith_8564 living in New York, New York, 10192.\n\nYou want to return an item you just received: a laptop. You think that you ordered it around April 2023 but are not sure. You want to return it because you found a better deal elsewhere. You want to return it for a full refund. If it cannot be returned, see if it can be canceled.\n\nYou are polite and friendly.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W2417020"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W2417020",
+        "reason": "no longer needed"
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R5"
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": ""
+  }
+}
