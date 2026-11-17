@@ -1,7 +1,8 @@
-# Frozen at git tag frozen-v1 (week 3). Change only before the freeze.
+# Frozen at git tag frozen-v1 (Nov 17, week 3). Do not change after the freeze.
 model:
-  id: claude-opus-5-5     # one pinned model for the whole study
-  effort: medium          # output_config.effort; sampling params are not accepted by current models
+  id: claude-haiku-5-5    # one pinned model for the whole study; chosen from the Nov 2 probes
+                          # (Opus 5.5 medium broke no rules in 75 plans, so there was nothing to repair)
+  effort: low             # output_config.effort; sampling params are not accepted by current models
   max_tokens: 16000
   # No server-side refusal fallbacks: a fallback would silently switch models mid-study.
   # Refusals are logged and counted instead.
@@ -21,6 +22,7 @@ validation:
   max_plan_len: 3
 
 paths:
-  tasks: data/tasks
+  tasks: data/tasks_gen   # main set: 100 ordering-trap families, each plain + long (Nov 17)
   pilot: data/pilot
   runs: runs
+  initial: runs/initial    # frozen initial plans; every repair condition starts from these

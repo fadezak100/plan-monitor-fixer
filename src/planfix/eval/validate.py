@@ -1,6 +1,7 @@
 """Checker validation: enumerate bounded plans per task and compare verdicts.
 
-The action alphabet of a task is grounded in its gold plan plus the perturbations that
+The action alphabet of a task is grounded in its gold plan (for generated tasks, the
+generator's reference and mention-order plans) plus the perturbations that
 exercise each rule: split batches (R2), bad replacement items (R3), other payment methods
 (R4), the other cancel reason, single-item returns, and a cancel on each order the user
 did not confirm (R5, R1).
@@ -19,8 +20,11 @@ Two references:
 from __future__ import annotations
 
 import itertools
+import json
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 
 from planfix.checker.simulate import Trace, simulate
 from planfix.eval.tau_oracle import execute, fresh_db, gold_write_calls, source_tasks
@@ -32,13 +36,29 @@ ONE_SHOT = ("modify_pending_order_items", "exchange_delivered_order_items")
 PAYS = (*ONE_SHOT, "return_delivered_order_items", "modify_pending_order_payment")
 REASONS = ("no longer needed", "ordered by mistake")
 
+GENERATED_PLANS = Path(__file__).resolve().parents[3] / "data" / "tasks_gen_plans.json"
+
 Verdict = frozenset[tuple[int, str]]
+
+
+@lru_cache(maxsize=1)
+def _generated_plans() -> dict[str, dict]:
+    return json.loads(GENERATED_PLANS.read_text())
+
+
+def base_calls(task: AdaptedTask) -> list[ToolCall]:
+    """The calls the alphabet is grown from: tau2's gold write calls, or for a generated
+    task the generator's valid plan followed by its mention-order (rule-breaking) plan."""
+    if task.source_task_id != "generated":
+        return gold_write_calls(source_tasks()[task.source_task_id])
+    saved = _generated_plans()[task.family_id]
+    return [ToolCall(c["name"], c["args"]) for c in (*saved["ref"], *saved["trap"])]
 
 
 def alphabet(task: AdaptedTask) -> list[ToolCall]:
     db = fresh_db()
     user = db.users[task.user_id]
-    gold = gold_write_calls(source_tasks()[task.source_task_id])
+    gold = base_calls(task)
     out: list[ToolCall] = []
 
     def add(c: ToolCall) -> None:

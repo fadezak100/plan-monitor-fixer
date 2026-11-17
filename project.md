@@ -14,7 +14,7 @@ interact? And does repairing one error introduce another?
 | Decision | Choice |
 |---|---|
 | Benchmark | `sierra-research/tau2-bench` Retail, tag `v2.0.0` (commit `989d328`), git submodule |
-| Model | One Claude model via the Anthropic API, pinned model ID and effort level (current models do not accept temperature); no server-side fallbacks, refusals are logged |
+| Model | `claude-haiku-5-5`, effort `low`, via the Anthropic API for the whole study (current models do not accept temperature); no server-side fallbacks, refusals are logged. Chosen Nov 17 from the Nov 2 probes: Opus 5.5 medium broke no rules in 75 plans, Haiku 5.5 low broke rules in 7–8% of plans on the generated trap tasks |
 | Feedback conditions | Binary · Violation + full trace · Violation + minimal history (ours) · Self-critique (optional) |
 | Checker validation | Independent Python reference model (`refspec`) + exhaustive bounded-plan differential test |
 | Execution mode | Plan-then-execute: model gets the relevant DB slice and user confirmations up front and emits the full plan of write calls |

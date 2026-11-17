@@ -14,6 +14,8 @@ under the policy, and the customer mentions the actions in a *different* order:
 Goals and the request text are generated from the same spec, so goals never over-specify.
 Each task is validated before it is written: the reference plan (valid order) must pass
 the checker and tau2 and reach the goal, and the mention-order plan must break a rule.
+Both plans are saved per family in `<out>_plans.json` (never shown to the model; the
+checker validation builds its action alphabet from them).
 
 `-plain` puts the requests in one short message. `-long` scatters the same requests, in the
 same order, through a long chat with unrelated turns (order questions, product questions,
@@ -26,6 +28,7 @@ Usage: uv run python scripts/generate_trap_tasks.py [--n 100] [--seed 884] [--ou
 from __future__ import annotations
 
 import argparse
+import json
 import random
 from pathlib import Path
 
@@ -554,6 +557,7 @@ def main() -> None:
 
     plan = [p for p, k in MIX.items() for _ in range(round(k * args.n / 100))]
     used_users: set[str] = set()
+    saved_plans: dict[str, dict] = {}
     n = 0
     for pattern in plan:
         for uid in users:
@@ -583,6 +587,7 @@ def main() -> None:
                 continue
             for t in tasks:
                 t.save(args.out)
+            saved_plans[tid] = {k: [c.to_dict() for c in spec[k]] for k in ("ref", "trap")}
             used_users.add(uid)
             n += 1
             print(f"{tid} {pattern:15s} {uid:28s} ref={len(spec['ref'])} calls, "
@@ -590,7 +595,9 @@ def main() -> None:
             break
         else:
             print(f"no candidate left for {pattern}")
-    print(f"wrote {n} task families ({2 * n} files) to {args.out}")
+    plans_path = args.out.with_name(args.out.name + "_plans.json")
+    plans_path.write_text(json.dumps(saved_plans, indent=1) + "\n")
+    print(f"wrote {n} task families ({2 * n} files) to {args.out}, plans to {plans_path}")
 
 
 if __name__ == "__main__":

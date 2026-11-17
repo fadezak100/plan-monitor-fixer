@@ -9,6 +9,7 @@ so an output that fails validation is still logged before the error is raised.
 from __future__ import annotations
 
 import json
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -73,6 +74,7 @@ class LLM:
         self.max_tokens = max_tokens
         self.log_path = log_path
         self.client = client or anthropic.Anthropic()
+        self._log_lock = threading.Lock()  # runners call parse() from several threads
 
     def parse(
         self, system: str, messages: list[dict], output_format: type[T], tag: dict | None = None
@@ -122,5 +124,5 @@ class LLM:
 
     def _log(self, record: dict) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.log_path.open("a") as f:
+        with self._log_lock, self.log_path.open("a") as f:
             f.write(json.dumps(record) + "\n")
