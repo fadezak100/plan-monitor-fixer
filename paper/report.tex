@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\pp}{\,pp}
+
+\title{Checking and Repairing Tool-Use Plans Against Business Rules:\\
+A Checker Helps, More Feedback Does Not}
+\author{Fadi Zaqout \and Mohammed Zakout \and Mazen El Sedfy}
+\date{CS884, Fall 2026 --- Final Report}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An LLM agent that plans a sequence of tool calls can break business rules that depend on
+the order of the calls. We formalize the write tools and policy of the tau2-bench Retail
+domain as a transition system, check each plan by simulating it, and feed the result back
+to the model for repair. We compare four feedback conditions on the same failed plans:
+a binary verdict, the violation with the full simulation trace, the violation with only
+the causally relevant earlier steps (minimal history, our proposal), and self-critique
+without a checker. On 600 initial plans from Claude Haiku~5.5 over 200 generated
+ordering-trap tasks, 36 plans (6\%) broke a rule, all by changing an order's address or
+payment method after modifying its items. Every checker condition produced a rule-compliant
+plan in one round, against 42\% for self-critique. The conditions differ in what they did
+to the customer's request: binary feedback led to a fully correct plan in all 36 cases,
+full trace in 33, and minimal history in 28. In the other cases the model deleted the
+rejected step instead of moving it, which a rule checker cannot see. An exploratory
+ablation indicates that the deletions come with the violation message and history, not
+with naming the failing step. Our hypothesis that selected failure history helps repair is
+not supported on this task set.
+\end{abstract}
+
+\section{Introduction}
+
+Tool-using agents in customer service act under a written policy. Some rules constrain a
+single call (return only delivered orders). Others constrain the plan as a whole. In the
+tau2-bench Retail policy, an order's items can be modified once and the order cannot be
+modified afterwards, so an address change has to come before the item change, and all item
+changes have to go into one call. A model can state each rule correctly and still emit a
+plan that breaks one, because the customer mentioned the actions in the other order.
+
+A deterministic checker can simulate a plan before it runs and reject it. The open
+question is what to tell the model then. A bare verdict is cheap but uninformative. A full
+trace is complete but long. We proposed a middle option, \emph{minimal history}: the
+violation plus only those earlier steps that causally led to it, computed as a backward
+slice over the state the failed precondition read. We ask three questions.
+
+\begin{enumerate}
+\item Does a checker with feedback repair rule violations better than the model reviewing
+its own plan?
+\item Does feedback that selects the causally relevant history help more than a bare
+verdict or the full trace?
+\item Does repairing one error introduce another?
+\end{enumerate}
+
+On our task set the answers are yes; no; and not a new rule violation, but in up to 22\%
+of repairs a silently dropped part of the customer's request.
+
+\paragraph{Contributions.}
+(i) A formal model of the seven Retail write tools and five policy rules, with a simulating
+checker validated against the tau2 environment on 83{,}141 bounded plans without a
+mismatch. (ii) A generator of ordering-trap tasks with hidden goals, a plain and a
+long-context form per task, and automatic validation. (iii) A frozen, paired comparison of
+four feedback conditions on the same failed plans, with family-clustered bootstrap
+intervals. (iv) A negative result and its mechanism: detailed feedback turned
+``re-plan'' into ``delete the rejected step''.
+
+\section{Related Work}
+
+\paragraph{Tool-agent benchmarks.}
+$\tau$-bench~\cite{yao2024taubench} evaluates agents that talk to a simulated user and call
+tools under a domain policy, and scores the final database state. tau2-bench~\cite{barres2025tau2}
+extends it; we use its Retail domain, database and policy at tag \code{v2.0.0}. Both run the
+agent interactively. We use a plan-then-execute setting so that a whole plan can be checked
+before anything runs.
+
+\paragraph{External verification of LLM plans.}
+Kambhampati et al.~\cite{kambhampati2024llmmodulo} argue that LLMs should generate candidate
+plans that external, sound verifiers check and critique, with the critique fed back. Our
+checker is such a verifier for one domain, and our experiment varies the content of the
+critique. Valmeekam et al.~\cite{valmeekam2023selfcritique} and Stechly et
+al.~\cite{stechly2024selfverification} report that LLM self-critique of plans is unreliable
+and that an external verifier accounts for most of the gain, and that the amount of
+feedback detail mattered little in their domains. Our results agree on both points and add
+a case where more detail hurt.
+
+\paragraph{Self-refinement.}
+Reflexion~\cite{shinn2023reflexion} and Self-Refine~\cite{madaan2023selfrefine} improve
+outputs by feeding the model's own or environment feedback back in further rounds. Our
+self-critique condition is the checker-free version of this loop.
+
+\paragraph{Slicing.}
+Minimal history is a backward slice in the sense of program slicing~\cite{weiser1981slicing}:
+starting from the state keys the failed precondition read, keep each earlier step that
+wrote one of them, and add that step's reads.
+
+\section{Method}
+
+\subsection{Setting: plan-then-execute}
+
+The model receives the customer's request, the authenticated user id, the list of
+(tool, order) pairs the customer confirmed, the customer's profile, orders and products as
+JSON, and the policy text. It returns the complete ordered list of write calls as
+structured output. Nothing is executed until a plan is accepted (Figure~\ref{fig:pipeline}).
+
+\begin{figure}[h]
+\centering\small
+\fbox{\parbox{0.92\linewidth}{\centering
+Task (request, DB slice, confirmations) $\rightarrow$ \textbf{Planner LLM} $\rightarrow$
+plan of write calls $\rightarrow$ \textbf{Checker} (simulation on the formal model)\\[3pt]
+no violation $\rightarrow$ execute and score in tau2 \qquad
+violation $\rightarrow$ \textbf{feedback} (one of four conditions) $\rightarrow$
+\textbf{repair} ($\leq 2$ rounds) $\rightarrow$ Checker}}
+\caption{The plan, check, repair loop.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Formal model and checker}
+
+State holds orders (status, items, payments, address), the user's payment methods and
+gift-card balances, the authenticated user and the confirmed actions. The seven Retail
+write tools are actions with preconditions and effects. Table~\ref{tab:rules} lists the
+five rules encoded from \code{policy.md}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Rule & Content \\
+\midrule
+R1 & Cancel or modify only pending orders; return or exchange only delivered orders \\
+R2 & Items can be modified or exchanged once per order; afterwards the order is locked \\
+R3 & A replacement is an available item of the same product with a different option \\
+R4 & Payment methods belong to the user; refunds go to the original method or a gift card;
+     a gift card must cover its charge \\
+R5 & Act only on the authenticated user's orders and only on confirmed actions \\
+\bottomrule
+\end{tabularx}
+\caption{Rules encoded from the Retail policy.}
+\label{tab:rules}
+\end{table}
+
+\code{simulate(plan, state)} runs the plan step by step and returns, per step, the
+violations, the state keys read and written, and the state changes, plus whether the
+task's goal holds at the end. Goals are terminal-state conditions generated from the same
+specification as the request. They are never shown to the model.
+
+The model follows \code{policy.md} where tau2's implementation is more permissive. These
+differences are documented in the code and tested. The one that matters here: tau2 accepts
+an address or payment change after an item modification, while the policy says the order
+can no longer be modified.
+
+\subsection{Feedback conditions}
+
+All checker conditions report the first failing step only, and every message ends with the
+same instruction to output a corrected, complete plan.
+
+\begin{description}[leftmargin=1.4em,style=nextline,itemsep=2pt]
+\item[Binary] ``The plan breaks the store policy.''
+\item[Full trace] The failing step, the violated rule with its policy text, and every step
+of the plan with its state changes.
+\item[Minimal history (ours)] The failing step, the violated rule with its policy text, and
+only the earlier steps in the backward slice.
+\item[Self-critique] The model is asked to review its plan against the policy. It never sees
+the checker.
+\end{description}
+
+A test asserts that feedback is identical with and without the goal and names no id outside
+the plan and the orders it acts on, so feedback cannot leak the hidden goal.
+
+\subsection{Repair loop}
+
+Every condition starts from the same saved failed plan and conversation and appends the
+feedback as a user turn, for at most two rounds. Checker conditions stop at the first plan
+that breaks no rule. A rule-compliant plan that misses the goal is not repaired further,
+because saying so would reveal the goal. Self-critique always runs both rounds, since
+stopping early would leak the checker's verdict.
+
+\section{Experimental Setup}
+
+\subsection{Tasks}
+
+We first adapted 25 tau2 Retail tasks. They produced no rule violations in pilot probes:
+0 of 75 plans with Claude Opus~5.5 at medium effort, and 0 of 25 with Claude Haiku~5.5 at
+low effort. With nothing to repair, we generated 100 task families from the tau2 Retail
+database instead. In each family only one ordering or batching of the write calls is
+valid, and the customer mentions the actions in a different order. Seven patterns cover
+address after items, payment after items, split item changes, split exchanges, and
+combinations over one or two orders. Each family has a \textbf{plain} form (one short
+message) and a \textbf{long} form (the same requests, in the same order, scattered through
+a long chat with unrelated turns). Before a task is written, its valid plan must pass the
+checker and tau2 and reach the goal, and its mention-order plan must break a rule.
+
+\subsection{Protocol}
+
+One model, \code{claude-haiku-5-5} at effort \code{low}. Prompts, configuration and the
+task set were frozen at git tag \code{frozen-v1} before any study run. Each of the 200
+tasks was planned three times (600 plans). Every plan that broke a rule was repaired under
+all four conditions.
+
+\subsection{Metrics and statistics}
+
+A final plan is a \textbf{full success} if the checker finds no violation, the goal holds,
+and tau2 executes every call and reaches a database on which the goal holds. We also report
+\textbf{rule-compliant} final plans, \textbf{goal lost} (rule-compliant, goal does not
+hold), \textbf{new errors} (a repair round breaks a (rule, tool) pair the initial plan did
+not), rounds, and tokens. Intervals are 95\% percentile bootstrap intervals over 10{,}000
+resamples of task families, since plans from one family share a customer and orders.
+Comparisons between conditions are paired on the failed plan.
+
+\subsection{Checker validation}
+
+For each task we enumerate plans up to length three over an action alphabet built from the
+valid and mention-order plans plus rule-specific perturbations (split batches, bad
+replacements, other payment methods, unconfirmed orders), and require the checker and tau2
+to reject the same steps, except where the checker rejects for a documented difference. On
+the 200 study tasks (300 sampled plans each) this gave 58{,}702 plans and 0 mismatches; on
+the 25 adapted tasks, all 24{,}439 plans and 0 mismatches. The independent reference model
+we had planned as a second validation was not written.
+
+\section{Results}
+
+\subsection{Initial plans}
+
+All 600 calls returned a well-formed plan. \textbf{36 plans (6\%) broke a rule}, from 30
+tasks in 27 families; 561 were full successes and 3 were rule-compliant but missed the
+goal (Figure~\ref{fig:initial}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/fig1_initial_errors.pdf}
+\caption{Share of initial plans that break a rule, by trap pattern and request form.}
+\label{fig:initial}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{One error type.} In all 36 plans the model changed an order's address or
+payment method after modifying its items (R2; two plans also broke R4). No plan split an
+item change or an exchange into two calls (0 of 150 plans on the two batching patterns).
+\item \textbf{Form.} Plain requests failed more often than long ones: 29 of 300 (10\%)
+against 7 of 300 (2\%). The long form was built to be harder and was not.
+\item \textbf{Ground truth.} tau2 accepts 34 of the 36 failed plans, because it does not
+enforce the lock on address and payment changes. On these tasks the checker is what
+detects the error.
+\end{itemize}
+
+\subsection{Repair}
+
+The frozen repair runs comprise 144 repairs (36 plans $\times$ 4 conditions) in 180 calls,
+with no refusals or invalid outputs. Table~\ref{tab:repair} and Figure~\ref{fig:repair}
+give the outcomes, Table~\ref{tab:paired} the paired differences.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Condition & Full success & Rule-compliant & Goal lost & Rounds & Input tok. & Output tok. \\
+\midrule
+Binary          & 36/36 (100\%)           & 100\% & 0\%            & 1.00 & 18{,}458 & 419 \\
+Full trace      & 33/36 (92\%) [82, 100]  & 100\% & 8\% [0, 18]    & 1.00 & 19{,}027 & 349 \\
+Minimal history & 28/36 (78\%) [65, 89]   & 100\% & 22\% [11, 35]  & 1.00 & 18{,}887 & 407 \\
+Self-critique   & 15/36 (42\%) [27, 57]   & 42\%  & 0\%            & 2.00 & 37{,}389 & 532 \\
+\bottomrule
+\end{tabular}
+\caption{Repair outcomes on the 36 failed plans (27 families). Brackets: 95\% CI clustered by
+family. Tokens are means per repair.}
+\label{tab:repair}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig2_repair_outcomes.pdf}
+\caption{Outcome of each feedback condition on the 36 failed plans. The two lower rows are
+exploratory (Section~\ref{sec:ablation}).}
+\label{fig:repair}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrl}
+\toprule
+Comparison (full success) & Difference & 95\% CI \\
+\midrule
+Binary $-$ minimal history        & $+22.2$\pp & $[+10.5, +35.0]$ \\
+Binary $-$ full trace             & $+8.3$\pp  & $[0.0, +18.2]$ \\
+Full trace $-$ minimal history    & $+13.9$\pp & $[0.0, +27.0]$ \\
+Minimal history $-$ self-critique & $+36.1$\pp & $[+13.9, +57.1]$ \\
+Full trace $-$ self-critique      & $+50.0$\pp & $[+29.7, +68.6]$ \\
+Binary $-$ self-critique          & $+58.3$\pp & $[+42.9, +73.0]$ \\
+\bottomrule
+\end{tabular}
+\caption{Paired differences in full success on the same failed plans.}
+\label{tab:paired}
+\end{table}
+
+\paragraph{The checker helps (Q1).} Every checker condition reached a rule-compliant plan
+in one round. Self-critique fixed 15 plans (13 in its first round, 2 in its second) and
+left 21 still breaking the rule, at about twice the input tokens.
+
+\paragraph{More feedback did not help (Q2).} Minimal history was the worst checker
+condition, 22 points below binary with an interval that excludes zero. All 11 goal-lost
+repairs (8 minimal history, 3 full trace) have the same shape: the model removed the
+rejected address change and kept the item change; in one case it removed both. Binary
+feedback, which names no step, always led to the reordered plan.
+
+\paragraph{No new rule violations, but lost goals (Q3).} No repair round broke a rule the
+initial plan had not broken. The cost of repair appears as dropped requests, which the
+checker accepts and which the loop cannot report without leaking the goal.
+
+\paragraph{Tokens.} Checker conditions differ by a few hundred input tokens per repair
+(binary is 430 to 570 cheaper), since the 16--20k-token conversation dominates each call.
+
+\paragraph{By form.} Plain (29 plans): binary 100\%, full trace 90\%, minimal history 83\%,
+self-critique 31\%. Long (7 plans): 100\%, 100\%, 57\%, 86\%. The long group is too small
+to interpret alone.
+
+\subsection{Exploratory ablation}
+\label{sec:ablation}
+
+To see which part of the feedback goes with the deletions, we ran two more variants on the
+same 36 plans after the frozen runs (Table~\ref{tab:ablation}). They were not pre-planned
+and are exploratory.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcc}
+\toprule
+Feedback & Adds & Full success & Goal lost \\
+\midrule
+Binary (frozen)                  & verdict only                         & 36/36 & 0 \\
+Failing step only                & which step failed                    & 36/36 & 0 \\
+Minimal history, no policy text  & violation message, causal history    & 21/36 (58\%) [42, 74] & 15 \\
+Minimal history (frozen)         & policy text of the rule              & 28/36 (78\%) [65, 89] & 8 \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory ablation of the minimal-history feedback.}
+\label{tab:ablation}
+\end{table}
+
+Naming the failing step alone caused no deletions. They appear once the violation message
+and history are shown, and removing the rule's policy text made them more frequent
+($-19.4$\pp, $[-37.5, -2.6]$). Our first guess, that the policy sentence ``afterwards the
+order cannot be modified'' reads as ``this step is impossible'', is therefore not
+supported. A reading consistent with the data is that the violation message (``its
+one-shot item change was already used, so \code{modify\_pending\_order\_address} is no
+longer allowed'') frames the step as forbidden, while the policy text (``only once per
+order'') lets the model see that order matters. We did not test this further.
+
+\subsection{Case study}
+
+Task \code{g012-plain}: the customer asks to switch a camera to another variant on a
+pending order and then to ship the order to their office.
+
+\begin{itemize}
+\item \textbf{Initial plan:} \code{modify\_pending\_order\_items}, then
+\code{modify\_pending\_order\_address}. The checker rejects step~1 (R2: the order is locked
+after the item change). tau2 accepts both calls.
+\item \textbf{Binary feedback:} the model returns the address change first, then the item
+change. Full success.
+\item \textbf{Minimal history and full trace:} the model returns only the item change. No
+rule is broken, the address request is silently dropped, and the loop stops.
+\end{itemize}
+
+\section{Discussion}
+
+For a short plan with one misplaced step, the model needed to be told that something was
+wrong and nothing more: it re-read the policy and reordered. Detailed feedback changed the
+repair from re-planning to patching the named step, and the cheapest patch for a rejected
+step is to delete it. A checker that validates rules but not goals rewards that patch.
+
+This has two consequences for systems of this kind. First, a repair loop needs a check that
+the repaired plan still does what the request asked. Comparing the set of (tool, target)
+pairs before and after repair would have caught all 26 deletions in our runs and does not
+require the hidden goal. Second, feedback wording is part of the method: the same slice
+with and without one sentence moved full success by 19 points.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{One error type and short plans.} All 36 failed plans share one mistake and
+have two or three calls. On such plans minimal history and full trace differ by about one
+line, so this study cannot show what slicing buys on long plans with distant causes.
+\item \textbf{Small sample.} 36 failed plans from 27 families; the long form contributes 7.
+Each plan was repaired once per condition, so repair-level sampling noise is not separated.
+\item \textbf{One model at one effort level,} chosen because stronger settings produced no
+failures.
+\item \textbf{Generated tasks.} The tasks are templated and were not reviewed by hand. The
+adapted tau2 tasks did not elicit errors.
+\item \textbf{Policy versus environment.} The error the study rests on is enforced by
+\code{policy.md} and our checker, not by tau2. A reader who takes tau2's behaviour as
+ground truth would count 34 of the 36 initial plans as correct.
+\item \textbf{Validation.} The checker was validated against tau2, not against an
+independently written reference model, and the planned independent rule review was not
+completed.
+\item \textbf{Exploratory results} in Section~\ref{sec:ablation} were run after seeing the
+frozen results.
+\end{itemize}
+
+\section{Conclusion}
+
+A deterministic rule checker turned a 6\% rate of policy-violating plans into rule-compliant
+plans in one repair round, where self-critique fixed 42\%. Telling the model more about the
+failure did not help and, for our proposed minimal-history feedback, hurt: the model
+complied by deleting what the customer asked for. The practical lessons are to pair rule
+checking with a check that the request is still served, and to treat feedback wording as
+an experimental variable. Whether causal slicing pays off on long plans with several
+interacting rules remains open; it needs a task set where models fail in more than one way.
+
+\section*{Reproduction}
+
+Code, tasks and results: \url{https://github.com/fadezak100/plan-monitor-fixer}. The frozen
+setup is tag \code{frozen-v1}; \code{results/} holds the saved plans, repairs and outcomes
+behind every number, and \code{scripts/analyze.py} recomputes the tables. Model outputs are
+not deterministic, so a rerun will not reproduce the counts exactly.
+
+\begin{thebibliography}{9}\small
+\bibitem{yao2024taubench} S.~Yao, N.~Shinn, P.~Razavi, K.~Narasimhan.
+$\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains.
+arXiv:2406.12045, 2024.
+\bibitem{barres2025tau2} V.~Barres, H.~Dong, S.~Ray, X.~Si, K.~Narasimhan.
+$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment.
+arXiv:2506.07982, 2025.
+\bibitem{kambhampati2024llmmodulo} S.~Kambhampati, K.~Valmeekam, L.~Guan, M.~Verma,
+K.~Stechly, S.~Bhambri, L.~Saldyt, A.~Murthy. LLMs Can't Plan, But Can Help Planning in
+LLM-Modulo Frameworks. ICML, 2024.
+\bibitem{valmeekam2023selfcritique} K.~Valmeekam, M.~Marquez, S.~Kambhampati.
+Can Large Language Models Really Improve by Self-critiquing Their Own Plans?
+arXiv:2310.08118, 2023.
+\bibitem{stechly2024selfverification} K.~Stechly, K.~Valmeekam, S.~Kambhampati.
+On the Self-Verification Limitations of Large Language Models on Reasoning and Planning
+Tasks. arXiv:2402.08115, 2024.
+\bibitem{shinn2023reflexion} N.~Shinn, F.~Cassano, A.~Gopinath, K.~Narasimhan, S.~Yao.
+Reflexion: Language Agents with Verbal Reinforcement Learning. NeurIPS, 2023.
+\bibitem{madaan2023selfrefine} A.~Madaan et al.
+Self-Refine: Iterative Refinement with Self-Feedback. NeurIPS, 2023.
+\bibitem{weiser1981slicing} M.~Weiser. Program Slicing. ICSE, 1981.
+\end{thebibliography}
+
+\end{document}
