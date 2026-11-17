@@ -320,13 +320,81 @@ Findings to carry into the paper:
   was built for.
 
 Open:
-- Checker-vs-tau2 validation on the trap tasks (`scripts/validate_checker.py tau2`): running.
+- Checker-vs-tau2 validation on the trap tasks: finished later the same day, see section 12.
 - `refspec`, rule sign-off in `rules_review.md`, and human spot-check of the generated tasks.
 - Week 4: repair runner over the 36 saved failed plans (4 conditions, ≤ 2 rounds), metrics,
   cluster bootstrap. Risk: the failed plans are short (2–3 calls) and share one fix, so all
   conditions may repair nearly all of them and differ mainly in tokens.
 
-## 12. Risks
+## 12. Week 4 status (Nov 17)
+
+Done:
+- `scripts/run_repairs.py`: every condition runs from the same saved failed plan and
+  conversation, ≤ 2 rounds; each round is checked, the final plan is scored in tau2.
+  Results in `runs/repair/results.jsonl` (resumable).
+- `eval/metrics.py`, `eval/stats.py`, `scripts/analyze.py`: per-repair outcomes, cluster
+  bootstrap by `family_id` (10,000 resamples, percentile 95% CI), paired differences;
+  per-repair rows in `runs/repair/outcomes.csv`. 8 new tests.
+- **Repair runs: 36 failed plans × 4 conditions = 144 repairs, 180 API calls, no refusals or
+  invalid outputs, none near the token cap.** Tokens: 2.4M input, 1.0M cache read, 61k output.
+
+- **Checker vs tau2 on the main set** (`scripts/validate_checker.py tau2`, k = 3, 300 sampled
+  plans per task): **58,702 plans over all 200 trap tasks, 0 mismatches.** The action
+  alphabet comes from the generator's saved valid and mention-order plans.
+
+Results (36 failed plans, 27 families; 95% CI clustered by family):
+
+| Condition | Full success | Rule-compliant | Compliant but goal lost | Rounds | Input tokens | Output tokens |
+|---|---|---|---|---|---|---|
+| Binary | 100% | 100% | 0% | 1.00 | 18,458 | 419 |
+| Full trace | 92% [82, 100] | 100% | 8% [0, 18] | 1.00 | 19,027 | 349 |
+| Minimal history (ours) | 78% [65, 89] | 100% | 22% [11, 35] | 1.00 | 18,887 | 407 |
+| Self-critique | 42% [27, 57] | 42% [27, 57] | 0% | 2.00 | 37,389 | 532 |
+
+Paired differences in full success on the same failed plans:
+
+| Comparison | Difference | 95% CI |
+|---|---|---|
+| Binary − minimal history | +22.2 pp | [+10.5, +35.0] |
+| Binary − full trace | +8.3 pp | [0.0, +18.2] |
+| Full trace − minimal history | +13.9 pp | [0.0, +27.0] |
+| Minimal history − self-critique | +36.1 pp | [+13.9, +57.1] |
+| Full trace − self-critique | +50.0 pp | [+29.7, +68.6] |
+| Binary − self-critique | +58.3 pp | [+42.9, +73.0] |
+
+By form: plain (29 plans) binary 100%, full trace 90%, minimal 83%, self-critique 31%;
+long (7 plans) binary 100%, full trace 100%, minimal 57%, self-critique 86%. The long
+group is too small to read on its own.
+
+Findings:
+- **The checker matters; the feedback detail did not help.** Every checker condition
+  produced a rule-compliant plan in one round. Self-critique fixed 15 of 36 (13 in its
+  first round, 2 in its second) at twice the input tokens.
+- **Detailed feedback made the model delete the failing step instead of moving it.** All 11
+  goal-lost repairs (8 minimal history, 3 full trace) dropped the address change and kept
+  the item change; one dropped both. Binary feedback, which names no step, always led to the
+  reordered plan. A likely cause is the rule text shown with the violation ("afterwards the
+  order cannot be modified or cancelled anymore"), which reads as "this step is impossible".
+  Not tested.
+- **The checker cannot see this.** A plan that drops a step breaks no rule, and the repair
+  loop stops on the first compliant plan because revealing an unmet goal would leak it.
+- **No repair introduced a new error** (no (rule, tool) violation that was not in the
+  initial plan), so the "does repair introduce errors" question gets a negative answer on
+  this set, with the goal-lost repairs as the cost instead.
+- Token differences between checker conditions are small (binary is 430–570 input tokens
+  cheaper), because the 16–20k-token conversation dominates.
+
+Limits:
+- 36 failed plans from one error type (address or payment change after the item change),
+  2–3 calls long. Minimal history and full trace differ by one line on such plans, so this
+  set cannot show what slicing buys on long plans.
+- One model at one effort level; tau2 accepts 34 of the 36 initial plans (see section 11).
+
+Open:
+- `refspec`, rule sign-off, human spot-check of generated tasks (unchanged).
+- Week 5: figures, case studies (the goal-lost repairs), paper.
+
+## 13. Risks
 
 - **Model rarely fails:** pilot measures base error rate; add interacting tasks or a smaller model.
 - **Model/tau2 rule mismatch:** caught by the validation diff; document deliberate differences.
