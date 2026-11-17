@@ -1,0 +1,49 @@
+"""Exploratory feedback variants, added after the freeze (not part of the frozen study).
+
+The frozen runs showed that minimal-history and full-trace repairs sometimes delete the
+failing step instead of moving it, while binary repairs never do. These variants remove
+parts of the minimal-history feedback to see which part goes with the deletions:
+
+    binary                 nothing but "the plan breaks the policy"
+    step_only              + which step failed
+    minimal_no_policy      + the violation message and the causal history
+    minimal_history        + the policy text of the violated rule   (frozen condition)
+"""
+
+from __future__ import annotations
+
+from planfix.checker.simulate import Trace
+from planfix.feedback.minimal import backward_slice
+from planfix.feedback.render import (
+    REVISE,
+    first_failing_step,
+    render_call,
+    render_changes,
+)
+from planfix.model.rules import RULES
+
+
+def step_only(trace: Trace) -> str:
+    failing = first_failing_step(trace)
+    if failing is None:
+        raise ValueError("step-only feedback needs a trace with a violation")
+    return f"The plan breaks the store policy.\n\nFailing {render_call(failing)}\n\n{REVISE}"
+
+
+def minimal_no_policy(trace: Trace) -> str:
+    failing = first_failing_step(trace)
+    if failing is None:
+        raise ValueError("minimal-history feedback needs a trace with a violation")
+    lines = ["The plan breaks the store policy.", "", f"Failing {render_call(failing)}"]
+    lines += [f"- {v.rule_id} ({RULES[v.rule_id].name}): {v.message}" for v in failing.violations]
+    history = backward_slice(trace, failing)
+    if history:
+        lines += ["", "Earlier steps that led to this failure:"]
+        for step in history:
+            lines += [render_call(step), *render_changes(step)]
+    else:
+        lines += ["", "No earlier step caused this failure."]
+    return "\n".join([*lines, "", REVISE])
+
+
+EXPLORATORY = {"step_only": step_only, "minimal_no_policy": minimal_no_policy}

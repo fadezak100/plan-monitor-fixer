@@ -394,7 +394,36 @@ Open:
 - `refspec`, rule sign-off, human spot-check of generated tasks (unchanged).
 - Week 5: figures, case studies (the goal-lost repairs), paper.
 
-## 13. Risks
+## 13. Week 5 status (Nov 17)
+
+Done:
+- **Exploratory ablation** (after the freeze; `feedback/exploratory.py`,
+  `runs/repair_exploratory/`): two more feedback variants on the same 36 failed plans.
+
+| Feedback | Full success | Goal lost |
+|---|---|---|
+| Binary (frozen) | 36/36 | 0 |
+| Failing step only | 36/36 | 0 |
+| Minimal history without the rule's policy text | 21/36 | 15 |
+| Minimal history (frozen) | 28/36 | 8 |
+
+  Naming the failing step causes no deletions; they come with the violation message and
+  history. Removing the policy text made them more frequent (−19.4 pp, CI [−37.5, −2.6]),
+  so the week 4 guess that the policy sentence causes the deletions is wrong.
+- **Figures:** `scripts/make_figures.py` → `paper/figures/` (initial errors by pattern and
+  form; repair outcomes by condition).
+- **Paper draft:** `paper/paper.md` (method, results, case study, discussion, limitations,
+  reproduction). Related work is a stub.
+- **Released results:** `scripts/export_results.py` → `results/` (plans, repairs, outcomes;
+  no raw API logs), so the numbers can be checked without API access.
+
+Open, for the team before Nov 29:
+- Related work section and a read-through of the draft; convert to the course format.
+- Rule sign-off in `rules_review.md`; hand spot-check of a sample of generated tasks.
+- `refspec` was not written; the paper states the tau2 comparison as the validation.
+- Archive `runs/` (93 MB, gitignored: raw API logs and conversations) outside the repo.
+
+## 14. Risks
 
 - **Model rarely fails:** pilot measures base error rate; add interacting tasks or a smaller model.
 - **Model/tau2 rule mismatch:** caught by the validation diff; document deliberate differences.

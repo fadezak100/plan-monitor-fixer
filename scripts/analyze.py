@@ -2,6 +2,10 @@
 
     uv run python scripts/analyze.py            # prints tables, writes runs/repair/outcomes.csv
 
+If runs/repair_exploratory/ exists (post-freeze feedback variants, see
+planfix/feedback/exploratory.py), a last table compares them with binary and minimal
+history on the same failed plans.
+
 Per condition: success, repaired, goal lost, new errors, rounds and tokens, with 95%
 bootstrap intervals clustered by task family; then paired differences between conditions
 on the same failed plans, overall and by task form.
@@ -77,6 +81,12 @@ def main() -> None:
     tables(rows, conditions, "all")
     for form in ("plain", "long"):
         tables([r for r in rows if r["form"] == form], conditions, form)
+    extra = args.repair.with_name(args.repair.name + "_exploratory") / "results.jsonl"
+    if extra.exists():
+        more = [outcome(json.loads(x)) for x in extra.read_text().splitlines()]
+        ablation = ["binary", "step_only", "minimal_no_policy", "minimal_history"]
+        tables(rows + more, ablation, "EXPLORATORY (post-freeze) feedback ablation")
+        rows += more
     cap = cfg["experiment"]["token_cap_per_run"]
     over = [r for r in rows if r["input_tokens"] + r["output_tokens"] > cap]
     print(
