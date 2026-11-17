@@ -275,7 +275,58 @@ Open:
 - Run the error-rate probe and choose the setting before more tasks are written.
 - Repair prompt wording is the feedback text plus one instruction; tune in the pilot.
 
-## 11. Risks
+## 11. Week 3 status (Nov 17)
+
+Decisions (frozen at git tag `frozen-v1`):
+- **Model:** `claude-haiku-5-5`, effort `low`. In the Nov 2 probes Opus 5.5 medium broke no
+  rule in 75 plans and Haiku broke none on the 25 hand-drafted tasks, so neither gave
+  anything to repair.
+- **Main task set:** the 200 generated ordering-trap tasks in `data/tasks_gen` (100 families,
+  each in a plain and a long-context form; 7 patterns). The hand-drafted `data/tasks` and
+  `data/tasks_auto` are not part of the study. The plain/long pair replaces the planned
+  isolated/interacting pair; `family_id` still clusters the two forms.
+- The Nov 2 probes on these tasks (one run each) served as the pilot. Prompts were not
+  changed afterwards.
+
+Done:
+- `scripts/gen_plans.py`: tasks × 3 runs, each plan checked on the model and scored in tau2,
+  saved with its conversation to `runs/initial/plans.jsonl` (resumable; `--summary` reports).
+- **Initial plans: 600 plans, 0 refusals or invalid outputs.**
+
+| | Plans with a rule violation |
+|---|---|
+| All | 36/600 (6%) |
+| Plain form | 29/300 (10%) |
+| Long form | 7/300 (2%) |
+| `addr_items` | 23/120 (19%) |
+| `two_orders` | 9/90 (10%) |
+| `addr_batch` | 2/90 |
+| `addr_pay_items` | 1/60 |
+| `pay_items` | 1/90 |
+| `batch_items`, `batch_exchange` | 0/150 |
+
+- The 36 failed plans come from 30 tasks in 27 families. 561/600 plans are full successes;
+  3 rule-compliant plans miss the goal (all long form). No plan passes the checker and is
+  rejected by tau2.
+- Tokens: 7.7M input, 3.2M cache read, 0.35M output.
+
+Findings to carry into the paper:
+- **Every failure is the same error:** an address or payment change placed after the item
+  modification on the same order (R2; two plans also break R4). No plan split a batch.
+- **tau2 accepts 34 of the 36 failed plans.** The address-after-items lock comes from
+  `policy.md` and is a documented difference from tau2, so on these tasks the checker, not
+  tau2, is what detects the error.
+- **Long context lowered the error rate** (2% vs 10%), the opposite of what the long form
+  was built for.
+
+Open:
+- Checker-vs-tau2 validation on the trap tasks (`scripts/validate_checker.py tau2`): running.
+- `refspec`, rule sign-off in `rules_review.md`, and human spot-check of the generated tasks.
+- Week 4: repair runner over the 36 saved failed plans (4 conditions, ≤ 2 rounds), metrics,
+  cluster bootstrap. Risk: the failed plans are short (2–3 calls) and share one fix, so all
+  conditions may repair nearly all of them and differ mainly in tokens.
+
+## 12. Risks
 
 - **Model rarely fails:** pilot measures base error rate; add interacting tasks or a smaller model.
 - **Model/tau2 rule mismatch:** caught by the validation diff; document deliberate differences.
