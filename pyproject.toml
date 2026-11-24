@@ -1,7 +1,7 @@
 [project]
 name = "planfix"
 version = "0.1.0"
-description = "Agentic tool-use plan monitor and fixer (CS884 project)"
+description = "Agentic tool-use plan monitor and fixer (CS846 project)"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "anthropic>=2.3,<3",
