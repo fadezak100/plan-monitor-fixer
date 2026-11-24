@@ -1,6 +1,6 @@
 # Checking and Repairing Tool-Use Plans Against Business Rules: A Checker Helps, More Feedback Does Not
 
-**Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy** — CS884, Fall 2026
+**Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy** — CS846, Fall 2026
 
 > Draft of Nov 17, 2026. Every number comes from `results/` and is reproduced by
 > `scripts/analyze.py`. Related work (Section 2) is a stub for the team to fill in.

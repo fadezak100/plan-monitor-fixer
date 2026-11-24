@@ -1,6 +1,6 @@
 # Agentic Tool-Use Plans Monitor and Fixer
 
-**Team:** Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy — CS884, Fall 2026
+**Team:** Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy — CS846, Fall 2026
 
 ## Research question
 

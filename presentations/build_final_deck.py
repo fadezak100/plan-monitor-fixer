@@ -256,7 +256,7 @@ def outcome_chart(slide, x, y, w, h, rows):
 
 # ------------------------------------------------------------------ 1 title
 s = new("TITLE", notes=(
-    "This is our CS884 final project. The question: when an LLM agent plans a sequence of tool calls, "
+    "This is our CS846 final project. The question: when an LLM agent plans a sequence of tool calls, "
     "can a deterministic checker catch plans that break business rules, and what should the checker tell "
     "the model so it repairs the plan? The short version is in the subtitle: the checker helps, and more "
     "feedback does not."))
@@ -265,7 +265,7 @@ tf.text = "Checking and Repairing Tool-Use Plans Against Business Rules"
 tf.paragraphs[0].runs[0].font.size = Pt(37)
 p = tf.add_paragraph()
 r = p.add_run()
-r.text = "A checker helps, more feedback does not  ·  CS884 final project"
+r.text = "A checker helps, more feedback does not  ·  CS846 final project"
 r.font.size = Pt(15)
 r.font.bold = False
 p.space_before = Pt(10)
