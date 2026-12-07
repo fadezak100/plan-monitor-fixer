@@ -273,7 +273,7 @@ for ph in s.placeholders:
     i = ph.placeholder_format.idx
     if i == 1:
         ph.text_frame.text = "Fadi Zaqout"
-        for name in ("Mohammed Zakout", "Mazen El Sedfy"):
+        for name in ("Mohammad Zakout", "Mazen El Sedfy"):
             ph.text_frame.add_paragraph().text = name
 date = box(s, 0.5, 3.63, 1.29, 0.41, [B("Fall 2026", 10)], fill=YELLOW)
 
