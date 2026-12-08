@@ -28,14 +28,13 @@ from dotenv import load_dotenv
 from planfix.agent.llm import LLM, IncompleteOutputError, InvalidOutputError, RefusalError
 from planfix.agent.planner import plan
 from planfix.checker.simulate import simulate
-from planfix.eval.tau_oracle import fresh_db, score, task_db
-from planfix.model.state import from_tau2_db
-from planfix.tasks.schema import AdaptedTask, load_tasks
+from planfix.domain import current, use
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def one_plan(llm: LLM, task: AdaptedTask, run: int) -> dict:
+def one_plan(llm: LLM, task, run: int) -> dict:
+    dom = current()
     rec = {
         "task_id": task.task_id,
         "family_id": task.family_id,
@@ -44,13 +43,12 @@ def one_plan(llm: LLM, task: AdaptedTask, run: int) -> dict:
         "run": run,
     }
     try:
-        result, usage, messages = plan(llm, task, task_db(task), run)
+        result, usage, messages = plan(llm, task, dom.task_db(task), run)
     except (RefusalError, IncompleteOutputError, InvalidOutputError) as e:
         return rec | {"error": f"{type(e).__name__}: {e}"}
     calls = result.tool_calls()
-    state = from_tau2_db(task_db(task), task.user_id, task.confirmation_pairs())
-    trace = simulate(calls, state, task.goal)
-    oracle = score(task, calls)
+    trace = simulate(calls, dom.state(task), task.goal)
+    oracle = dom.score(task, calls)
     return rec | {
         "calls": [c.to_dict() for c in calls],
         "violations": [[v.step, v.rule_id, v.message] for v in trace.violations],
@@ -113,6 +111,7 @@ def main() -> None:
     ap.add_argument("--config", type=Path, default=ROOT / "configs" / "experiment.yaml")
     known, _ = ap.parse_known_args()
     cfg = yaml.safe_load(known.config.read_text())
+    dom = use(cfg.get("domain", "retail"))
     ap.add_argument("--tasks", nargs="*", help="task ids (default: all)")
     ap.add_argument("--runs", type=int, default=cfg["experiment"]["runs_per_task"])
     ap.add_argument("--out", type=Path, default=ROOT / cfg["paths"]["initial"])
@@ -124,7 +123,7 @@ def main() -> None:
         return summary(load(plans_path))
 
     args.out.mkdir(parents=True, exist_ok=True)
-    tasks = load_tasks(ROOT / cfg["paths"]["tasks"])
+    tasks = dom.load_tasks(ROOT / cfg["paths"]["tasks"])
     if args.tasks:
         tasks = [t for t in tasks if t.task_id in args.tasks]
     done = {(r["task_id"], r["run"]) for r in load(plans_path)}
@@ -150,10 +149,10 @@ def main() -> None:
         cfg["model"]["max_tokens"],
         args.out / "calls.jsonl",
     )
-    fresh_db()  # load the DB once before the threads start
+    dom.warm_up()  # load the DB once before the threads start
     lock = threading.Lock()
 
-    def work(item: tuple[AdaptedTask, int]) -> None:
+    def work(item: tuple) -> None:
         task, run = item
         rec = one_plan(llm, task, run)
         with lock, plans_path.open("a") as f:

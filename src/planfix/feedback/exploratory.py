@@ -20,6 +20,7 @@ that feedback.
 from __future__ import annotations
 
 from planfix.checker.simulate import Trace
+from planfix.domain import policy_name
 from planfix.feedback.minimal import backward_slice
 from planfix.feedback.render import (
     REVISE,
@@ -34,14 +35,14 @@ def step_only(trace: Trace) -> str:
     failing = first_failing_step(trace)
     if failing is None:
         raise ValueError("step-only feedback needs a trace with a violation")
-    return f"The plan breaks the store policy.\n\nFailing {render_call(failing)}\n\n{REVISE}"
+    return f"The plan breaks the {policy_name()}.\n\nFailing {render_call(failing)}\n\n{REVISE}"
 
 
 def minimal_no_policy(trace: Trace) -> str:
     failing = first_failing_step(trace)
     if failing is None:
         raise ValueError("minimal-history feedback needs a trace with a violation")
-    lines = ["The plan breaks the store policy.", "", f"Failing {render_call(failing)}"]
+    lines = [f"The plan breaks the {policy_name()}.", "", f"Failing {render_call(failing)}"]
     lines += [f"- {v.rule_id} ({RULES[v.rule_id].name}): {v.message}" for v in failing.violations]
     history = backward_slice(trace, failing)
     if history:

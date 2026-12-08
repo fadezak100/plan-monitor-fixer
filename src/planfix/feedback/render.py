@@ -7,6 +7,7 @@ goals are hidden from the model, and the leakage test enforces this.
 from __future__ import annotations
 
 from planfix.checker.simulate import Step, Trace
+from planfix.domain import policy_name
 from planfix.model.rules import RULES, Violation
 from planfix.model.state import StateKey
 
@@ -50,6 +51,6 @@ def render_violation(v: Violation) -> str:
 
 def render_failure(step: Step) -> list[str]:
     """The failing step and every violation it raised."""
-    lines = ["The plan breaks the store policy.", "", f"Failing {render_call(step)}"]
+    lines = [f"The plan breaks the {policy_name()}.", "", f"Failing {render_call(step)}"]
     lines += [f"- {render_violation(v)}" for v in step.violations]
     return lines

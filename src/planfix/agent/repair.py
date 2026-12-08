@@ -22,10 +22,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from planfix.agent.llm import LLM, IncompleteOutputError, InvalidOutputError, RefusalError, Usage
-from planfix.agent.plan_schema import Plan
-from planfix.agent.planner import system_prompt
-from planfix.checker.coverage import applicable, missing_confirmed
 from planfix.checker.simulate import Trace, simulate
+from planfix.domain import current
 from planfix.feedback import RENDERERS
 from planfix.feedback.exploratory import (
     COVERAGE,
@@ -36,8 +34,6 @@ from planfix.feedback.exploratory import (
     missing_actions_with_state,
 )
 from planfix.model.actions import ToolCall
-from planfix.model.state import State
-from planfix.tasks.schema import AdaptedTask
 
 SELF_CRITIQUE = (Path(__file__).parent / "prompts" / "self_critique.md").read_text().strip()
 CONDITIONS = (*RENDERERS, "self_critique")  # the frozen study
@@ -56,14 +52,14 @@ class Round:
 
 def feedback_for(condition: str, trace: Trace) -> str:
     if condition == "self_critique":
-        return SELF_CRITIQUE
+        return SELF_CRITIQUE.replace("store policy", current().policy_name)
     return ALL_RENDERERS[condition](trace)
 
 
 def repair(
     llm: LLM,
-    task: AdaptedTask,
-    initial: State,
+    task,
+    initial,
     messages: list[dict],
     trace: Trace,
     condition: str,
@@ -82,14 +78,13 @@ def repair(
     coverage = condition in COVERAGE or with_state
     base = "full_trace" if with_state else condition.removesuffix(COVERAGE_SUFFIX)
     base = base if coverage else condition
-    confirmed = applicable(task.confirmation_pairs(), initial)
+    dom = current()
+    confirmed = dom.applicable(task, initial)
     messages = list(messages)
     rounds: list[Round] = []
     for index in range(1, max_rounds + 1):
         if base != "self_critique" and trace.rule_compliant:
-            missing = (
-                missing_confirmed(confirmed, [s.call for s in trace.steps]) if coverage else []
-            )
+            missing = dom.missing(confirmed, trace) if coverage else []
             if not missing:
                 break
             feedback = (
@@ -105,7 +100,7 @@ def repair(
         tag = {"stage": "repair", "task_id": task.task_id, "run": run, "condition": condition}
         try:
             result, r.usage, content = llm.parse(
-                system_prompt(), messages, Plan, tag={**tag, "round": index}
+                dom.system_prompt(), messages, dom.plan_model, tag={**tag, "round": index}
             )
         except (RefusalError, IncompleteOutputError, InvalidOutputError) as e:
             r.error = f"{type(e).__name__}: {e}"

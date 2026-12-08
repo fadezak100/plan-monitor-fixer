@@ -1,0 +1,108 @@
+{
+  "task_id": "a019-long",
+  "source_task_id": "generated",
+  "family_id": "a019",
+  "user_id": "fatima_ito_3977",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Fatima Ito, zip 32250.\n\nAgent: Thank you, Fatima. I've found your account. What can I do for you today?\n\nCustomer: I've been flying with you for a few years now. A colleague recommended the airline when I started travelling for work, and it has mostly been fine, apart from one lost suitcase.\n\nAgent: Thank you for letting me know.\n\nCustomer: I'm planning a small family reunion next month, which is why there are so many bookings on my account right now.\n\nAgent: I understand. What else can I help you with?\n\nCustomer: Please downgrade reservation RVKGA6 from economy to basic economy.\n\nAgent: Okay, I've written that down.\n\nCustomer: Can you remind me what reservation 5U3JYB is? I'm not changing it, I just lost track.\n\nAgent: Reservation 5U3JYB is a round trip trip from DEN to LGA in basic economy for 2 passengers.\n\nCustomer: In the same reservation RVKGA6, please also move my flight HAT221 from 2024-05-21 to 2024-05-25. Any refund or charge for reservation RVKGA6 goes to my visa card ending in 4391 (credit_card_4481781).\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, how many checked bags do I get for free?\n\nAgent: That depends on your membership level and the cabin of the reservation. I can check a specific reservation for you if you like.\n\nCustomer: My flight HAT243 on 2024-05-22 in reservation 66V59A is delayed, and I would like compensation for the delay.\n\nAgent: Okay, I've written that down.\n\nCustomer: Can I add another passenger to a booking I already have?\n\nAgent: The passengers on a reservation can be corrected, but their number cannot be changed.\n\nCustomer: Please upgrade reservation LYZ2U6 from economy to business, on the same flights, and charge the difference to my visa card ending in 4391 (credit_card_4481781).\n\nAgent: Noted, thank you.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: That sounds like a lot. I'm happy to help with the bookings.\n\nCustomer: Is travel insurance something I can add later?\n\nAgent: Travel insurance can only be bought when a reservation is first booked.\n\nCustomer: Because of the delay, please move that flight HAT243 in reservation 66V59A to 2024-05-23 instead. Use my visa card ending in 4391 (credit_card_4481781) for any price difference.\n\nAgent: Understood, I'll include that.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, a thunderstorm at lunch, then sunny again.\n\nAgent: No problem at all, take your time.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "update_reservation_flights (cabin change)",
+      "target": "RVKGA6"
+    },
+    {
+      "tool": "update_reservation_flights (flight change)",
+      "target": "RVKGA6"
+    },
+    {
+      "tool": "send_certificate",
+      "target": "fatima_ito_3977"
+    },
+    {
+      "tool": "update_reservation_flights (cabin change)",
+      "target": "LYZ2U6"
+    },
+    {
+      "tool": "update_reservation_flights (flight change)",
+      "target": "66V59A"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "flights",
+        "reservation_id": "RVKGA6",
+        "cabin": "basic_economy",
+        "flights": [
+          [
+            "HAT221",
+            "2024-05-25"
+          ]
+        ]
+      },
+      {
+        "kind": "flights",
+        "reservation_id": "66V59A",
+        "cabin": "business",
+        "flights": [
+          [
+            "HAT205",
+            "2024-05-21"
+          ],
+          [
+            "HAT243",
+            "2024-05-23"
+          ]
+        ]
+      },
+      {
+        "kind": "certificate",
+        "amount": 50
+      },
+      {
+        "kind": "flights",
+        "reservation_id": "LYZ2U6",
+        "cabin": "business",
+        "flights": [
+          [
+            "HAT024",
+            "2024-05-23"
+          ],
+          [
+            "HAT211",
+            "2024-05-23"
+          ]
+        ]
+      }
+    ]
+  },
+  "rule_tags": [
+    "A2",
+    "A6"
+  ],
+  "cancel_reasons": {},
+  "complaints": [
+    [
+      "66V59A",
+      "delayed"
+    ]
+  ],
+  "flight_status": {
+    "HAT243|2024-05-22": "delayed"
+  },
+  "flight_lookups": [
+    [
+      "HAT221",
+      "2024-05-25"
+    ],
+    [
+      "HAT243",
+      "2024-05-23"
+    ]
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=mixed; blocks=lock+comp+fill_cabin; generated by scripts/generate_airline_tasks.py seed=846"
+  }
+}

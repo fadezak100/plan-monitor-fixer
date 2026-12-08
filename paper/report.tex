@@ -39,7 +39,12 @@ after modifying its items. Every checker condition produced a rule-compliant pla
 round, against 42\% for self-critique. Binary feedback led to a fully correct plan in all
 36 cases, full trace in 33, and minimal history in 28: in the other cases the model deleted
 the rejected step instead of moving it, which a rule checker cannot see. Our hypothesis
-that selected failure history helps repair is not supported on this task set.
+that selected failure history helps repair is not supported on this task set. An
+exploratory follow-up on 292 harder tasks with plans of up to eight calls repeats this
+ranking on 80 rule-breaking plans (95\%, 76\% and 62\%). It also finds a second failure:
+in 13\% of initial plans the model leaves out a confirmed action that it wrongly takes to
+be impossible. Naming the missing action repairs 14 to 16\% of these plans; also showing
+the simulated state of the plan repairs 85\%.
 \end{abstract}
 
 \begin{links}
@@ -69,7 +74,10 @@ formal model and simulating checker for the Retail domain, validated against the
 environment on 83{,}141 bounded plans without a mismatch; a generator of ordering-trap
 tasks with hidden goals; a frozen, paired comparison of four feedback conditions; and a
 negative result with its mechanism: detailed feedback turned ``re-plan'' into ``delete
-the rejected step''.
+the rejected step''. An exploratory follow-up adds a completeness check to the loop and
+repeats the comparison on longer plans with three kinds of trap. There the ranking for
+rule violations holds, and plans that omit a confirmed action are repaired only when the
+feedback shows the simulated state.
 
 \section{Technical Background}
 
@@ -245,10 +253,112 @@ order matters. We did not test this further.
 All 36 failed plans share one mistake and have two or three calls, so minimal history and
 full trace differ by about one line, and the study cannot show what slicing buys on long
 plans. The sample is small, from one model at one effort level, with one repair per plan
-and condition. The tasks are generated and were not reviewed by hand. The error is defined
+and condition. All experiments use one domain of one benchmark. The tasks are generated
+and were not reviewed by hand. The error is defined
 by the policy text and our checker, not by tau2. The checker was validated against tau2
 rather than an independent reference model, and the ablation was run after seeing the
 frozen results.
+
+\section{Exploratory Follow-up: Longer Plans and Omitted Steps}
+
+The work in this section was done after the frozen study and was not frozen itself: the
+task set and one feedback condition were changed after two pilots of 20 families, whose
+plans were not reused. We report it as exploratory.
+
+\paragraph{Completeness check.}
+A deleted step breaks no rule, and the goal cannot be shown to the model. The (tool,
+order) pairs the customer confirmed are already in the prompt, however. After the rule
+checker accepts a plan, a second check tests that every confirmed pair is in it, skipping
+pairs that the order's starting status rules out. If a pair is missing, the next round
+names it. On the 36 failed plans of the main study, full trace with this check reached 36
+of 36 full successes and minimal history 31 of 36: 9 of the 14 repairs that dropped a step
+restored it, and 5 returned the same plan again. Applied without a model to all saved
+plans of the main study, the check flags all 26 goal-lost repairs and none of the 730
+successes.
+
+\paragraph{Tasks.}
+The main study had one error type on plans of one to three calls. We generate 146 new
+families (292 tasks) from blocks on different orders of one customer, with the requests
+interleaved. An \emph{order trap} is a single-order trap of the main study. In a
+\emph{refund-then-charge} block, a gift card covers an item change only after another
+order is cancelled and refunded to it; in half of these blocks the customer says that the
+refund covers the charge. In an \emph{impossible request}, the customer confirms an action
+the policy never allows, and the valid plan leaves it out. For these tasks the gift card
+part of R4 is a rule of its own (R6), which depends on earlier steps as R2 does. Valid
+plans have two to eight calls (mean 3.8). The checker and tau2 agree on 4{,}380 sampled
+plans over the new tasks.
+
+\paragraph{Conditions.}
+We use the same model and effort, three plans per task, and up to three repair rounds. A
+plan that breaks no rule but lacks a confirmed action (an \emph{omission}) now enters
+repair as well. Besides the four conditions of the main study, three add the completeness
+check to binary, full trace and minimal history, and one more (\emph{check + state}) adds
+to full trace with the check the simulation of the plan as it stands whenever an action is
+missing. Conditions without the completeness check give no feedback on an omission, so
+the initial plan stands.
+
+\paragraph{Initial plans.}
+Of 876 initial plans, 675 (77\%, $[72, 82]$) are a full success, 80 (9\%) break a rule,
+116 (13\%) are omissions, and 5 miss the goal through a wrong argument. Of the 80
+rule-breaking plans, from 49 families, 73 break R2, 5 break R1, and 2 break R2 and R4. No
+plan breaks R6: when a charge is covered only after a refund, the model does not misorder
+the two calls but leaves the charge out. All 116 omissions, from 29 families, are of this
+kind. When the customer does not state that the refund covers the charge, 88 of 90 plans
+omit the charge and none succeeds; when they do, 78\% succeed (92\% plain, 64\% long).
+On tasks with an impossible request, 93\% of plans succeed and none is an omission.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition & Violations & Omissions \\
+ & ($n=80$) & ($n=116$) \\
+\midrule
+Binary                   & 95\% [89, 100] & 0\% \\
+Full trace               & 76\% [65, 86]  & 0\% \\
+Minimal history          & 62\% [51, 73]  & 0\% \\
+Self-critique            & 41\% [30, 54]  & 6\% [1, 13] \\
+\midrule
+Binary + check           & 95\% [89, 100] & 14\% [6, 24] \\
+Full trace + check       & 89\% [82, 95]  & 15\% [7, 25] \\
+Min.\ history + check    & 80\% [70, 89]  & 16\% [7, 27] \\
+Check + state            & 96\% [92, 100] & 85\% [72, 98] \\
+\bottomrule
+\end{tabular}
+\caption{Follow-up: full success after repair, by how the initial plan failed, with 95\%
+intervals clustered by family. The first three conditions give no feedback on an
+omission, so their 0\% holds by construction.}
+\label{tab:followup}
+\end{table}
+
+\paragraph{Repairing rule violations.}
+The ranking of the main study repeats on more than twice as many plans
+(Table~\ref{tab:followup}). Binary is 32.5 points above minimal history
+($[+21.3, +44.2]$) and 18.8 above full trace ($[+9.5, +29.3]$). The losses are again
+dropped steps, in 18 full-trace and 29 minimal-history repairs against 3 for binary. The
+completeness check recovers part of them: $+12.5$ points for full trace ($[+1.4, +24.1]$)
+and $+17.5$ for minimal history ($[+4.3, +31.2]$).
+
+\paragraph{Repairing omissions.}
+The rule checker gives no signal here. Self-critique repairs 7 of 116 plans. Naming the
+missing action repairs 14 to 16\%, and in 93 to 97 of the 116 repairs the model returns
+the same plan in every round. Adding the simulated state repairs 99 of 116 (85\%), 70.7
+points more than full trace with the check alone ($[+56.1, +83.7]$): 28 of 28 where the
+customer stated the dependency and 71 of 88 where they did not. In a typical case the
+plan cancels one order and omits an item change on another that is paid by a gift card
+with a zero balance. Told that the item change is missing, the model repeats its plan
+three times. Shown that the cancellation raises the balance from 0 to 267.58, it adds the
+item change after the cancellation in one round. Unlike in the main study, repairs in the
+follow-up did introduce rule violations: in 13 repairs under the three conditions with the check
+alone, a round broke a rule the initial plan had not.
+
+\paragraph{Limitations.}
+The follow-up was not frozen, and its design changed after pilots. All omissions come
+from one task pattern in 29 families, hence the wide interval. It uses one model at one
+effort level; a run at medium effort was not completed. The completeness check compares
+tools and orders only, so it does not see a wrong argument. Plans stop at eight calls,
+which the Retail database supports, so the value of slicing on long plans remains open.
 
 \section{Related Work}
 
@@ -273,12 +383,37 @@ did not help and, for our minimal-history feedback, hurt: the model complied by 
 what the customer asked for. For a short plan with one misplaced step, the model needed to
 be told that something was wrong and nothing more.
 
-Two directions follow. First, a repair loop should check that the repaired plan still
-serves the request. Comparing the set of (tool, order) pairs before and after repair would
-have caught every deletion in our runs without revealing the goal. Second, whether causal
-slicing pays off remains open: it needs longer plans, several interacting rules, and task
-sets on which models fail in more than one way, along with more models and a controlled
-study of feedback wording, which moved full success by 19 points here.
+The exploratory follow-up qualifies this. On longer plans the bare verdict was again the
+best feedback for a broken rule. For a plan that omits a confirmed action, a rule checker
+gives no signal, naming the missing action rarely helped, and showing the simulated state
+of the plan repaired 85\%. The model had not forgotten the request; it took the step to be
+impossible, and only the state corrected that. A repair loop therefore needs two checks,
+for the rules and for the completeness of the plan, and what it says should depend on
+which one fired.
+
+Three directions follow. First, the omission result needs a frozen replication on more
+than one task pattern and more than one model. Second, whether causal slicing pays off
+remains open: it needs plans longer than the Retail database supports. Third, feedback
+wording should be studied under control: it moved full success by 19 points in the main
+study, and a message that tells the model to move a step, not that the step is forbidden,
+was not tested.
+
+\paragraph{Planned replication on a second domain.}
+All results above come from the Retail domain. The checker is a hand-written model of
+that domain, so a second domain needs its own model, task generator and validation. We
+plan a frozen replication on the tau2-bench Airline domain (2{,}000 reservations, six
+write tools), which has not been run. Its policy has order-dependent rules of a different
+kind. The flights of a basic economy reservation cannot be changed, while its cabin can,
+so an upgrade has to precede a flight change; here an earlier step enables a later one,
+where in Retail it locks it. Compensation for a delayed flight may be issued only after
+the reservation was changed or cancelled. A cheaper cabin refunds the difference to a
+gift card at once, which can cover a later charge, whereas a cancellation refund is not
+available at once. Tasks will combine these traps with requests the policy never allows.
+Two hypotheses are fixed in advance: for rule violations, full success is ordered binary,
+full trace, minimal history; for omissions, feedback with the simulated state repairs
+more plans than naming the missing action alone. Prompts, configuration and tasks will be
+frozen under a git tag before the run, with the same model, eight conditions and
+statistics as in the follow-up, on about 120 task families.
 
 \section{Acknowledgments}
 Some of the text in this report was generated with Claude (Anthropic). The authors are

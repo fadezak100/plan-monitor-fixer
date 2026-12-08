@@ -27,18 +27,20 @@ from pathlib import Path
 
 import yaml
 
-from planfix.checker.coverage import applicable, missing_confirmed
+from planfix.checker.simulate import simulate
+from planfix.domain import use
 from planfix.eval.metrics import outcome
 from planfix.eval.stats import cluster_bootstrap
-from planfix.eval.tau_oracle import task_db
 from planfix.model.actions import ToolCall
-from planfix.model.state import from_tau2_db
-from planfix.tasks.schema import load_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
 PRICE = {"input_tokens": 0.10, "output_tokens": 0.50, "cache_creation_input_tokens": 0.125,
          "cache_read_input_tokens": 0.01}  # $ per million tokens, Haiku 5.5 (Nov 2026)
-GROUPS = ("r2 only", "omit", "balance, stated", "balance, unstated")
+GROUPS = {
+    "retail": ("r2 only", "omit", "balance, stated", "balance, unstated"),
+    "airline": ("unlock", "lock", "comp", "mixed"),  # the generator's tiers
+}
+OMISSION_GROUPS = {"retail": ("balance, stated", "balance, unstated"), "airline": GROUPS["airline"]}
 KINDS = ("success", "violation", "omission", "other")
 
 
@@ -66,14 +68,19 @@ def main() -> None:
     args = ap.parse_args()
     cfg = yaml.safe_load(args.config.read_text())
     runs = ROOT / cfg["paths"]["runs"]
-    tasks = {t.task_id: t for t in load_tasks(ROOT / cfg["paths"]["tasks"])}
-    meta = json.loads((ROOT / (cfg["paths"]["tasks"] + "_plans.json")).read_text())
-    confirmed = {}
+    dom = use(cfg.get("domain", "retail"))
+    groups = GROUPS[dom.name]
+    tasks = {t.task_id: t for t in dom.load_tasks(ROOT / cfg["paths"]["tasks"])}
+    plans_file = cfg["paths"].get("plans", cfg["paths"]["tasks"] + "_plans.json")
+    meta = json.loads((ROOT / plans_file).read_text())
+    start, confirmed = {}, {}
     for tid, t in tasks.items():
-        state = from_tau2_db(task_db(t), t.user_id, t.confirmation_pairs())
-        confirmed[tid] = applicable(t.confirmation_pairs(), state)
+        start[tid] = dom.state(t)
+        confirmed[tid] = dom.applicable(t, start[tid])
 
     def group(family: str) -> str:
+        if dom.name == "airline":
+            return meta[family]["tier"]
         kinds = [b["kind"] for b in meta[family]["blocks"]]
         if any(k.startswith("bal") for k in kinds):
             stated = any(k.endswith("_hint") for k in kinds)
@@ -85,8 +92,9 @@ def main() -> None:
             return "success"
         if not rec["rule_compliant"]:
             return "violation"
-        missing = missing_confirmed(confirmed[rec["task_id"]], calls_of(rec.get(key, [])))
-        return "omission" if missing else "other"
+        tid = rec["task_id"]
+        trace = simulate(calls_of(rec.get(key, [])), start[tid])
+        return "omission" if dom.missing(confirmed[tid], trace) else "other"
 
     # ---------------------------------------------------------------- initial plans
     plans = load(runs / "initial" / "plans.jsonl")
@@ -106,7 +114,7 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
     print(f"  {'group':20s} {'form':6s} {'plans':>5s} " + " ".join(f"{k:>10s}" for k in KINDS))
-    for grp in (*GROUPS, "all"):
+    for grp in (*groups, "all"):
         for form in ("plain", "long", "both"):
             sel = [r for r in rows if grp in (r["group"], "all") and form in (r["form"], "both")]
             if sel:
@@ -127,11 +135,12 @@ def main() -> None:
         return
     out = []
     for r in records:
-        o = outcome(r, confirmed[r["task_id"]])
+        o = outcome(r)
         rounds = [x["calls"] for x in r["rounds"] if not x["error"]]
         o["start"] = "violation" if r["initial_violations"] else "omission"
         o["group"] = group(r["family_id"])
         o["final"] = kind(r, "final_calls")
+        o["dropped_action"] = o["final"] == "omission"
         # rounds that returned exactly the plan they were given feedback on
         o["same_plan_rounds"] = sum(a == b for a, b in pairwise(rounds))
         out.append(o)
@@ -173,7 +182,7 @@ def main() -> None:
                 print(f"    {a:27s} - {b:27s} {m * 100:+6.1f} pp "
                       f"[{lo * 100:+.1f}, {hi * 100:+.1f}]{star}")
         if start == "omission":
-            for grp in ("balance, stated", "balance, unstated"):
+            for grp in OMISSION_GROUPS[dom.name]:
                 line = []
                 for c in conditions:
                     sel = [by[k][c] for k in keys if by[k][c]["group"] == grp]

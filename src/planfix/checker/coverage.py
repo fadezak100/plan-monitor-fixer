@@ -20,7 +20,12 @@ Pair = tuple[str, str]  # (tool, order id or user id)
 
 
 def target(call: ToolCall) -> str:
-    return call.args.get("order_id") or call.args.get("user_id") or ""
+    return (
+        call.args.get("order_id")
+        or call.args.get("reservation_id")
+        or call.args.get("user_id")
+        or ""
+    )
 
 
 def applicable(confirmed: Iterable[Pair], state: State) -> list[Pair]:
@@ -34,7 +39,11 @@ def applicable(confirmed: Iterable[Pair], state: State) -> list[Pair]:
     out = []
     for tool, tgt in confirmed:
         order = state.orders.get(tgt)
-        if order is not None and tool in _REQUIRED_STATUS and order.status != _REQUIRED_STATUS[tool]:
+        if (
+            order is not None
+            and tool in _REQUIRED_STATUS
+            and order.status != _REQUIRED_STATUS[tool]
+        ):
             continue
         out.append((tool, tgt))
     return out

@@ -25,12 +25,9 @@ from dotenv import load_dotenv
 
 from planfix.agent.llm import LLM
 from planfix.agent.repair import repair
-from planfix.checker.coverage import applicable, missing_confirmed
 from planfix.checker.simulate import Trace, simulate
-from planfix.eval.tau_oracle import fresh_db, score, task_db
+from planfix.domain import current, use
 from planfix.model.actions import ToolCall
-from planfix.model.state import from_tau2_db
-from planfix.tasks.schema import AdaptedTask, load_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,14 +37,15 @@ def violations(trace: Trace) -> list[list]:
     return [[v.step, v.rule_id, trace.steps[v.step].call.name, v.message] for v in trace.violations]
 
 
-def one_repair(llm: LLM, task: AdaptedTask, saved: dict, condition: str, max_rounds: int) -> dict:
-    initial = from_tau2_db(task_db(task), task.user_id, task.confirmation_pairs())
+def one_repair(llm: LLM, task, saved: dict, condition: str, max_rounds: int) -> dict:
+    dom = current()
+    initial = dom.state(task)
     calls = [ToolCall(c["name"], c["args"]) for c in saved["calls"]]
     trace = simulate(calls, initial, task.goal)
     rounds = repair(
         llm, task, initial, saved["messages"], trace, condition, max_rounds, saved["run"]
     )
-    missing = missing_confirmed(applicable(task.confirmation_pairs(), initial), calls)
+    missing = dom.missing(dom.applicable(task, initial), trace) if trace.rule_compliant else []
     rec = {k: saved[k] for k in ("task_id", "family_id", "form", "pattern", "run")} | {
         "condition": condition,
         "initial_violations": violations(trace),
@@ -70,7 +68,7 @@ def one_repair(llm: LLM, task: AdaptedTask, saved: dict, condition: str, max_rou
     # No round at all: the plan breaks no rule and this condition has nothing to say about
     # it (an omission, which only the completeness check sees). The initial plan stands.
     final_calls, final = (rounds[-1].calls, rounds[-1].trace) if rounds else (calls, trace)
-    oracle = score(task, final_calls)
+    oracle = dom.score(task, final_calls)
     return rec | {
         "final_calls": [c.to_dict() for c in final_calls],
         "rule_compliant": final.rule_compliant,
@@ -91,6 +89,7 @@ def main() -> None:
     ap.add_argument("--config", type=Path, default=ROOT / "configs" / "experiment.yaml")
     known, _ = ap.parse_known_args()
     cfg = yaml.safe_load(known.config.read_text())
+    dom = use(cfg.get("domain", "retail"))
     ap.add_argument("--conditions", nargs="*", default=cfg["experiment"]["conditions"])
     ap.add_argument("--initial", type=Path, default=ROOT / cfg["paths"]["initial"])
     ap.add_argument("--out", type=Path, default=ROOT / cfg["paths"]["runs"] / "repair")
@@ -98,7 +97,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
 
-    tasks = {t.task_id: t for t in load_tasks(ROOT / cfg["paths"]["tasks"])}
+    tasks = {t.task_id: t for t in dom.load_tasks(ROOT / cfg["paths"]["tasks"])}
     # v2 (experiment.repair_omissions): a plan that breaks no rule but leaves out a
     # confirmed action also enters the repair set. Only conditions with the completeness
     # check can react to it; for the others the plan stands and is scored as it is.
@@ -106,9 +105,9 @@ def main() -> None:
 
     def left_out(p: dict) -> bool:
         task = tasks[p["task_id"]]
-        state = from_tau2_db(task_db(task), task.user_id, task.confirmation_pairs())
+        state = dom.state(task)
         calls = [ToolCall(c["name"], c["args"]) for c in p["calls"]]
-        return bool(missing_confirmed(applicable(task.confirmation_pairs(), state), calls))
+        return bool(dom.missing(dom.applicable(task, state), simulate(calls, state)))
 
     failed = [
         p
@@ -145,7 +144,7 @@ def main() -> None:
         cfg["model"]["max_tokens"],
         args.out / "calls.jsonl",
     )
-    fresh_db()  # load the DB once before the threads start
+    dom.warm_up()  # load the DB once before the threads start
     lock = threading.Lock()
     max_rounds = cfg["experiment"]["max_repairs"]
 

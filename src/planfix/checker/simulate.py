@@ -10,9 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from planfix.model.actions import ToolCall, apply
-from planfix.model.goals import Goal
 from planfix.model.rules import Violation
-from planfix.model.state import State, StateKey, diff
+from planfix.model.state import StateKey, diff
 
 
 @dataclass
@@ -28,7 +27,7 @@ class Step:
 @dataclass
 class Trace:
     steps: list[Step]
-    final_state: State
+    final_state: object  # the domain's state
     unmet_goal: list[str] = field(default_factory=list)
 
     @property
@@ -50,12 +49,14 @@ class Trace:
         return self.rule_compliant and not self.unmet_goal
 
 
-def simulate(plan: list[ToolCall], initial: State, goal: Goal | None = None) -> Trace:
+def simulate(plan: list[ToolCall], initial, goal=None) -> Trace:
     state = initial.copy()
     steps: list[Step] = []
     for i, call in enumerate(plan):
         before = state.snapshot()
-        out = apply(state, call, i)
+        # A domain other than Retail brings its own actions with its state.
+        step = getattr(state, "apply_call", None)
+        out = step(call, i) if step is not None else apply(state, call, i)
         steps.append(
             Step(i, call, out.violations, out.reads, out.writes, diff(before, state.snapshot()))
         )
