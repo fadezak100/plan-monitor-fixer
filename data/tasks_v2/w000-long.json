@@ -1,0 +1,63 @@
+{
+  "task_id": "w000-long",
+  "source_task_id": "generated",
+  "family_id": "w000",
+  "variant": "interacting",
+  "user_id": "noah_hernandez_4232",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Noah Hernandez, zip 60636.\n\nAgent: Thank you, Noah. I've found your account. What can I do for you today?\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my gift card (balance $0.00).\n\nCustomer: Please also update the default address on my profile to 8475 Maple Avenue, Apt 49, Denver, CO 80285, USA. This is only for my profile, not for any existing order.\n\nAgent: Understood, I'll include that.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: No worries at all, take your time.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: In order #W4802126, please change the Fleece Jacket (size: L, color: red, zipper: half) to the version with size: L, color: black, zipper: full. Put the price difference for order #W4802126 on my gift card.\n\nAgent: Noted, thank you.\n\nCustomer: Out of curiosity, what other options does the E-Reader come in?\n\nAgent: Here are some of the E-Reader options: screen size: 8-inch, connectivity: Wi-Fi, storage: 8GB at $252.06; screen size: 7-inch, connectivity: Wi-Fi + Cellular, storage: 32GB at $244.95; screen size: 7-inch, connectivity: Wi-Fi, storage: 8GB at $244.02 (out of stock); screen size: 6-inch, connectivity: Wi-Fi, storage: 8GB at $267.07; screen size: 8-inch, connectivity: Wi-Fi, storage: 32GB at $243.40; screen size: 7-inch, connectivity: Wi-Fi + Cellular, storage: 8GB at $267.58.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Also, please cancel order #W3897284. I ordered it by mistake.\n\nAgent: Okay, I've written that down.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Out of curiosity, what other options does the Fleece Jacket come in?\n\nAgent: Here are some of the Fleece Jacket options: size: XL, color: navy, zipper: half at $157.61; size: L, color: black, zipper: full at $159.92; size: S, color: red, zipper: half at $141.29; size: XS, color: navy, zipper: full at $152.45; size: XL, color: navy, zipper: full at $157.86; size: L, color: red, zipper: half at $153.18; size: M, color: black, zipper: full at $149.48 (out of stock).\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Out of curiosity, what other options does the Smart Thermostat come in?\n\nAgent: Here are some of the Smart Thermostat options: compatibility: Google Assistant, color: white at $227.80 (out of stock); compatibility: Amazon Alexa, color: white at $263.11 (out of stock); compatibility: Google Assistant, color: stainless steel at $242.53 (out of stock); compatibility: Google Assistant, color: black at $249.01; compatibility: Amazon Alexa, color: black at $226.02; compatibility: Apple HomeKit, color: black at $262.47; compatibility: Apple HomeKit, color: stainless steel at $255.98; compatibility: Amazon Alexa, color: stainless steel at $247.00.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 778 Main Street, Suite 388, Chicago, IL 60636, USA.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "noah_hernandez_4232"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W4802126"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3897284"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W3897284",
+        "reason": "ordered by mistake"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W4802126",
+        "item_ids": [
+          "9385662952",
+          "4983901480"
+        ],
+        "payment_method_id": "gift_card_3410768"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "8475 Maple Avenue",
+          "address2": "Apt 49",
+          "city": "Denver",
+          "country": "USA",
+          "state": "CO",
+          "zip": "80285"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R6"
+  ],
+  "gift_card_balances": {
+    "gift_card_3410768": 0.0
+  },
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=balance; blocks=bal_cancel_items+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

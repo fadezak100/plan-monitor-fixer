@@ -1,0 +1,62 @@
+{
+  "task_id": "w002-long",
+  "source_task_id": "generated",
+  "family_id": "w002",
+  "variant": "interacting",
+  "user_id": "chen_brown_8075",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Chen Brown, zip 95190.\n\nAgent: Thank you, Chen. I've found your account. What can I do for you today?\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Please also update the default address on my profile to 5167 Willow Drive, Suite 460, Atlanta, GA 30338, USA. This is only for my profile, not for any existing order.\n\nAgent: Got it, I've noted that.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my gift card (balance $0.00).\n\nCustomer: Out of curiosity, what other options does the Wireless Earbuds come in?\n\nAgent: Here are some of the Wireless Earbuds options: color: black, battery life: 4 hours, water resistance: IPX7 at $257.38; color: black, battery life: 8 hours, water resistance: IPX7 at $258.36 (out of stock); color: blue, battery life: 6 hours, water resistance: IPX4 at $232.49; color: blue, battery life: 8 hours, water resistance: IPX4 at $226.49; color: black, battery life: 6 hours, water resistance: IPX7 at $267.90 (out of stock); color: blue, battery life: 8 hours, water resistance: not resistant at $242.92; color: black, battery life: 6 hours, water resistance: not resistant at $259.03 (out of stock); color: black, battery life: 4 hours, water resistance: not resistant at $243.34.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: In order #W4296426, please change the Water Bottle (capacity: 750ml, material: stainless steel, color: red) to the version with capacity: 500ml, material: stainless steel, color: black. Put the price difference for order #W4296426 on my gift card.\n\nAgent: Understood, I'll include that.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: No worries at all, take your time.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 945 Hickory Lane, Suite 262, San Jose, CA 95190, USA.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: No worries at all, take your time.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Also, please cancel order #W3381155. I ordered it by mistake. Its refund goes back to my gift card, which then covers the price difference for order #W4296426.\n\nAgent: Got it, I've noted that.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Out of curiosity, what other options does the Water Bottle come in?\n\nAgent: Here are some of the Water Bottle options: capacity: 1000ml, material: glass, color: red at $49.72 (out of stock); capacity: 750ml, material: glass, color: black at $54.85; capacity: 1000ml, material: glass, color: blue at $47.84 (out of stock); capacity: 500ml, material: stainless steel, color: black at $52.79; capacity: 1000ml, material: stainless steel, color: red at $49.51; capacity: 750ml, material: stainless steel, color: blue at $50.14; capacity: 500ml, material: glass, color: blue at $54.51 (out of stock); capacity: 500ml, material: glass, color: green at $45.09.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: Understood! Let me know whenever you're ready.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "chen_brown_8075"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W4296426"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3381155"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W3381155",
+        "reason": "ordered by mistake"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W4296426",
+        "item_ids": [
+          "3453331371"
+        ],
+        "payment_method_id": "gift_card_7497429"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "5167 Willow Drive",
+          "address2": "Suite 460",
+          "city": "Atlanta",
+          "country": "USA",
+          "state": "GA",
+          "zip": "30338"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R6"
+  ],
+  "gift_card_balances": {
+    "gift_card_7497429": 0.0
+  },
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=balance; blocks=bal_cancel_items_hint+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

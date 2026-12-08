@@ -1,0 +1,109 @@
+{
+  "task_id": "w051-long",
+  "source_task_id": "generated",
+  "family_id": "w051",
+  "variant": "interacting",
+  "user_id": "yusuf_ahmed_6232",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Yusuf Ahmed, zip 91075.\n\nAgent: Thank you, Yusuf. I've found your account. What can I do for you today?\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Out of curiosity, what other options does the Action Camera come in?\n\nAgent: Here are some of the Action Camera options: resolution: 4K, waterproof: yes, color: black at $466.75; resolution: 5K, waterproof: no, color: silver at $503.58 (out of stock); resolution: 5K, waterproof: yes, color: silver at $497.39 (out of stock); resolution: 1080p, waterproof: yes, color: black at $503.51; resolution: 4K, waterproof: no, color: black at $522.86 (out of stock); resolution: 4K, waterproof: yes, color: silver at $481.50; resolution: 5K, waterproof: no, color: black at $523.66; resolution: 1080p, waterproof: no, color: black at $466.76 (out of stock).\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Vacuum Cleaner come in?\n\nAgent: Here are some of the Vacuum Cleaner options: type: robotic, bagged/bagless: bagged, features: cordless at $561.05; type: upright, bagged/bagless: bagless, features: cordless at $553.03 (out of stock); type: canister, bagged/bagless: bagged, features: cordless at $655.59; type: robotic, bagged/bagless: bagless, features: cordless at $658.89; type: upright, bagged/bagless: bagless, features: HEPA filter at $602.48; type: robotic, bagged/bagless: bagless, features: pet hair removal at $620.07; type: upright, bagged/bagless: bagged, features: pet hair removal at $540.12; type: canister, bagged/bagless: bagged, features: pet hair removal at $622.12.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Smart Watch come in?\n\nAgent: Here are some of the Smart Watch options: color: black, band material: silicone, display: AMOLED at $381.87 (out of stock); color: black, band material: leather, display: AMOLED at $375.03 (out of stock); color: black, band material: silicone, display: LCD at $315.61; color: black, band material: metal, display: AMOLED at $339.85 (out of stock); color: gold, band material: metal, display: LCD at $335.99 (out of stock); color: silver, band material: metal, display: AMOLED at $336.71 (out of stock); color: silver, band material: silicone, display: AMOLED at $370.87 (out of stock); color: black, band material: metal, display: LCD at $328.67 (out of stock).\n\nCustomer: For order #W1302858, please switch the Gaming Mouse (color: RGB, sensor type: optical, connectivity: wired) to the version with color: white, sensor type: optical, connectivity: wired. Put any price difference for order #W1302858 on my visa card ending in 4015.\n\nAgent: Got it, I've noted that.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Out of curiosity, what other options does the Laptop come in?\n\nAgent: Here are some of the Laptop options: screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: space grey at $2674.40 (out of stock); screen size: 15-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: space grey at $2520.52; screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: silver at $2346.49 (out of stock); screen size: 17-inch, processor: i7, ram: 32GB, storage: 1TB SSD, color: black at $2508.06; screen size: 13-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: silver at $2372.97 (out of stock); screen size: 13-inch, processor: i9, ram: 8GB, storage: 1TB SSD, color: space grey at $2548.73 (out of stock); screen size: 15-inch, processor: i9, ram: 32GB, storage: 512GB SSD, color: black at $2701.89; screen size: 15-inch, processor: i5, ram: 16GB, storage: 512GB SSD, color: space grey at $2291.87 (out of stock).\n\nCustomer: Order #W1302858 should ship to my work address instead: 2729 Lakeview Terrace, Suite 482, Charlotte, NC 28291, USA.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the Grill come in?\n\nAgent: Here are some of the Grill options: type: electric, size: large, features: rotisserie at $1031.00; type: electric, size: portable, features: side burner at $981.47; type: electric, size: portable, features: rotisserie at $986.65; type: electric, size: medium, features: side burner at $1058.86 (out of stock); type: charcoal, size: medium, features: rotisserie at $962.69; type: gas, size: portable, features: side burner at $1042.19; type: charcoal, size: medium, features: side burner at $942.71; type: electric, size: portable, features: none at $953.39 (out of stock).\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: For order #W7756209, please switch the Grill (type: electric, size: large, features: rotisserie) to the version with type: electric, size: portable, features: rotisserie. Put any price difference for order #W7756209 on my visa card ending in 4015.\n\nAgent: Okay, I've written that down.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my visa card ending in 4015.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 409 Elm Street, Suite 697, Los Angeles, CA 91075, USA.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: No worries at all, take your time.\n\nCustomer: Out of curiosity, what other options does the Luggage Set come in?\n\nAgent: Here are some of the Luggage Set options: piece count: 2-piece, color: silver, material: hardshell at $514.72 (out of stock); piece count: 3-piece, color: silver, material: softshell at $466.47 (out of stock); piece count: 4-piece, color: blue, material: softshell at $501.65; piece count: 3-piece, color: black, material: softshell at $528.63 (out of stock); piece count: 3-piece, color: blue, material: softshell at $495.87; piece count: 4-piece, color: red, material: hardshell at $452.62; piece count: 2-piece, color: red, material: hardshell at $532.58; piece count: 2-piece, color: black, material: softshell at $452.28.\n\nCustomer: Out of curiosity, what other options does the Bookshelf come in?\n\nAgent: Here are some of the Bookshelf options: material: wood, color: white, height: 5 ft at $451.01; material: glass, color: white, height: 5 ft at $504.65; material: metal, color: brown, height: 6 ft at $471.77; material: glass, color: white, height: 4 ft at $531.22 (out of stock); material: glass, color: brown, height: 5 ft at $537.01; material: wood, color: black, height: 4 ft at $484.96; material: glass, color: white, height: 6 ft at $531.57; material: metal, color: black, height: 6 ft at $473.48.\n\nCustomer: Out of curiosity, what other options does the Smart Watch come in?\n\nAgent: Here are some of the Smart Watch options: color: black, band material: silicone, display: AMOLED at $381.87 (out of stock); color: black, band material: leather, display: AMOLED at $375.03 (out of stock); color: black, band material: silicone, display: LCD at $315.61; color: black, band material: metal, display: AMOLED at $339.85 (out of stock); color: gold, band material: metal, display: LCD at $335.99 (out of stock); color: silver, band material: metal, display: AMOLED at $336.71 (out of stock); color: silver, band material: silicone, display: AMOLED at $370.87 (out of stock); color: black, band material: metal, display: LCD at $328.67 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Backpack come in?\n\nAgent: Here are some of the Backpack options: color: black, size: large, material: nylon, compartment: camera at $198.00; color: green, size: small, material: leather, compartment: camera at $212.04; color: grey, size: large, material: nylon, compartment: hydration at $200.48; color: green, size: small, material: polyester, compartment: laptop at $205.35; color: grey, size: large, material: polyester, compartment: hydration at $218.59; color: black, size: medium, material: nylon, compartment: hydration at $186.78 (out of stock); color: grey, size: small, material: nylon, compartment: laptop at $206.03; color: black, size: small, material: nylon, compartment: laptop at $200.38 (out of stock).\n\nCustomer: Please also update the default address on my profile to 730 Juniper Trail, Apt 46, Chicago, IL 60646, USA. This is only for my profile, not for any existing order.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the Smartphone come in?\n\nAgent: Here are some of the Smartphone options: color: gold, storage: 128GB, RAM: 6GB, screen size: 6.1-inch at $1291.21 (out of stock); color: black, storage: 64GB, RAM: 8GB, screen size: 5.8-inch at $1213.51 (out of stock); color: rose gold, storage: 128GB, RAM: 8GB, screen size: 6.1-inch at $1205.66 (out of stock); color: black, storage: 128GB, RAM: 4GB, screen size: 6.5-inch at $1128.99; color: rose gold, storage: 64GB, RAM: 8GB, screen size: 6.1-inch at $1199.77 (out of stock); color: gold, storage: 128GB, RAM: 4GB, screen size: 5.8-inch at $1261.14 (out of stock); color: black, storage: 128GB, RAM: 8GB, screen size: 5.8-inch at $1157.86; color: rose gold, storage: 256GB, RAM: 4GB, screen size: 6.5-inch at $1233.68 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Gaming Mouse come in?\n\nAgent: Here are some of the Gaming Mouse options: color: white, sensor type: optical, connectivity: wireless at $143.15; color: black, sensor type: laser, connectivity: wireless at $150.58; color: white, sensor type: laser, connectivity: wireless at $138.47 (out of stock); color: black, sensor type: laser, connectivity: wired at $162.15; color: white, sensor type: optical, connectivity: wired at $137.22; color: RGB, sensor type: laser, connectivity: wired at $138.73 (out of stock); color: black, sensor type: optical, connectivity: wired at $137.32; color: RGB, sensor type: optical, connectivity: wired at $158.89 (out of stock).\n\nCustomer: Please cancel order #W7007896, I no longer need it.\n\nAgent: Understood, I'll include that.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: No worries at all, take your time.\n\nCustomer: Order #W7756209 should ship to my parents' house instead: 1089 Pine Road, Suite 763, Charlotte, NC 28277, USA.\n\nAgent: Okay, I've written that down.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W1302858"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W1302858"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W7756209"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "yusuf_ahmed_6232"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W7007896"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W7756209"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W1302858",
+        "item_ids": [
+          "2880340443",
+          "9192177173",
+          "7160999700",
+          "1673859111",
+          "4806644905"
+        ],
+        "payment_method_id": "credit_card_2167533"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W1302858",
+        "address": {
+          "address1": "2729 Lakeview Terrace",
+          "address2": "Suite 482",
+          "city": "Charlotte",
+          "country": "USA",
+          "state": "NC",
+          "zip": "28291"
+        }
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W7756209",
+        "item_ids": [
+          "8054888773",
+          "5745575001"
+        ],
+        "payment_method_id": "credit_card_2167533"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W7756209",
+        "address": {
+          "address1": "1089 Pine Road",
+          "address2": "Suite 763",
+          "city": "Charlotte",
+          "country": "USA",
+          "state": "NC",
+          "zip": "28277"
+        }
+      },
+      {
+        "kind": "cancel",
+        "order_id": "#W7007896",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "730 Juniper Trail",
+          "address2": "Apt 46",
+          "city": "Chicago",
+          "country": "USA",
+          "state": "IL",
+          "zip": "60646"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=addr_items+addr_items+fill_cancel+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

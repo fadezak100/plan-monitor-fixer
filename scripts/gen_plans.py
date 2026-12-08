@@ -28,7 +28,7 @@ from dotenv import load_dotenv
 from planfix.agent.llm import LLM, IncompleteOutputError, InvalidOutputError, RefusalError
 from planfix.agent.planner import plan
 from planfix.checker.simulate import simulate
-from planfix.eval.tau_oracle import fresh_db, score
+from planfix.eval.tau_oracle import fresh_db, score, task_db
 from planfix.model.state import from_tau2_db
 from planfix.tasks.schema import AdaptedTask, load_tasks
 
@@ -44,11 +44,11 @@ def one_plan(llm: LLM, task: AdaptedTask, run: int) -> dict:
         "run": run,
     }
     try:
-        result, usage, messages = plan(llm, task, fresh_db(), run)
+        result, usage, messages = plan(llm, task, task_db(task), run)
     except (RefusalError, IncompleteOutputError, InvalidOutputError) as e:
         return rec | {"error": f"{type(e).__name__}: {e}"}
     calls = result.tool_calls()
-    state = from_tau2_db(fresh_db(), task.user_id, task.confirmation_pairs())
+    state = from_tau2_db(task_db(task), task.user_id, task.confirmation_pairs())
     trace = simulate(calls, state, task.goal)
     oracle = score(task, calls)
     return rec | {
@@ -109,8 +109,10 @@ def summary(rows: list[dict]) -> None:
 
 def main() -> None:
     load_dotenv(ROOT / ".env")
-    cfg = yaml.safe_load((ROOT / "configs" / "experiment.yaml").read_text())
     ap = argparse.ArgumentParser()
+    ap.add_argument("--config", type=Path, default=ROOT / "configs" / "experiment.yaml")
+    known, _ = ap.parse_known_args()
+    cfg = yaml.safe_load(known.config.read_text())
     ap.add_argument("--tasks", nargs="*", help="task ids (default: all)")
     ap.add_argument("--runs", type=int, default=cfg["experiment"]["runs_per_task"])
     ap.add_argument("--out", type=Path, default=ROOT / cfg["paths"]["initial"])

@@ -1,0 +1,77 @@
+{
+  "task_id": "w020-long",
+  "source_task_id": "generated",
+  "family_id": "w020",
+  "variant": "interacting",
+  "user_id": "emma_smith_8564",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Emma Smith, zip 10192.\n\nAgent: Thank you, Emma. I've found your account. What can I do for you today?\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 243 Hillcrest Drive, Suite 113, New York, NY 10192, USA.\n\nCustomer: In order #W2417020, please change the Laptop (screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: space grey) to the version with screen size: 13-inch, processor: i7, ram: 32GB, storage: 512GB SSD, color: black. Put the price difference for order #W2417020 on my gift card.\n\nAgent: Understood, I'll include that.\n\nCustomer: Out of curiosity, what other options does the Sneakers come in?\n\nAgent: Here are some of the Sneakers options: size: 11, color: red, material: leather at $203.82 (out of stock); size: 11, color: black, material: synthetic at $207.75 (out of stock); size: 10, color: gray, material: leather at $189.50; size: 6, color: black, material: synthetic at $186.45; size: 8, color: gray, material: canvas at $197.37 (out of stock).\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Also, please cancel order #W3614011. I ordered it by mistake.\n\nAgent: Okay, I've written that down.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: No worries at all, take your time.\n\nCustomer: Please also update the default address on my profile to 3653 Pine Road, Apt 29, Nashville, TN 37216, USA. This is only for my profile, not for any existing order.\n\nAgent: Okay, I've written that down.\n\nCustomer: Out of curiosity, what other options does the Digital Camera come in?\n\nAgent: Here are some of the Digital Camera options: resolution: 30MP, zoom: 5x, storage: CF card at $2929.62; resolution: 30MP, zoom: 10x, storage: CF card at $3070.64 (out of stock); resolution: 30MP, zoom: 3x, storage: SD card at $2875.61; resolution: 20MP, zoom: 5x, storage: CF card at $3280.31; resolution: 24MP, zoom: 3x, storage: SD card at $2895.55; resolution: 30MP, zoom: 3x, storage: CF card at $2922.97; resolution: 20MP, zoom: 5x, storage: SD card at $3204.43 (out of stock); resolution: 20MP, zoom: 10x, storage: CF card at $3101.43 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Action Camera come in?\n\nAgent: Here are some of the Action Camera options: resolution: 4K, waterproof: yes, color: black at $466.75; resolution: 5K, waterproof: no, color: silver at $503.58 (out of stock); resolution: 5K, waterproof: yes, color: silver at $497.39 (out of stock); resolution: 1080p, waterproof: yes, color: black at $503.51; resolution: 4K, waterproof: no, color: black at $522.86 (out of stock); resolution: 4K, waterproof: yes, color: silver at $481.50; resolution: 5K, waterproof: no, color: black at $523.66; resolution: 1080p, waterproof: no, color: black at $466.76 (out of stock).\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Air Purifier come in?\n\nAgent: Here are some of the Air Purifier options: room size: large, filter type: HEPA, features: night mode at $547.55; room size: small, filter type: HEPA, features: quiet operation at $502.70; room size: small, filter type: ionic, features: quiet operation at $543.68; room size: large, filter type: HEPA, features: smart sensors at $523.31 (out of stock); room size: medium, filter type: HEPA, features: smart sensors at $504.19 (out of stock); room size: medium, filter type: carbon, features: night mode at $506.15 (out of stock); room size: medium, filter type: HEPA, features: quiet operation at $535.97; room size: small, filter type: HEPA, features: night mode at $518.31.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: From my delivered order #W5605613, I'd like to exchange the Digital Camera (resolution: 30MP, zoom: 5x, storage: SD card) to the version with resolution: 30MP, zoom: 5x, storage: CF card. Use my PayPal account for any price difference on order #W5605613.\n\nAgent: Noted, thank you.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my gift card (balance $0.00); my PayPal account.\n\nCustomer: Out of curiosity, what other options does the Laptop come in?\n\nAgent: Here are some of the Laptop options: screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: space grey at $2674.40 (out of stock); screen size: 15-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: space grey at $2520.52; screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: silver at $2346.49 (out of stock); screen size: 17-inch, processor: i7, ram: 32GB, storage: 1TB SSD, color: black at $2508.06; screen size: 13-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: silver at $2372.97 (out of stock); screen size: 13-inch, processor: i9, ram: 8GB, storage: 1TB SSD, color: space grey at $2548.73 (out of stock); screen size: 15-inch, processor: i9, ram: 32GB, storage: 512GB SSD, color: black at $2701.89; screen size: 15-inch, processor: i5, ram: 16GB, storage: 512GB SSD, color: space grey at $2291.87 (out of stock).\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W2417020"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3614011"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "emma_smith_8564"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W5605613"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W3614011",
+        "reason": "ordered by mistake"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W2417020",
+        "item_ids": [
+          "1657832319"
+        ],
+        "payment_method_id": "gift_card_8541487"
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W5605613",
+        "item_ids": [
+          "7195021808"
+        ],
+        "new_item_ids": [
+          "6384525445"
+        ],
+        "payment_method_id": "paypal_6228291"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "3653 Pine Road",
+          "address2": "Apt 29",
+          "city": "Nashville",
+          "country": "USA",
+          "state": "TN",
+          "zip": "37216"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R6"
+  ],
+  "gift_card_balances": {
+    "gift_card_8541487": 0.0
+  },
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=balance; blocks=bal_cancel_items+fill_exchange+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

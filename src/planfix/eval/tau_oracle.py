@@ -30,6 +30,14 @@ def fresh_db() -> RetailDB:
     return _base_db().model_copy(deep=True)
 
 
+def task_db(task) -> RetailDB:
+    """A fresh DB with the task's starting-state changes applied (gift card balances)."""
+    db = fresh_db()
+    for pmid, balance in getattr(task, "gift_card_balances", {}).items():
+        db.users[task.user_id].payment_methods[pmid].balance = balance
+    return db
+
+
 @lru_cache(maxsize=1)
 def source_tasks() -> dict[str, object]:
     return {t.id: t for t in get_tasks(None)}
@@ -71,6 +79,6 @@ class OracleResult:
 
 def score(task, calls: list[ToolCall]) -> OracleResult:
     """Run `calls` in tau2 and check the task's goal on the resulting DB."""
-    db, errors = execute(calls)
-    initial = from_tau2_db(fresh_db(), task.user_id)
+    db, errors = execute(calls, task_db(task))
+    initial = from_tau2_db(task_db(task), task.user_id)
     return OracleResult(errors, task.goal.evaluate(initial, from_tau2_db(db, task.user_id)))

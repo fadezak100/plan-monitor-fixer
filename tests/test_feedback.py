@@ -61,7 +61,7 @@ def test_slice_follows_gift_card_balance(state):
     assert simulate(plan, state).rule_compliant
     state.payment_methods["gc1"].balance = -200.0  # make the exchange fail even after refund
     trace = simulate(plan, state)
-    assert [(v.step, v.rule_id) for v in trace.violations] == [(1, "R4")]
+    assert [(v.step, v.rule_id) for v in trace.violations] == [(1, "R6")]
     assert _sliced(trace) == [0]
 
 

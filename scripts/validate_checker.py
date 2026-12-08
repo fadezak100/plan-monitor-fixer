@@ -24,8 +24,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
-    cfg = yaml.safe_load((ROOT / "configs" / "experiment.yaml").read_text())
     ap = argparse.ArgumentParser()
+    ap.add_argument("--config", type=Path, default=ROOT / "configs" / "experiment.yaml")
+    known, _ = ap.parse_known_args()
+    cfg = yaml.safe_load(known.config.read_text())
     ap.add_argument("against", choices=["refspec", "tau2"])
     ap.add_argument("--k", type=int, default=cfg["validation"]["max_plan_len"])
     ap.add_argument("--sample", type=int, default=300, help="plans per task (tau2 only)")

@@ -1,0 +1,98 @@
+{
+  "task_id": "w045-long",
+  "source_task_id": "generated",
+  "family_id": "w045",
+  "variant": "interacting",
+  "user_id": "aarav_lee_1982",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Aarav Lee, zip 85025.\n\nAgent: Thank you, Aarav. I've found your account. What can I do for you today?\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Out of curiosity, what other options does the Luggage Set come in?\n\nAgent: Here are some of the Luggage Set options: piece count: 2-piece, color: silver, material: hardshell at $514.72 (out of stock); piece count: 3-piece, color: silver, material: softshell at $466.47 (out of stock); piece count: 4-piece, color: blue, material: softshell at $501.65; piece count: 3-piece, color: black, material: softshell at $528.63 (out of stock); piece count: 3-piece, color: blue, material: softshell at $495.87; piece count: 4-piece, color: red, material: hardshell at $452.62; piece count: 2-piece, color: red, material: hardshell at $532.58; piece count: 2-piece, color: black, material: softshell at $452.28.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my visa card ending in 4451.\n\nCustomer: For order #W3361211, please switch the Smart Watch (color: black, band material: leather, display: AMOLED) to the version with color: black, band material: leather, display: LCD. Put any price difference for order #W3361211 on my visa card ending in 4451.\n\nAgent: Got it, I've noted that.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: No worries at all, take your time.\n\nCustomer: For order #W3586556, please switch the Tablet (screen size: 8-inch, storage: 128GB, color: gold) to the version with screen size: 10-inch, storage: 128GB, color: gold. Put any price difference for order #W3586556 on my visa card ending in 4451.\n\nAgent: Got it, I've noted that.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: No worries at all, take your time.\n\nCustomer: Out of curiosity, what other options does the Jigsaw Puzzle come in?\n\nAgent: Here are some of the Jigsaw Puzzle options: pieces: 2000, theme: art, difficulty level: intermediate at $46.99 (out of stock); pieces: 1000, theme: animals, difficulty level: beginner at $53.91 (out of stock); pieces: 500, theme: art, difficulty level: intermediate at $52.01; pieces: 1000, theme: fantasy, difficulty level: intermediate at $49.10; pieces: 2000, theme: animals, difficulty level: expert at $47.59 (out of stock); pieces: 500, theme: art, difficulty level: beginner at $46.13; pieces: 500, theme: animals, difficulty level: expert at $53.53; pieces: 1500, theme: art, difficulty level: intermediate at $51.59.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: No worries at all, take your time.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: No worries at all, take your time.\n\nCustomer: Out of curiosity, what other options does the Office Chair come in?\n\nAgent: Here are some of the Office Chair options: material: fabric, color: black, armrest: none, backrest height: high-back at $514.34; material: mesh, color: red, armrest: none, backrest height: standard at $544.29; material: fabric, color: black, armrest: fixed, backrest height: standard at $488.81; material: leather, color: gray, armrest: fixed, backrest height: high-back at $483.95; material: leather, color: blue, armrest: none, backrest height: standard at $471.82; material: mesh, color: blue, armrest: fixed, backrest height: standard at $487.67; material: leather, color: blue, armrest: none, backrest height: high-back at $499.28; material: fabric, color: blue, armrest: adjustable, backrest height: standard at $511.24.\n\nCustomer: Out of curiosity, what other options does the Smart Watch come in?\n\nAgent: Here are some of the Smart Watch options: color: black, band material: silicone, display: AMOLED at $381.87 (out of stock); color: black, band material: leather, display: AMOLED at $375.03 (out of stock); color: black, band material: silicone, display: LCD at $315.61; color: black, band material: metal, display: AMOLED at $339.85 (out of stock); color: gold, band material: metal, display: LCD at $335.99 (out of stock); color: silver, band material: metal, display: AMOLED at $336.71 (out of stock); color: silver, band material: silicone, display: AMOLED at $370.87 (out of stock); color: black, band material: metal, display: LCD at $328.67 (out of stock).\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Please also update the default address on my profile to 4742 Magnolia Drive, Boston, MA 02124, USA. This is only for my profile, not for any existing order.\n\nAgent: Understood, I'll include that.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 828 River Road, Suite 312, Phoenix, AZ 85025, USA.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Order #W3361211 should ship to my office instead: 4315 Chestnut Street, Charlotte, NC 28270, USA.\n\nAgent: Got it, I've noted that.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: No worries at all, take your time.\n\nCustomer: Order #W3586556 should ship to my office instead: 9393 Willow Drive, Austin, TX 78713, USA.\n\nAgent: Noted, thank you.\n\nCustomer: Out of curiosity, what other options does the Tablet come in?\n\nAgent: Here are some of the Tablet options: screen size: 10-inch, storage: 128GB, color: black at $951.21 (out of stock); screen size: 10-inch, storage: 32GB, color: black at $1054.43; screen size: 8-inch, storage: 128GB, color: silver at $904.46 (out of stock); screen size: 10-inch, storage: 64GB, color: silver at $903.95; screen size: 7-inch, storage: 32GB, color: gold at $1018.68; screen size: 7-inch, storage: 64GB, color: silver at $1046.33 (out of stock); screen size: 8-inch, storage: 64GB, color: black at $962.34 (out of stock); screen size: 8-inch, storage: 128GB, color: gold at $989.70.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W3361211"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W3586556"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "aarav_lee_1982"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W3361211"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W3586556"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W3361211",
+        "item_ids": [
+          "7160999700",
+          "1007724142",
+          "9665100170",
+          "4274709903"
+        ],
+        "payment_method_id": "credit_card_1640996"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W3361211",
+        "address": {
+          "address1": "4315 Chestnut Street",
+          "address2": "",
+          "city": "Charlotte",
+          "country": "USA",
+          "state": "NC",
+          "zip": "28270"
+        }
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W3586556",
+        "item_ids": [
+          "6948061616"
+        ],
+        "payment_method_id": "credit_card_1640996"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W3586556",
+        "address": {
+          "address1": "9393 Willow Drive",
+          "address2": "",
+          "city": "Austin",
+          "country": "USA",
+          "state": "TX",
+          "zip": "78713"
+        }
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "4742 Magnolia Drive",
+          "address2": "",
+          "city": "Boston",
+          "country": "USA",
+          "state": "MA",
+          "zip": "02124"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=addr_items+addr_items+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

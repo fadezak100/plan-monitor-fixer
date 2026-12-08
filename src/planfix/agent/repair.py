@@ -13,6 +13,7 @@ included, are sent back unchanged).
   condition, except that a rule-compliant plan which leaves out a confirmed action does
   not end the loop: the next round names the missing (tool, target) pairs. Those pairs are
   in the planner's prompt, so this reveals nothing about the goal.
+  `full_trace_coverage_state` adds the simulation of the current plan to that feedback.
 """
 
 from __future__ import annotations
@@ -23,10 +24,17 @@ from pathlib import Path
 from planfix.agent.llm import LLM, IncompleteOutputError, InvalidOutputError, RefusalError, Usage
 from planfix.agent.plan_schema import Plan
 from planfix.agent.planner import system_prompt
-from planfix.checker.coverage import missing_confirmed
+from planfix.checker.coverage import applicable, missing_confirmed
 from planfix.checker.simulate import Trace, simulate
 from planfix.feedback import RENDERERS
-from planfix.feedback.exploratory import COVERAGE, COVERAGE_SUFFIX, EXPLORATORY, missing_actions
+from planfix.feedback.exploratory import (
+    COVERAGE,
+    COVERAGE_STATE,
+    COVERAGE_SUFFIX,
+    EXPLORATORY,
+    missing_actions,
+    missing_actions_with_state,
+)
 from planfix.model.actions import ToolCall
 from planfix.model.state import State
 from planfix.tasks.schema import AdaptedTask
@@ -67,14 +75,14 @@ def repair(
     `initial` is the state the plan starts from (with the task's confirmations). Returns
     the rounds actually run; `messages` is not modified.
     """
-    if condition not in (*CONDITIONS, *EXPLORATORY, *COVERAGE):
-        raise ValueError(
-            f"unknown condition {condition!r}; "
-            f"expected one of {(*CONDITIONS, *EXPLORATORY, *COVERAGE)}"
-        )
-    coverage = condition in COVERAGE
-    base = condition.removesuffix(COVERAGE_SUFFIX) if coverage else condition
-    confirmed = task.confirmation_pairs()
+    known = (*CONDITIONS, *EXPLORATORY, *COVERAGE, COVERAGE_STATE)
+    if condition not in known:
+        raise ValueError(f"unknown condition {condition!r}; expected one of {known}")
+    with_state = condition == COVERAGE_STATE
+    coverage = condition in COVERAGE or with_state
+    base = "full_trace" if with_state else condition.removesuffix(COVERAGE_SUFFIX)
+    base = base if coverage else condition
+    confirmed = applicable(task.confirmation_pairs(), initial)
     messages = list(messages)
     rounds: list[Round] = []
     for index in range(1, max_rounds + 1):
@@ -84,7 +92,11 @@ def repair(
             )
             if not missing:
                 break
-            feedback = missing_actions(missing)
+            feedback = (
+                missing_actions_with_state(missing, trace)
+                if with_state
+                else missing_actions(missing)
+            )
         else:
             feedback = feedback_for(base, trace)
         r = Round(index, feedback)

@@ -13,6 +13,8 @@ A second kind of variant adds the completeness check to a frozen condition
 (`full_trace_coverage`, `minimal_history_coverage`): the violation feedback is unchanged,
 but a rule-compliant repair that leaves out a confirmed action gets `missing_actions`
 feedback instead of ending the loop (see planfix/checker/coverage.py and agent/repair.py).
+`full_trace_coverage_state` (second experiment) also shows the simulation of the plan in
+that feedback.
 """
 
 from __future__ import annotations
@@ -67,6 +69,26 @@ def missing_actions(missing: list[tuple[str, str]]) -> str:
     return "\n".join([*lines, "", REVISE])
 
 
+def missing_actions_with_state(missing: list[tuple[str, str]], trace: Trace) -> str:
+    """`missing_actions` plus the checker's simulation of the plan as it stands.
+
+    Added for the second experiment: a model that left an action out because it believed
+    the action impossible (a gift card that cannot cover a charge) repeats the same plan
+    when it is only told the action is missing. The simulation shows the state the plan
+    reaches, e.g. the gift card balance after a refund. It is the model's own plan run on
+    the model, so it reveals nothing about the goal.
+    """
+    lines = missing_actions(missing).split("\n")[:-2]
+    lines += ["", "Simulation of the plan as it stands:"]
+    for step in trace.steps:
+        lines += [render_call(step), *render_changes(step)]
+    if not trace.steps:
+        lines.append("  (the plan has no steps)")
+    return "\n".join([*lines, "", REVISE])
+
+
 EXPLORATORY = {"step_only": step_only, "minimal_no_policy": minimal_no_policy}
 COVERAGE_SUFFIX = "_coverage"
-COVERAGE = ("full_trace_coverage", "minimal_history_coverage")
+COVERAGE = ("binary_coverage", "full_trace_coverage", "minimal_history_coverage")
+# Full-trace feedback for violations; for omissions, the missing actions plus the simulation.
+COVERAGE_STATE = "full_trace_coverage_state"

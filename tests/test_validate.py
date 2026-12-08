@@ -47,7 +47,7 @@ def test_undocumented_disagreement_is_reported(monkeypatch):
     task.confirmations.append(
         task.confirmations[0].model_copy(update={"tool": "cancel_pending_order"})
     )
-    monkeypatch.setattr(validate, "execute", lambda plan: (None, []))
+    monkeypatch.setattr(validate, "execute", lambda plan, db=None: (None, []))
     m = against_tau2(task, [_cancel_delivered()])
     assert m is not None and [r for _, r, _ in m.checker] == ["R1"]
 

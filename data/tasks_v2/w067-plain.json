@@ -1,0 +1,125 @@
+{
+  "task_id": "w067-plain",
+  "source_task_id": "generated",
+  "family_id": "w067",
+  "variant": "interacting",
+  "user_id": "liam_thomas_7882",
+  "request": "Hi, I'm Liam Thomas (zip 85049). Order #W6231698 should be delivered to my work address instead: 1470 Juniper Trail, Boston, MA 02142, USA. Please also update the default address on my profile to 2569 Sycamore Place, Suite 174, Atlanta, GA 30388, USA. This is only for my profile, not for any existing order. My order #W6397299 arrived. I'd like to exchange the Bookshelf (material: glass, color: white, height: 6 ft) to the version with material: glass, color: white, height: 5 ft. Use my visa card ending in 3194 for any price difference on order #W6397299. In order #W3295833, please change the Luggage Set (piece count: 2-piece, color: black, material: softshell) to the version with piece count: 2-piece, color: red, material: softshell. Order #W3295833 should also go to a friend's house instead: 6085 Hillcrest Boulevard, Suite 782, Boston, MA 02170, USA. From that delivered order #W6397299, please also exchange the Dumbbell Set (weight range: 5-25 lbs, material: rubber, set type: adjustable) to the version with weight range: 30-50 lbs, material: rubber, set type: adjustable, with the difference on my visa card ending in 3194 as well. And please switch the payment for order #W3295833 to my visa card ending in 3194, and use it for the price difference in order #W3295833 too. I'd like to return the Hiking Boots (size: 11, material: leather, waterproof: no) from my delivered order #W8488728. Please refund it to my PayPal account, the payment method I used for that order. For order #W1654931, please change the E-Reader (screen size: 7-inch, connectivity: Wi-Fi, storage: 8GB) to the version with screen size: 6-inch, connectivity: Wi-Fi, storage: 8GB. Any price difference for order #W1654931 can go on my visa card ending in 3194. One more thing in order #W1654931: I also want to change the Air Purifier (room size: small, filter type: ionic, features: quiet operation) to the version with room size: small, filter type: HEPA, features: quiet operation, with the difference on my visa card ending in 3194 too. Yes, I confirm all of these changes, please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W6231698"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "liam_thomas_7882"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W6397299"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W3295833"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W3295833"
+    },
+    {
+      "tool": "modify_pending_order_payment",
+      "target": "#W3295833"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W8488728"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W1654931"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W3295833",
+        "item_ids": [
+          "5312063289",
+          "7160999700",
+          "4063401924"
+        ],
+        "payment_method_id": "credit_card_3261838"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W3295833",
+        "address": {
+          "address1": "6085 Hillcrest Boulevard",
+          "address2": "Suite 782",
+          "city": "Boston",
+          "country": "USA",
+          "state": "MA",
+          "zip": "02170"
+        }
+      },
+      {
+        "kind": "order_payment_method",
+        "order_id": "#W3295833",
+        "payment_method_id": "credit_card_3261838"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W1654931",
+        "item_ids": [
+          "5510402676",
+          "3676786561"
+        ],
+        "payment_method_id": "credit_card_3261838"
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W6397299",
+        "item_ids": [
+          "1111254697",
+          "7896397433"
+        ],
+        "new_item_ids": [
+          "8895454203",
+          "3735133539"
+        ],
+        "payment_method_id": "credit_card_3261838"
+      },
+      {
+        "kind": "return",
+        "order_id": "#W8488728",
+        "item_ids": [
+          "5676696062"
+        ],
+        "payment_method_id": "paypal_3650980"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "2569 Sycamore Place",
+          "address2": "Suite 174",
+          "city": "Atlanta",
+          "country": "USA",
+          "state": "GA",
+          "zip": "30388"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=addr_pay_items+batch_items+batch_exchange+omit_addr+fill_return+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

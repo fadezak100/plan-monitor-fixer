@@ -459,7 +459,49 @@ results are unchanged.
 
 Not done: the paper (`paper/report.tex`, `paper/paper.md`) does not mention this yet.
 
-## 15. Risks
+## 15. Second experiment (Dec 8)
+
+Why: the first study had one trap per task, plans of 1 to 3 calls, 36 failed plans, and every
+failure was R2. `scripts/generate_v2_tasks.py` builds 146 families (plain + long, 292 tasks,
+`data/tasks_v2/`) from blocks on different orders of one customer, with the requests
+interleaved: `r2` (the v1 single-order traps), `bal` (a gift-card charge that the balance
+covers only after a refund from another order; the task sets the starting balance; in half
+of them the customer says the refund covers the charge), `omit` (a confirmed request the
+policy never allows, R1), `fill` (ordinary actions). Tiers: 90 composite, 26 balance,
+30 must-omit. Reference plans are 2 to 8 calls (mean 3.8); the mention-order plans 3 to 11.
+
+Code changes: R6 (gift card balance) split out of R4; `AdaptedTask.gift_card_balances` and
+`tau_oracle.task_db`; `coverage.applicable` (the completeness check skips requests the
+starting status rules out); conditions `binary_coverage` and `full_trace_coverage_state`
+(omission feedback plus the simulation of the plan as it stands); `run_repairs.py` also
+repairs plans that leave out a confirmed action (`experiment.repair_omissions`); 3 rounds.
+Config `configs/experiment_v2.yaml`. Not frozen with a tag: the task set and the eighth
+condition were changed after two pilots of 20 families (`runs/v2_pilot`, not reused).
+
+Checker vs tau2 on the new tasks: 4,380 sampled plans, 0 mismatches.
+
+Results, Haiku 5.5 low effort, 876 initial plans (`scripts/analyze_v2.py`, `results/v2_*`):
+
+* Initial: 77% success, 9% violation (80 plans, 49 families; R2 73, R1 5, R2+R4 2),
+  13% omission (116 plans, 29 families), 1% other. No R6 violation: on balance tasks the
+  model leaves the charge out instead of misordering it. Unstated dependency: 88/90 plans
+  omit, 0 succeed. Stated: 92% success plain, 64% long.
+* Violations (80 plans), full success: binary 95%, full trace 76%, minimal history 62%,
+  self-critique 41%; with the completeness check 95 / 89 / 80%; full trace + check + state
+  96%. binary - minimal +32.5 pp [+21.3, +44.2], binary - full +18.8 [+9.5, +29.3].
+  This repeats the first study on more than twice as many plans.
+* Omissions (116 plans): the rule checker gives no signal (0%). Self-critique 6%. Naming
+  the missing action: 14 to 16%, and 93 to 97 of 116 repairs return the same plan every
+  round. Naming it and showing the simulated state: 85% [72, 98] (99/116; 28/28 stated,
+  71/88 unstated), +70 pp over the check alone [+56, +84].
+* Cost: 3,291 API calls, $6.55.
+
+Medium-effort arm (`configs/experiment_v2_medium.yaml`): stopped after 149 of 876 initial
+plans when the API credit ran out. Those 149 are the first families in id order, which are
+all balance tasks, so they are not comparable with the low-effort totals. Rerunning the same
+commands resumes it.
+
+## 16. Risks
 
 - **Model rarely fails:** pilot measures base error rate; add interacting tasks or a smaller model.
 - **Model/tau2 rule mismatch:** caught by the validation diff; document deliberate differences.

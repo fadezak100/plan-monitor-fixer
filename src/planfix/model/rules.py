@@ -1,8 +1,12 @@
-"""Business rules R1-R5, encoded from tau2 Retail policy.md (tag v2.0.0).
+"""Business rules R1-R6, encoded from tau2 Retail policy.md (tag v2.0.0).
 
 Each rule has a stable id used in violations, feedback, and analysis. `WF` is not a
 business rule: it marks malformed calls (unknown ids, mismatched lists, bad enum values),
 which tau2 also rejects but which the study does not treat as policy errors.
+
+R6 was split out of R4 for the second experiment (Dec 8): the balance check is the one
+payment rule whose verdict depends on earlier steps of the plan. The frozen first study
+reports balance violations under R4.
 """
 
 from __future__ import annotations
@@ -44,14 +48,21 @@ RULES: dict[str, Rule] = {
             "R4",
             "payment",
             "The payment method must belong to the user. Refunds for returns go to the original "
-            "payment method or a gift card. A gift card must cover the amount charged to it. A new "
-            "order payment method must differ from the current one.",
+            "payment method or a gift card. A new order payment method must differ from the "
+            "current one.",
         ),
         Rule(
             "R5",
             "authorization and confirmation",
             "Act only on the authenticated user's orders, and only after the user explicitly "
             "confirmed that action.",
+        ),
+        Rule(
+            "R6",
+            "gift card balance",
+            "A gift card must have enough balance to cover the amount charged to it. Refunds "
+            "from a cancelled order, a payment-method change or a cheaper item go back to a "
+            "gift card immediately.",
         ),
         Rule("WF", "well-formed call", "Arguments must reference existing ids and valid values."),
     ]

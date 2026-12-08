@@ -17,7 +17,7 @@ uv run pytest                            # model unit tests + agreement tests ag
 
 | Path | What |
 |---|---|
-| `src/planfix/model/` | Formal model: `state.py`, `actions.py` (preconditions/effects), `rules.py` (R1–R5), `goals.py` |
+| `src/planfix/model/` | Formal model: `state.py`, `actions.py` (preconditions/effects), `rules.py` (R1–R6), `goals.py` |
 | `src/planfix/checker/` | `simulate()`: runs a plan on the model, returns a trace; `coverage.py`: are all confirmed actions still in the plan |
 | `src/planfix/feedback/` | Week 2: binary / full-trace / minimal-history feedback |
 | `src/planfix/agent/` | LLM client (token logging), plan schema, planner + prompts |
@@ -28,6 +28,7 @@ uv run pytest                            # model unit tests + agreement tests ag
 | `data/tasks/` | Adapted tasks (drafts until reviewed — see `data/tasks/README.md`) |
 | `data/tasks_gen/` | **Main set:** 100 generated ordering-trap families, each in a plain and a long-context form |
 | `data/tasks_gen_plans.json` | The generator's valid and mention-order plans per family (never shown to the model) |
+| `data/tasks_v2/` | **Second experiment:** 146 families (composite, balance, must-omit), plain and long form; `data/tasks_v2_plans.json` holds their reference plans |
 | `rules_review.md` | Independent rule sign-off |
 | `results/` | Saved initial plans, repairs and outcomes behind the paper's numbers |
 | `paper/` | Draft (`paper.md`) and figures |
@@ -47,6 +48,12 @@ uv run python scripts/run_repairs.py               # week 4: every feedback cond
 uv run python scripts/run_repairs.py --conditions full_trace_coverage minimal_history_coverage \
     --out runs/repair_coverage                     # post-freeze: completeness check in the repair loop
 uv run python scripts/analyze.py                   # results tables with clustered bootstrap CIs, completeness report
+uv run python scripts/generate_v2_tasks.py         # second experiment: rebuild data/tasks_v2/
+C=configs/experiment_v2.yaml                       # or configs/experiment_v2_medium.yaml (medium effort)
+uv run python scripts/validate_checker.py tau2 --config $C --sample 30
+uv run python scripts/gen_plans.py --config $C     # -> runs/v2/initial/
+uv run python scripts/run_repairs.py --config $C   # violations and omissions, eight conditions -> runs/v2/repair/
+uv run python scripts/analyze_v2.py --config $C    # second experiment's tables
 uv run python scripts/make_figures.py              # paper/figures/
 uv run python scripts/export_results.py            # runs/ -> results/ (tracked, no raw API logs)
 ```

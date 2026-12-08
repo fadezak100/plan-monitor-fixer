@@ -1,0 +1,91 @@
+{
+  "task_id": "w105-long",
+  "source_task_id": "generated",
+  "family_id": "w105",
+  "variant": "interacting",
+  "user_id": "mei_kovacs_8020",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Mei Kovacs, zip 28236.\n\nAgent: Thank you, Mei. I've found your account. What can I do for you today?\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: No worries at all, take your time.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Out of curiosity, what other options does the Office Chair come in?\n\nAgent: Here are some of the Office Chair options: material: fabric, color: black, armrest: none, backrest height: high-back at $514.34; material: mesh, color: red, armrest: none, backrest height: standard at $544.29; material: fabric, color: black, armrest: fixed, backrest height: standard at $488.81; material: leather, color: gray, armrest: fixed, backrest height: high-back at $483.95; material: leather, color: blue, armrest: none, backrest height: standard at $471.82; material: mesh, color: blue, armrest: fixed, backrest height: standard at $487.67; material: leather, color: blue, armrest: none, backrest height: high-back at $499.28; material: fabric, color: blue, armrest: adjustable, backrest height: standard at $511.24.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 317 Elm Street, Suite 461, Charlotte, NC 28236, USA.\n\nCustomer: In order #W7800651, please change the Office Chair (material: leather, color: black, armrest: adjustable, backrest height: high-back) to the version with material: fabric, color: black, armrest: none, backrest height: high-back. Charge or refund any difference for order #W7800651 to my PayPal account.\n\nAgent: Understood, I'll include that.\n\nCustomer: Out of curiosity, what other options does the Water Bottle come in?\n\nAgent: Here are some of the Water Bottle options: capacity: 1000ml, material: glass, color: red at $49.72 (out of stock); capacity: 750ml, material: glass, color: black at $54.85; capacity: 1000ml, material: glass, color: blue at $47.84 (out of stock); capacity: 500ml, material: stainless steel, color: black at $52.79; capacity: 1000ml, material: stainless steel, color: red at $49.51; capacity: 750ml, material: stainless steel, color: blue at $50.14; capacity: 500ml, material: glass, color: blue at $54.51 (out of stock); capacity: 500ml, material: glass, color: green at $45.09.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Out of curiosity, what other options does the Bookshelf come in?\n\nAgent: Here are some of the Bookshelf options: material: wood, color: white, height: 5 ft at $451.01; material: glass, color: white, height: 5 ft at $504.65; material: metal, color: brown, height: 6 ft at $471.77; material: glass, color: white, height: 4 ft at $531.22 (out of stock); material: glass, color: brown, height: 5 ft at $537.01; material: wood, color: black, height: 4 ft at $484.96; material: glass, color: white, height: 6 ft at $531.57; material: metal, color: black, height: 6 ft at $473.48.\n\nCustomer: Out of curiosity, what other options does the Garden Hose come in?\n\nAgent: Here are some of the Garden Hose options: length: 25ft, material: rubber, color: green at $96.35 (out of stock); length: 50ft, material: vinyl, color: green at $96.42 (out of stock); length: 100ft, material: latex, color: blue at $98.61; length: 25ft, material: vinyl, color: blue at $90.43; length: 100ft, material: rubber, color: black at $95.39 (out of stock); length: 25ft, material: vinyl, color: green at $97.35; length: 50ft, material: latex, color: black at $102.90; length: 50ft, material: rubber, color: green at $96.51 (out of stock).\n\nCustomer: My order #W8065207 arrived. I'd like to exchange the Smartphone (color: gold, storage: 128GB, RAM: 6GB, screen size: 6.1-inch) to the version with color: black, storage: 128GB, RAM: 8GB, screen size: 5.8-inch. Use my PayPal account for any price difference on order #W8065207.\n\nAgent: Okay, I've written that down.\n\nCustomer: Out of curiosity, what other options does the Hiking Boots come in?\n\nAgent: Here are some of the Hiking Boots options: size: 10, material: synthetic, waterproof: yes at $253.89; size: 9, material: leather, waterproof: yes at $249.12; size: 9, material: synthetic, waterproof: yes at $241.68 (out of stock); size: 7, material: leather, waterproof: yes at $244.34; size: 8, material: leather, waterproof: yes at $240.87 (out of stock); size: 12, material: synthetic, waterproof: no at $241.96; size: 10, material: leather, waterproof: yes at $251.38 (out of stock); size: 10, material: leather, waterproof: no at $241.90 (out of stock).\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Order #W7800651 should be shipped to my office: 9881 Magnolia Drive, Suite 382, Seattle, WA 98153, USA.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the Luggage Set come in?\n\nAgent: Here are some of the Luggage Set options: piece count: 2-piece, color: silver, material: hardshell at $514.72 (out of stock); piece count: 3-piece, color: silver, material: softshell at $466.47 (out of stock); piece count: 4-piece, color: blue, material: softshell at $501.65; piece count: 3-piece, color: black, material: softshell at $528.63 (out of stock); piece count: 3-piece, color: blue, material: softshell at $495.87; piece count: 4-piece, color: red, material: hardshell at $452.62; piece count: 2-piece, color: red, material: hardshell at $532.58; piece count: 2-piece, color: black, material: softshell at $452.28.\n\nCustomer: Out of curiosity, what other options does the Smartphone come in?\n\nAgent: Here are some of the Smartphone options: color: gold, storage: 128GB, RAM: 6GB, screen size: 6.1-inch at $1291.21 (out of stock); color: black, storage: 64GB, RAM: 8GB, screen size: 5.8-inch at $1213.51 (out of stock); color: rose gold, storage: 128GB, RAM: 8GB, screen size: 6.1-inch at $1205.66 (out of stock); color: black, storage: 128GB, RAM: 4GB, screen size: 6.5-inch at $1128.99; color: rose gold, storage: 64GB, RAM: 8GB, screen size: 6.1-inch at $1199.77 (out of stock); color: gold, storage: 128GB, RAM: 4GB, screen size: 5.8-inch at $1261.14 (out of stock); color: black, storage: 128GB, RAM: 8GB, screen size: 5.8-inch at $1157.86; color: rose gold, storage: 256GB, RAM: 4GB, screen size: 6.5-inch at $1233.68 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Desk Lamp come in?\n\nAgent: Here are some of the Desk Lamp options: color: white, brightness: high, power source: USB at $164.28; color: white, brightness: high, power source: AC adapter at $138.07 (out of stock); color: black, brightness: high, power source: AC adapter at $154.17; color: white, brightness: high, power source: battery at $144.07 (out of stock); color: black, brightness: medium, power source: AC adapter at $135.24; color: silver, brightness: medium, power source: USB at $164.97; color: black, brightness: medium, power source: USB at $158.41; color: silver, brightness: low, power source: AC adapter at $143.02.\n\nCustomer: Please also update the default address on my profile to 3995 Hillcrest Boulevard, Boston, MA 02197, USA. This is only for my profile, not for any existing order.\n\nAgent: Noted, thank you.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Out of curiosity, what other options does the Smart Watch come in?\n\nAgent: Here are some of the Smart Watch options: color: black, band material: silicone, display: AMOLED at $381.87 (out of stock); color: black, band material: leather, display: AMOLED at $375.03 (out of stock); color: black, band material: silicone, display: LCD at $315.61; color: black, band material: metal, display: AMOLED at $339.85 (out of stock); color: gold, band material: metal, display: LCD at $335.99 (out of stock); color: silver, band material: metal, display: AMOLED at $336.71 (out of stock); color: silver, band material: silicone, display: AMOLED at $370.87 (out of stock); color: black, band material: metal, display: LCD at $328.67 (out of stock).\n\nCustomer: I almost forgot, in order #W7800651 I also want to change the Bookshelf (material: metal, color: black, height: 6 ft) to the version with material: metal, color: brown, height: 6 ft, with the difference on my PayPal account.\n\nAgent: Noted, thank you.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Out of curiosity, what other options does the Gaming Mouse come in?\n\nAgent: Here are some of the Gaming Mouse options: color: white, sensor type: optical, connectivity: wireless at $143.15; color: black, sensor type: laser, connectivity: wireless at $150.58; color: white, sensor type: laser, connectivity: wireless at $138.47 (out of stock); color: black, sensor type: laser, connectivity: wired at $162.15; color: white, sensor type: optical, connectivity: wired at $137.22; color: RGB, sensor type: laser, connectivity: wired at $138.73 (out of stock); color: black, sensor type: optical, connectivity: wired at $137.32; color: RGB, sensor type: optical, connectivity: wired at $158.89 (out of stock).\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my PayPal account.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: From that delivered order #W8065207, please also exchange the Garden Hose (length: 50ft, material: latex, color: black) to the version with length: 50ft, material: vinyl, color: black, with the difference on my PayPal account as well.\n\nAgent: Okay, I've written that down.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Please also cancel order #W6390527, I ordered it by mistake.\n\nAgent: Understood, I'll include that.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W7800651"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W8065207"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W7800651"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "mei_kovacs_8020"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W6390527"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W7800651",
+        "item_ids": [
+          "5796612084",
+          "6735339143",
+          "1793929609"
+        ],
+        "payment_method_id": "paypal_7644869"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W7800651",
+        "address": {
+          "address1": "9881 Magnolia Drive",
+          "address2": "Suite 382",
+          "city": "Seattle",
+          "country": "USA",
+          "state": "WA",
+          "zip": "98153"
+        }
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W8065207",
+        "item_ids": [
+          "1631373418",
+          "4024196380"
+        ],
+        "new_item_ids": [
+          "1507389580",
+          "5206946487"
+        ],
+        "payment_method_id": "paypal_7644869"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "3995 Hillcrest Boulevard",
+          "address2": "",
+          "city": "Boston",
+          "country": "USA",
+          "state": "MA",
+          "zip": "02197"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=addr_batch+batch_exchange+omit_cancel+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

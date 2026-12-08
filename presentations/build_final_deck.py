@@ -54,7 +54,7 @@ def line_color(line, name):
 # use a validated green, amber and red, with a legend and the count on each segment.
 C_GOOD, C_WARN, C_CRIT = "#008a17", "#f2a600", "#ec4647"
 C_INK, C_MUTED, C_GRID, C_AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
-C_PLAIN, C_LONG = "#257de0", "#f2a600"
+C_OTHER = "#8a8a8a"
 FIGDIR = Path(tempfile.mkdtemp(prefix="deck_figs_"))
 plt.rcParams.update({
     "font.family": "Verdana", "font.size": 12, "text.color": C_INK,
@@ -62,7 +62,7 @@ plt.rcParams.update({
     "xtick.color": C_MUTED, "ytick.color": C_MUTED, "xtick.labelsize": 11, "ytick.labelsize": 11,
     "legend.fontsize": 11.5, "legend.frameon": False,
 })
-STOPS = ["Problem", "Method", "Setup", "Results", "Takeaways"]
+STOPS = ["Problem", "Method", "First study", "Second study", "Takeaways"]
 
 prs = Presentation(SRC)
 FTR = copy.deepcopy(prs.slides[1].shapes[1]._element)
@@ -243,54 +243,66 @@ def bare(ax, keep):
     ax.set_axisbelow(True)
 
 
-def outcome_chart(slide, x, y, w, h, rows, total=36):
-    """rows: (label, success, goal lost, rule broken) -> stacked horizontal bars of plan counts."""
-    series = (("Full success", C_GOOD, "#ffffff"), ("Rule-compliant, goal lost", C_WARN, "#0b0b0b"),
-              ("Still breaks a rule", C_CRIT, "#ffffff"))
+V1_NAMES = ("Full success", "Rule-compliant, goal lost", "Still breaks a rule", "Other")
+V2_NAMES = ("Full success", "Compliant, step left out", "Breaks a rule", "Other")
+SERIES = ((C_GOOD, "#ffffff"), (C_WARN, "#0b0b0b"), (C_CRIT, "#ffffff"), (C_OTHER, "#ffffff"))
+
+
+def outcome_chart(slide, x, y, w, h, rows, total=36, step=12, names=V1_NAMES):
+    """rows: (label, success, goal lost, rule broken[, other]) -> stacked horizontal bars of plan counts."""
     fig, ax = plt.subplots(figsize=(w, h), layout="constrained")
     for i, row in enumerate(rows):
         left = 0
-        for (_, color, ink), v in zip(series, row[1:]):
+        for (color, ink), v in zip(SERIES, row[1:]):
             if v:
-                ax.barh(i, v, left=left, height=0.46, color=color, edgecolor="white", linewidth=2)
-                ax.text(left + v / 2, i, str(v), ha="center", va="center", color=ink,
-                        fontsize=12.5, fontweight="bold")
+                ax.barh(i, v, left=left, height=0.5, color=color, edgecolor="white", linewidth=2)
+                if v / total >= 0.03:  # narrower segments have no room for a number
+                    ax.text(left + v / 2, i, str(v), ha="center", va="center", color=ink,
+                            fontsize=12.5, fontweight="bold")
             left += v
     ax.set_yticks(range(len(rows)), [r[0] for r in rows], color=C_INK, fontsize=12.5)
     ax.set_ylim(len(rows) - 0.45, -0.55)
     ax.set_xlim(0, total)
-    ax.set_xticks(range(0, total + 1, 12))
-    ax.set_xlabel(f"failed plans (of {total})")
+    ax.set_xticks(range(0, total + 1, step))
+    ax.set_xlabel(f"plans (of {total})")
     ax.grid(axis="x", color=C_GRID, linewidth=0.8)
     bare(ax, keep=None)
-    shown = [(n, c) for k, (n, c, _) in enumerate(series) if any(r[1 + k] for r in rows)]
-    ax.legend(handles=[Patch(color=c, label=n) for n, c in shown], ncol=3, loc="lower left",
-              bbox_to_anchor=(-0.01, 1.0), handlelength=1.0, handleheight=1.0, columnspacing=1.4)
+    shown = [(names[k], SERIES[k][0]) for k in range(4) if any(len(r) > 1 + k and r[1 + k] for r in rows)]
+    ax.legend(handles=[Patch(color=c, label=n) for n, c in shown], ncol=4, loc="lower left",
+              bbox_to_anchor=(-0.01, 1.0), handlelength=1.0, handleheight=1.0, columnspacing=1.2)
     alt = "Plans by outcome. " + "; ".join(
-        f"{r[0]}: {r[1]} full success, {r[2]} goal lost, {r[3]} still break a rule" for r in rows)
+        r[0].replace(chr(10), " ") + ": " + ", ".join(f"{v} {names[k].lower()}" for k, v in enumerate(r[1:]) if v)
+        for r in rows)
     return place(slide, fig, x, y, w, h, alt)
 
 
-def rules_chart(slide, x, y, w, h, rules, n_form):
-    """rules: (label, plain, long), largest first -> horizontal bars, one per task form."""
+def share_chart(slide, x, y, w, h, rows):
+    """rows: (label, plans, success, left out, rule broken, other) -> bars of shares, one per group."""
+    names = ("Full success", "Leaves a step out", "Breaks a rule", "Other")
     fig, ax = plt.subplots(figsize=(w, h), layout="constrained")
-    for k, (name, color) in enumerate((("Plain form", C_PLAIN), ("Long form", C_LONG))):
-        ys = [i + (k - 0.5) * 0.34 for i in range(len(rules))]
-        vals = [r[1 + k] for r in rules]
-        ax.barh(ys, vals, height=0.3, color=color, label=name)
-        for yv, v in zip(ys, vals):
-            ax.text(v + 0.4, yv, str(v), ha="left", va="center", fontsize=12,
-                    color=C_INK if v else C_MUTED, fontweight="bold" if v else "normal")
-    ax.set_yticks(range(len(rules)), [r[0] for r in rules], color=C_INK, fontsize=12)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 33)
-    ax.set_xticks(range(0, 31, 10))
-    ax.set_xlabel(f"plans that break the rule (of {n_form} per form)")
+    for i, row in enumerate(rows):
+        left = 0
+        for (color, ink), v in zip(SERIES, row[2:]):
+            share = 100 * v / row[1]
+            if v:
+                ax.barh(i, share, left=left, height=0.5, color=color, edgecolor="white", linewidth=2)
+                if share >= 5:
+                    ax.text(left + share / 2, i, f"{share:.0f}%", ha="center", va="center", color=ink,
+                            fontsize=12.5, fontweight="bold")
+            left += share
+    ax.set_yticks(range(len(rows)), [f"{r[0]}\n({r[1]} plans)" for r in rows], color=C_INK, fontsize=12)
+    ax.set_ylim(len(rows) - 0.45, -0.55)
+    ax.set_xlim(0, 100)
+    ax.set_xticks(range(0, 101, 25), [f"{t}%" for t in range(0, 101, 25)])
+    ax.set_xlabel("share of initial plans in the group")
     ax.grid(axis="x", color=C_GRID, linewidth=0.8)
-    bare(ax, keep="left")
-    ax.legend(ncol=1, loc="lower right", handlelength=1.0, handleheight=1.0)
-    alt = "Initial plans that break each rule. " + "; ".join(
-        f"{r[0].replace(chr(10), ' ')}: {r[1]} plain, {r[2]} long" for r in rules)
+    bare(ax, keep=None)
+    shown = [(names[k], SERIES[k][0]) for k in range(4) if any(r[2 + k] for r in rows)]
+    ax.legend(handles=[Patch(color=c, label=n) for n, c in shown], ncol=4, loc="lower left",
+              bbox_to_anchor=(-0.01, 1.0), handlelength=1.0, handleheight=1.0, columnspacing=1.2)
+    alt = "Initial plans by outcome and task group. " + "; ".join(
+        f"{r[0].replace(chr(10), ' ')} ({r[1]} plans): " + ", ".join(
+            f"{v} {names[k].lower()}" for k, v in enumerate(r[2:]) if v) for r in rows)
     return place(slide, fig, x, y, w, h, alt)
 
 
@@ -298,14 +310,14 @@ def rules_chart(slide, x, y, w, h, rules, n_form):
 s = new("TITLE", notes=(
     "This is our CS846 final project. The question: when an LLM agent plans a sequence of tool calls, "
     "can a deterministic checker catch plans that break business rules, and what should the checker tell "
-    "the model so it repairs the plan? The short version is in the subtitle: the checker helps, and more "
-    "feedback does not."))
+    "the model so it repairs the plan? The short version is in the subtitle: the right feedback depends "
+    "on the kind of error."))
 tf = s.shapes.title.text_frame
 tf.text = "Checking and Repairing Tool-Use Plans Against Business Rules"
 tf.paragraphs[0].runs[0].font.size = Pt(37)
 p = tf.add_paragraph()
 r = p.add_run()
-r.text = "A checker helps, more feedback does not  ·  CS846 final project"
+r.text = "For a broken rule, say less; for a missing step, show the state  ·  CS846 final project"
 r.font.size = Pt(15)
 r.font.bold = False
 p.space_before = Pt(10)
@@ -320,8 +332,9 @@ date = box(s, 0.5, 3.63, 1.29, 0.41, [B("Fall 2026", 10)], fill=YELLOW)
 # ------------------------------------------------------------------ 2 roadmap
 s = new("TITLE_ONLY", "Roadmap", (
     "Five stops. First the problem: plans that break rules which depend on order. Then the method: a "
-    "formal model, a checker, and four kinds of feedback. Then the setup, including why we had to build "
-    "our own tasks. Most of the time goes to the results. We end with limits and takeaways."))
+    "formal model, a checker, and the feedback conditions. Then the first study, briefly: short plans, "
+    "one result, and its limits. Most of the time goes to the second study, on longer plans with more "
+    "kinds of error. We end with limits and takeaways."))
 ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(1.25), Inches(3.55), Inches(11.7), Inches(3.55))
 _st = ln._element.find(qn("p:style"))
 if _st is not None:
@@ -330,7 +343,7 @@ line_color(ln.line, GRAY)
 ln.line.width = Pt(3)
 for i, name in enumerate(STOPS):
     cx = 1.25 + i * 2.6125
-    big = name == "Results"
+    big = name == "Second study"
     d = 1.15 if big else 0.8
     c = box(s, cx - d / 2, 3.55 - d / 2, d, d, [(str(i + 1), HEAD, 30 if big else 24, True, INK if big else WHITE)],
             fill=YELLOW if big else INK, shape=MSO_SHAPE.OVAL)
@@ -375,8 +388,8 @@ for i, (head, sub) in enumerate((
     box(s, 1.2, y, 11.75, 0.95, [[H(head, 26)], [S(sub, 16)]], align="l")
 
 # ------------------------------------------------------------------ 5 method divider
-divider(1, "Method", "A formal model, a checker, and four kinds of feedback",
-        "Next, the method: the plan-check-repair loop, the formal model behind the checker, and the four feedback conditions.")
+divider(1, "Method", "A formal model, a checker, and what it tells the model",
+        "Next, the method: the plan-check-repair loop, the formal model behind the checker, and the feedback conditions.")
 
 # ------------------------------------------------------------------ 6 pipeline
 s = new("TITLE_ONLY", "Plan, check, repair", (
@@ -384,7 +397,8 @@ s = new("TITLE_ONLY", "Plan, check, repair", (
     "data, and the actions the customer confirmed. It outputs the whole ordered list of write calls. The "
     "checker simulates that plan on a formal model. If no rule is broken, the plan runs in the tau2 "
     "environment and is scored. If a rule is broken, we generate feedback, append it to the same "
-    "conversation, and ask for a corrected plan, at most twice."))
+    "conversation, and ask for a corrected plan, at most twice in the first study and three times in "
+    "the second."))
 box(s, 0.38, 2.0, 2.7, 1.2, [[H("Task", 24)], [S("request · data · confirmations", 13)]], fill=LIGHT)
 arrow(s, 3.13, 2.6, 3.72, 2.6)
 box(s, 3.77, 2.0, 2.7, 1.2, [[H("Planner LLM", 24)], [S("full plan of write calls", 13)]], fill=LIGHT)
@@ -395,29 +409,32 @@ box(s, 10.55, 2.0, 2.4, 1.2, [[H("Run in tau2", 24)], [S("execute and score", 13
 box(s, 9.55, 1.55, 1.4, 0.4, [B("no violation", 11)])
 arrow(s, 8.51, 3.25, 8.51, 4.05)
 box(s, 8.6, 3.42, 1.4, 0.4, [B("violation", 11)], align="l")
-box(s, 7.16, 4.1, 2.7, 1.2, [[H("Feedback", 24)], [S("one of four conditions", 13)]], fill=PALE)
+box(s, 7.16, 4.1, 2.7, 1.2, [[H("Feedback", 24)], [S("one of the conditions", 13)]], fill=PALE)
 arrow(s, 7.11, 4.7, 6.52, 4.7)
-box(s, 3.77, 4.1, 2.7, 1.2, [[H("Repair", 24)], [S("same conversation, ≤ 2 rounds", 13)]], fill=PALE)
+box(s, 3.77, 4.1, 2.7, 1.2, [[H("Repair", 24)], [S("same conversation, 2 or 3 rounds", 13)]], fill=PALE)
 arrow(s, 5.12, 4.05, 5.12, 3.25)
 box(s, 5.2, 3.42, 1.5, 0.4, [B("new plan", 11)], align="l")
 box(s, 0.38, 5.65, 12.57, 0.65, [H("Nothing runs until the checker accepts the whole plan", 24)], fill=LIGHT)
 
 # ------------------------------------------------------------------ 7 rules
-s = new("TITLE_ONLY", "The checker: seven tools, five rules", (
+s = new("TITLE_ONLY", "The checker: seven tools, six rules", (
     "The checker is a transition system. State is the orders, payment methods, the authenticated user "
     "and what the customer confirmed. The seven Retail write tools are actions with preconditions and "
-    "effects. The five rules come from the Retail policy. Four of them look at one call. R2 is different: "
-    "it depends on what earlier steps did, so it constrains order and batching. Simulating a plan gives, "
-    "per step, the violations, the state it read and wrote, and the changes. The goal is checked at the "
-    "end and never shown to the model."))
-table(s, 0.38, 1.65, [1.1, 8.47, 3.0], [
+    "effects. The six rules come from the Retail policy. Four of them look at one call. R2 and R6 are "
+    "different: they depend on what earlier steps did. R2 locks an order after an item change. R6 is "
+    "the gift card balance, which earlier refunds and charges change. In the first study the balance "
+    "was part of R4; we split it out for the second. Simulating a plan gives, per step, the "
+    "violations, the state it read and wrote, and the changes. The goal is checked at the end and "
+    "never shown to the model."))
+table(s, 0.38, 1.6, [1.1, 8.47, 3.0], [
     ["Rule", "Content", "Depends on"],
     ["R1", "Cancel or modify only pending orders; return or exchange only delivered ones", "one call"],
     ["R2", "Items can be modified or exchanged once per order; then the order is locked", "earlier steps"],
     ["R3", "A replacement is an available item of the same product, different option", "one call"],
-    ["R4", "Payment methods belong to the user; a gift card must cover its charge", "one call"],
+    ["R4", "Payment methods belong to the user", "one call"],
     ["R5", "Act only on the user's own orders and only on confirmed actions", "one call"],
-], highlight=(2,), size=14, row_h=0.56)
+    ["R6", "A gift card must cover its charge", "earlier steps"],
+], highlight=(2, 6), size=13, row_h=0.5)
 box(s, 0.38, 5.3, 12.57, 1.0, [[H("simulate(plan): violations, state read and written, state changes, per step", 26)],
                               [S("the task's goal is checked at the end and is never shown to the model", 15)]], fill=LIGHT)
 
@@ -428,7 +445,8 @@ s = new("TITLE_ONLY", "Four feedback conditions", (
     "Minimal history, our proposal: the failing step, the rule, and only the earlier steps that caused "
     "the failure, found by a backward slice over the state the failed precondition read. Self-critique: "
     "no checker; the model is asked to review its own plan. All four start from the same failed plan "
-    "and the same conversation. A test checks that feedback never contains the hidden goal."))
+    "and the same conversation. A test checks that feedback never contains the hidden goal. The second "
+    "study adds two more ingredients, which we introduce there."))
 cards = (
     ("Binary", "“The plan breaks the store policy.”", "verdict only", LIGHT),
     ("Full trace", "Failing step, violated rule, every step with its state changes", "everything", LIGHT),
@@ -439,138 +457,70 @@ for i, (name, text, sub, fill) in enumerate(cards):
     x = 0.38 + i * 3.19
     chip(s, x, 1.75, name, w=3.0)
     box(s, x, 2.3, 3.0, 2.6, [[H(text, 22)], [S(sub, 15)]], fill=fill)
-box(s, 0.38, 5.25, 12.57, 1.0, [[H("Same failed plan, same conversation, at most two rounds", 26)],
+box(s, 0.38, 5.25, 12.57, 1.0, [[H("Same failed plan, same conversation", 26)],
                                [S("feedback never contains the hidden goal (enforced by a test)", 15)]], fill=LIGHT)
 
-# ------------------------------------------------------------------ 9 setup divider
-divider(2, "Setup", "Tasks, protocol, and validating the checker",
-        "Now the setup. The main story here is that we had to change the task set, because the model would not fail.")
+# ------------------------------------------------------------------ 9 first study divider
+divider(2, "First study", "Short plans, one kind of trap, a frozen protocol",
+        "The first study, briefly: the tasks, the one result, and why it was not enough.")
 
-# ------------------------------------------------------------------ 9b benchmark
-s = new("TITLE_ONLY", "The benchmark: tau2-bench Retail", (
-    "Our benchmark is tau2-bench from Sierra Research, the Retail domain, pinned at tag v2.0.0. In it, "
-    "an agent serves customers of an online store. It comes with a database of 500 users, 1,000 orders "
-    "and 50 products, 114 tasks, and a written policy the agent must follow. The agent acts through "
-    "tools: seven of them write to the database, such as cancel, modify, return and exchange, and seven "
-    "only read. In tau2 itself a simulated customer chats with the agent, and the run is scored on the "
-    "database it leaves behind. We keep the database, the policy text and the seven write tools. Our "
-    "five rules come from that policy. What we change is the mode: the model outputs one whole plan, "
-    "and tau2 executes and scores it."))
-box(s, 0.38, 1.7, 12.57, 1.25, [[H("A customer-service agent for an online store", 34)],
-                               [S("tau2-bench by Sierra Research, Retail domain, pinned at tag v2.0.0 · the agent calls tools under a written policy", 15)]], fill=PALE)
-for i, (head, sub) in enumerate((
-    ("114 tasks", "customer-service requests"),
-    ("1,000 orders", "plus 500 users and 50 products in the database"),
-    ("7 write tools", "cancel, modify, return, exchange; plus 7 read tools"),
-    ("One policy", "the store's written rules; the source of R1 to R5"),
-)):
-    box(s, 0.38 + i * 3.19, 3.15, 3.0, 1.5, [[H(head, 32)], [S(sub, 14)]], fill=LIGHT)
-for i, (k, v) in enumerate((
-    ("In tau2", "a simulated customer chats with the agent; the run is scored on the database it leaves behind"),
-    ("In our study", "same database, policy and write tools; the model outputs one whole plan, and tau2 executes and scores it"),
-)):
-    y = 4.95 + i * 0.65
-    chip(s, 0.38, y, k)
-    box(s, 2.5, y, 10.45, 0.45, [B(v, 14)], align="l")
+# ------------------------------------------------------------------ 10 benchmark and tasks
+s = new("TITLE_ONLY", "tau2-bench Retail, and why we built trap tasks", (
+    "Our benchmark is tau2-bench from Sierra Research, the Retail domain, pinned at v2.0.0: an agent "
+    "serves customers of an online store through tools, under a written policy. We keep its database, "
+    "policy text and seven write tools; the model outputs one whole plan and tau2 executes and scores "
+    "it. Our plan was to adapt tau2's own tasks. In pilot probes Opus 5.5 at medium effort broke no "
+    "rule in 75 plans, and Haiku 5.5 at low effort none in 25. With nothing to repair there is no "
+    "study, so we wrote a generator: task families where only one ordering or batching of the calls is "
+    "valid, and the customer mentions the actions in another order. Each family has a plain form, one "
+    "short message, and a long form, the same requests scattered through a long chat. Prompts, "
+    "configuration and tasks were frozen under a git tag before any run. Each task was planned three "
+    "times, and every failed plan was repaired under all four conditions. The checker agrees with tau2 "
+    "on 58,702 bounded plans."))
+box(s, 0.38, 1.65, 12.57, 0.9, [[H("tau2-bench Retail: a customer-service agent for an online store", 26)],
+                               [S("500 users · 1,000 orders · 7 write tools · one written policy, the source of our rules", 14)]], fill=PALE)
+box(s, 0.38, 2.75, 3.6, 1.15, [[H("0 / 75", 36)], [S("Opus 5.5, medium effort, adapted tau2 tasks", 13)]], fill=LIGHT)
+box(s, 0.38, 4.05, 3.6, 1.15, [[H("0 / 25", 36)], [S("Haiku 5.5, low effort, same tasks", 13)]], fill=LIGHT)
+arrow(s, 4.1, 3.97, 4.9, 3.97, width=3.5)
+box(s, 5.05, 2.75, 7.9, 1.15, [[H("200 generated trap tasks", 30)],
+                              [S("100 families, each in a plain and a long form", 15)]], fill=LIGHT)
+box(s, 5.05, 4.05, 7.9, 1.15, [[H("One valid order; the customer says it in another", 24)],
+                              [S("the valid plan passes the checker and tau2; the mention-order plan breaks a rule", 14)]], fill=LIGHT)
+chip(s, 0.38, 5.55, "Protocol", w=1.6)
+box(s, 2.15, 5.4, 10.8, 0.75, [B("frozen before any run · Haiku 5.5, low effort · 600 initial plans · every failed plan × 4 conditions · checker against tau2: 58,702 plans, 0 mismatches", 13)], align="l")
 
-# ------------------------------------------------------------------ 10 tasks
-s = new("TITLE_ONLY", "No errors on tau2 tasks, so we built trap tasks", (
-    "Our plan was to adapt tau2 Retail tasks. We adapted 25. In pilot probes, Opus 5.5 at medium effort "
-    "broke no rule in 75 plans, and Haiku 5.5 at low effort broke none in 25. With nothing to repair, "
-    "there is no study. So we wrote a generator. It builds task families from the tau2 database where "
-    "only one ordering or batching of the calls is valid, and the customer mentions the actions in a "
-    "different order. Each family has a plain form, one short message, and a long form, where the same "
-    "requests are scattered through a long chat. Every task is validated before it is written."))
-box(s, 0.38, 1.75, 3.6, 1.6, [[H("0 / 75", 44)], [S("Opus 5.5, medium effort, adapted tau2 tasks", 14)]], fill=LIGHT)
-box(s, 0.38, 3.55, 3.6, 1.6, [[H("0 / 25", 44)], [S("Haiku 5.5, low effort, same tasks", 14)]], fill=LIGHT)
-arrow(s, 4.1, 3.45, 4.9, 3.45, width=3.5)
-box(s, 5.05, 1.75, 7.9, 1.6, [[H("200 generated trap tasks", 34)],
-                             [S("100 families, each in a plain and a long form", 16)]], fill=PALE)
-box(s, 5.05, 3.55, 7.9, 1.6, [[H("One valid order; the customer says it in another", 24)],
-                             [S("7 patterns: address or payment after items, split item changes, split exchanges, and combinations over one or two orders", 14)]], fill=LIGHT)
-chip(s, 0.38, 5.55, "Validated", w=1.6)
-box(s, 2.15, 5.4, 10.8, 0.75, [B("the valid plan passes the checker and tau2 and reaches the goal; the mention-order plan breaks a rule", 15)], align="l")
-
-# ------------------------------------------------------------------ 11 protocol
-s = new("TITLE_ONLY", "Protocol: frozen before any run", (
-    "One model, Haiku 5.5 at low effort, chosen because stronger settings gave no failures. Prompts, "
-    "configuration and tasks were frozen under a git tag before any study run. Each of the 200 tasks was "
-    "planned three times. Every plan that broke a rule was repaired under all four conditions. A final "
-    "plan is a full success if the checker finds no violation, the hidden goal holds, and tau2 agrees. "
-    "Comparisons are paired on the failed plan, with bootstrap intervals clustered by task family. "
-    "We validated the checker against tau2 on bounded plans: 58,702 plans on the study tasks, no "
-    "mismatch outside the documented differences."))
-rows = (
-    ("Model", "claude-haiku-5-5 at low effort"),
-    ("Freeze", "prompts, configuration and tasks tagged before any study run"),
-    ("Plans", "200 tasks × 3 runs = 600 initial plans"),
-    ("Repairs", "every failed plan × 4 conditions"),
-    ("Success", "no violation, the goal holds, and tau2 agrees"),
-    ("Statistics", "paired on the failed plan; bootstrap intervals clustered by task family"),
-)
-for i, (k, v) in enumerate(rows):
-    y = 1.7 + i * 0.6
-    chip(s, 0.38, y, k)
-    box(s, 2.5, y, 10.45, 0.45, [B(v, 16)], align="l")
-box(s, 0.38, 5.45, 12.57, 0.85, [[H("Checker against tau2: 58,702 bounded plans, 0 mismatches", 28)]], fill=PALE)
-
-# ------------------------------------------------------------------ 12 results divider
-divider(3, "Results", "Initial plans, repair, and one ablation",
-        "Now the results: how often the first plan fails, what each feedback condition does with the failed plans, and a follow-up on why.", dark=True)
-
-# ------------------------------------------------------------------ 13 initial plans
-s = new("TITLE_ONLY", "6% of initial plans break a rule, all the same way", (
-    "All 600 calls returned a well-formed plan. 36 broke a rule, from 27 of the 100 families. The chart "
-    "shows the share of plans that broke each rule, by form. Every one of the 36 breaks R2, the one-shot "
-    "item change. Two of them also break R4, the payment rule. No plan broke R1, R3 or R5. And all 36 "
-    "are one mistake: an address or payment change after the item modification, mostly on the task "
-    "patterns that mention the item change first. No plan split a batch. Two surprises. The long form "
-    "failed less than the plain form, 2% against 10%. And tau2 itself accepts 34 of these 36 plans, "
-    "because it does not enforce the lock. The policy says error; only the checker catches it."))
-# Initial plans with at least one violation of the rule: (label, plain, long), out of 300 each.
-# Two plans (one plain, one long) break both R2 and R4, so the bars add up to 38, not 36.
-rules_chart(s, 0.3, 1.6, 8.5, 4.75, [
-    ("R2 · one item change,\nthen the order is locked", 29, 7),
-    ("R4 · payment method,\ngift card balance", 1, 1),
-    ("R1 · order status", 0, 0), ("R3 · replacement item", 0, 0),
-    ("R5 · own orders,\nconfirmed actions", 0, 0),
-], n_form=300)
-box(s, 8.95, 1.75, 4.0, 1.45, [[H("36 of 600 plans", 34)], [S("6% · from 27 of 100 families", 15)]], fill=PALE)
-box(s, 8.95, 3.35, 4.0, 1.35, [[H("One error type", 26)], [S("address or payment change after the item change; 2 plans also break R4", 14)]], fill=LIGHT)
-box(s, 8.95, 4.85, 4.0, 1.35, [[H("tau2 accepts 34 of 36", 26)], [S("only the checker enforces the policy's lock", 14)]], fill=LIGHT)
-
-# ------------------------------------------------------------------ 14 repair outcomes
-s = new("TITLE_ONLY", "Only binary feedback kept every request", (
-    "Here is what each condition did with the 36 failed plans. Green is a full success. Red is a plan "
-    "that still breaks the rule. Amber is the interesting one: the plan is rule-compliant, but the goal "
-    "is lost. All three checker conditions produced a rule-compliant plan in one round. Self-critique "
-    "fixed 15 of 36 after two rounds, at twice the input tokens. But look at the amber segments. Binary "
-    "feedback gave 36 full successes. Full trace lost the goal 3 times. Minimal history, our proposal, "
-    "lost it 8 times. The more the feedback said, the more requests were dropped. Compared on the same "
-    "36 plans, binary is 22 points ahead of minimal history in full success, and the 95% interval, from "
-    "resampling task families, runs from about 10 to 35 points, so it excludes zero. The smaller gaps, "
-    "binary over full trace and full trace over minimal history, point the same way but their intervals "
-    "reach zero. Every checker condition is far ahead of self-critique. So for question one the answer "
-    "is yes, the checker helps. For question two the answer is no: selected history did not help, and "
-    "here it hurt. For question three: no repair introduced a new rule violation."))
+# ------------------------------------------------------------------ 11 first study result
+s = new("TITLE_ONLY", "First study: binary feedback always wins", (
+    "The whole first study on one slide. 36 of 600 initial plans broke a rule, 6%, from 27 of 100 "
+    "families. All 36 are the same mistake: an address or payment change after the item change, rule "
+    "R2. tau2 itself accepts 34 of them, because its code does not enforce the lock. The chart shows "
+    "what each condition did with those 36 plans. Green is a full success, red still breaks the rule, "
+    "amber is rule-compliant but the goal is lost. All three checker conditions gave a rule-compliant "
+    "plan in one round; self-critique fixed 15 of 36. Binary gave 36 full successes. Full trace lost "
+    "the goal 3 times, and minimal history, our proposal, 8 times. Binary is 22 points ahead of "
+    "minimal history, and the 95% interval, about 10 to 35 points, excludes zero. No repair introduced "
+    "a new rule violation. In a follow-up we added a completeness check, which names a confirmed "
+    "action that is missing from the plan; it restored 9 of 14 dropped steps."))
 outcome_chart(s, 0.3, 1.55, 8.5, 3.75, [("Binary", 36, 0, 0), ("Full trace", 33, 3, 0),
                                         ("Minimal history (ours)", 28, 8, 0), ("Self-critique", 15, 0, 21)])
-box(s, 8.95, 1.75, 4.0, 1.6, [[H("Checker: 100% rule-compliant in one round", 24)],
-                             [S("self-critique: 42% after two rounds", 14)]], fill=PALE)
-box(s, 8.95, 3.5, 4.0, 1.7, [[H("Goal lost: 0, 3, 8", 30)],
-                            [S("binary, full trace, minimal history", 14)],
-                            [S("no repair introduced a new rule violation", 14)]], fill=LIGHT)
-box(s, 0.38, 5.35, 12.57, 0.95, [[H("The more the feedback said, the more requests were dropped", 26)],
-                                [S("binary is 22 points ahead of minimal history in full success (95% interval +10.5 to +35.0)", 15)]], fill=LIGHT)
+box(s, 8.95, 1.7, 4.0, 1.1, [[H("36 of 600 plans break a rule", 24)],
+                            [S("all the same way: R2, the order lock", 14)]], fill=PALE)
+box(s, 8.95, 2.95, 4.0, 1.1, [[H("Goal lost: 0, 3, 8", 28)],
+                             [S("binary, full trace, minimal history", 14)]], fill=LIGHT)
+box(s, 8.95, 4.2, 4.0, 1.1, [[H("Completeness check: 9 of 14", 24)],
+                            [S("dropped steps restored (follow-up)", 14)]], fill=LIGHT)
+box(s, 0.38, 5.4, 12.57, 0.9, [[H("The more the feedback said, the more requests were dropped", 26)],
+                              [S("binary is 22 points ahead of minimal history in full success (95% interval +10.5 to +35.0)", 15)]], fill=LIGHT)
 
-# ------------------------------------------------------------------ 16 case study
-s = new("TITLE_ONLY", "Case study: the step is deleted, not moved", (
+# ------------------------------------------------------------------ 12 case study
+s = new("TITLE_ONLY", "Why: the step is deleted, not moved", (
     "One task shows the mechanism. The customer wants a different camera variant and then wants the "
     "order shipped to the office. The initial plan modifies the items, then the address, and the "
     "checker rejects step 2. With binary feedback, the model re-plans: address first, then items. Full "
     "success. With minimal history, the model keeps the item change and deletes the address change. "
-    "That plan breaks no rule, so the checker accepts it and the loop stops. We cannot tell the model "
-    "the goal is unmet without leaking the goal. All 11 goal-lost repairs in the frozen runs have this shape."))
+    "That plan breaks no rule, so the checker accepts it and the loop stops. All 11 goal-lost repairs "
+    "in the first study have this shape. An ablation showed that the deletions come with the "
+    "violation message and history, which say the step is no longer allowed."))
 cols = (
     ("Initial plan", ("1 · modify items", LIGHT, False), ("2 · modify address", None, True),
      "Rejected by the checker", "R2: the order is locked", LIGHT),
@@ -587,88 +537,190 @@ for i, (name, a, b, verdict, vsub, vfill) in enumerate(cols):
     box(s, x, 4.2, 3.99, 1.15, [[H(verdict, 24)], [S(vsub, 14)]], fill=vfill)
 box(s, 0.38, 5.6, 12.57, 0.7, [[H("Request:  ", 20), S("switch the camera variant, then ship the order to my office", 16, INK)]], fill=LIGHT)
 
-# ------------------------------------------------------------------ 17 ablation
-s = new("TITLE_ONLY", "Which part of the feedback causes the deletions?", (
-    "This part is exploratory: we ran it after seeing the frozen results. We added two variants that "
-    "sit between binary and minimal history. Naming only the failing step: 36 of 36, no deletions. So "
-    "pointing at the step is not the problem. Adding the violation message and the causal history, but "
-    "without the policy text: 15 deletions, the worst result. Adding the policy text back, which is the "
-    "frozen minimal history: 8 deletions. Our first guess was that the policy sentence caused the "
-    "deletions. That was wrong; the policy text helps. The deletions come with the violation message "
-    "and history, which say the step is no longer allowed."))
-chip(s, 0.38, 1.6, "Exploratory, run after the freeze", w=3.6, h=0.4)
-outcome_chart(s, 0.3, 2.0, 8.5, 3.6, [("Binary", 36, 0, 0), ("+ failing step", 36, 0, 0),
-                                      ("+ message and history", 21, 15, 0), ("+ policy text (ours)", 28, 8, 0)])
-box(s, 8.95, 1.75, 4.0, 1.35, [[H("Naming the step: no deletions", 24)]], fill=LIGHT)
-box(s, 8.95, 3.25, 4.0, 1.35, [[H("Message and history: deletions appear", 24)],
-                              [S("“… is no longer allowed”", 14)]], fill=PALE)
-box(s, 8.95, 4.75, 4.0, 1.35, [[H("Policy text reduces them", 24)], [S("58% without it, 78% with it", 14)]], fill=LIGHT)
-
-# ------------------------------------------------------------------ 17b completeness check
-s = new("TITLE_ONLY", "One more check restores most dropped steps", (
-    "The rule checker cannot see a deleted step, and we cannot show the model the hidden goal. But the "
-    "actions the customer confirmed are already in the prompt. So we added a second check to the loop: "
-    "is every confirmed tool and order pair still in the plan? If not, the next round names the missing "
-    "action. This is exploratory, run after the freeze, on the same 36 failed plans. With full trace, "
-    "3 repairs dropped a step and all 3 put it back in the right order: 36 of 36. With minimal history, "
-    "11 repairs dropped a step; 6 put it back, and 5 returned the same plan again, so 31 of 36. That is "
-    "9 of 14 dropped steps restored. The gain for minimal history, 28 to 31, is within the noise of one "
-    "run. Applied to all saved plans without a model, the check flags all 26 goal-lost repairs and none "
-    "of the 730 successes."))
-chip(s, 0.38, 1.6, "Exploratory, run after the freeze", w=3.6, h=0.4)
-outcome_chart(s, 0.3, 2.0, 8.5, 3.6, [("Full trace", 33, 3, 0), ("Full trace + check", 36, 0, 0),
-                                      ("Minimal history", 28, 8, 0), ("Minimal history + check", 31, 5, 0)])
-box(s, 8.95, 1.75, 4.0, 1.35, [[H("9 of 14 dropped steps restored", 24)],
-                              [S("full trace 3 of 3  ·  minimal history 6 of 11", 14)]], fill=PALE)
-box(s, 8.95, 3.25, 4.0, 1.35, [[H("5 repairs repeat the same plan", 24)],
-                              [S("all with minimal history, after being told what is missing", 14)]], fill=LIGHT)
-box(s, 8.95, 4.75, 4.0, 1.35, [[H("Saved plans: 26 of 26 flagged", 24)],
-                              [S("and none of the 730 successes; no hidden goal needed", 14)]], fill=LIGHT)
-
-# ------------------------------------------------------------------ 18 takeaways divider
-divider(4, "Takeaways", "Limits of the study, and what we learned",
-        "Last section: what this study cannot show, and what we take from it.")
-
-# ------------------------------------------------------------------ 19 limitations
-s = new("TITLE_ONLY", "Limitations", (
-    "Four limits. First, all 36 failures are one error type on plans of two or three calls. On plans "
-    "that short, minimal history and full trace differ by about one line, so we cannot say what slicing "
-    "buys on long plans. Second, the sample is small: 36 failed plans from 27 families, one model at one "
-    "effort level, one repair attempt per plan and condition. Third, the error is defined by the policy "
-    "text; tau2's code accepts 34 of the 36 plans. Fourth, the tasks are generated and were not reviewed "
-    "by hand, the checker was validated against tau2 only, and the ablation is exploratory."))
+# ------------------------------------------------------------------ 13 limits of the first study
+s = new("TITLE_ONLY", "Limits of the first study, and what we changed", (
+    "That result has four limits, and each one shaped the second study. One: every failure was the "
+    "same error, R2. So we added two more kinds of trap and a sixth rule. Two: the plans were one to "
+    "three calls with one trap per task, so the three checker conditions say almost the same thing. "
+    "The new plans are two to eight calls over several orders, with traps combined. Three: 36 failed "
+    "plans is a small sample. The new set gives 196 plans to repair. Four: the loop only reacted to "
+    "rule violations, and a dropped step was invisible to it. Now a plan that leaves out a confirmed "
+    "action also goes into repair, and we compare eight feedback conditions over three rounds."))
 lims = (
-    ("One error type, short plans", "2 or 3 calls; minimal history and full trace differ by about one line"),
-    ("36 failed plans, one model", "27 families; Haiku 5.5 at low effort; one repair per plan and condition"),
-    ("The policy says error, tau2 does not", "tau2 accepts 34 of the 36 failed initial plans"),
-    ("Generated tasks, tau2-only validation", "templated tasks, no independent reference model, exploratory ablation"),
+    ("One error type", "all 36 failures break R2", "three kinds of trap, six rules"),
+    ("Short plans, one trap each", "1 to 3 calls on one or two orders", "2 to 8 calls over several orders, traps combined"),
+    ("36 failed plans", "from 27 families", "196 plans to repair: 80 violations, 116 omissions"),
+    ("Dropped steps are invisible", "the loop reacts only to rule violations", "omissions are repaired too; 8 conditions, 3 rounds"),
+)
+for i, (head, sub, change) in enumerate(lims):
+    y = 1.7 + i * 1.15
+    box(s, 0.38, y, 5.6, 1.0, [[H(head, 24)], [S(sub, 14)]], fill=LIGHT)
+    arrow(s, 6.08, y + 0.5, 6.68, y + 0.5)
+    box(s, 6.78, y, 6.17, 1.0, [H(change, 22)], fill=PALE)
+
+# ------------------------------------------------------------------ 14 second study divider
+divider(3, "Second study", "Longer plans, three kinds of trap, omissions repaired too",
+        "The second study: harder tasks, what the model does on them, and what feedback repairs each kind of failure.", dark=True)
+
+# ------------------------------------------------------------------ 15 design
+s = new("TITLE_ONLY", "Longer plans with three kinds of trap", (
+    "Each task is now built from blocks on different orders of one customer, with the requests "
+    "interleaved. Three kinds of trap. The order trap from the first study. A refund-then-charge trap: "
+    "the customer wants an item change paid by gift card, and the card only has enough money after "
+    "another order is cancelled and refunded to it. That is rule R6, and it depends on earlier steps. "
+    "In half of these tasks the customer says the refund covers the charge; in the other half they do "
+    "not. Third, an impossible request: the customer confirms an action the policy never allows, for "
+    "example cancelling a delivered order, and the right plan leaves it out. That gives 146 families, "
+    "292 tasks, with reference plans of two to eight calls. On the feedback side we add two things to "
+    "the four conditions. The completeness check names a confirmed action that is missing from the "
+    "plan. The simulated state shows what the plan as it stands does to the database. That makes "
+    "eight conditions, with three rounds, and omissions are repaired as well as violations. The "
+    "checker agrees with tau2 on 4,380 sampled plans. Unlike the first study this one was not frozen: "
+    "we changed the tasks and added the eighth condition after two pilots, so read it as exploratory."))
+traps = (
+    ("Order trap", "address or payment change after an item change", "R2 · as in the first study", LIGHT),
+    ("Refund, then charge", "a gift-card charge is covered only after another order's refund", "R6 · half the customers say so", PALE),
+    ("Impossible request", "a confirmed action the policy never allows; the right plan leaves it out", "R1", LIGHT),
+)
+for i, (name, text, sub, fill) in enumerate(traps):
+    x = 0.38 + i * 4.29
+    chip(s, x, 1.65, name, w=3.99)
+    box(s, x, 2.2, 3.99, 1.55, [[H(text, 21)], [S(sub, 14)]], fill=fill)
+for i, (k, v) in enumerate((
+    ("Tasks", "146 families × plain and long = 292 tasks · reference plans of 2 to 8 calls · requests for several orders interleaved"),
+    ("Feedback", "the four conditions, plus a completeness check (names the missing action), plus the simulated state of the plan"),
+    ("Protocol", "8 conditions · 3 rounds · 876 initial plans · checker against tau2: 4,380 plans, 0 mismatches · not frozen: exploratory"),
+)):
+    y = 4.0 + i * 0.78
+    chip(s, 0.38, y + 0.1, k, w=1.6)
+    box(s, 2.15, y, 10.8, 0.65, [B(v, 13)], align="l")
+
+# ------------------------------------------------------------------ 16 initial plans
+s = new("TITLE_ONLY", "9% of plans break a rule, 13% leave a step out", (
+    "876 initial plans. 77% are a full success. 9%, 80 plans, break a rule: 73 of those are R2 again, "
+    "5 are the status rule and 2 are mixed. The new failure is the amber one: 13%, 116 plans, break no "
+    "rule but leave out an action the customer confirmed. All of them are on refund-then-charge tasks. "
+    "No plan ever breaks the balance rule: the model does not put the charge before the refund, it "
+    "drops the charge. Whether the customer states the dependency decides the outcome. When they do "
+    "not say the refund covers the charge, 88 of 90 plans leave the charge out and none succeed. When "
+    "they do say it, 78% succeed, 92% in the plain form and 64% in the long chat. The impossible "
+    "request was not a problem: the model left it out as it should."))
+share_chart(s, 0.3, 1.55, 8.5, 4.75, [
+    ("Order traps only", 450, 385, 0, 60, 5),
+    ("With an impossible request", 180, 168, 0, 12, 0),
+    ("Refund then charge,\nstated by the customer", 156, 122, 28, 6, 0),
+    ("Refund then charge,\nnot stated", 90, 0, 88, 2, 0),
+])
+box(s, 8.95, 1.7, 4.0, 1.4, [[H("675 of 876 succeed", 30)], [S("77% · plans of up to 8 calls", 14)]], fill=PALE)
+box(s, 8.95, 3.25, 4.0, 1.4, [[H("80 break a rule", 26)], [S("73 are R2 again; none breaks the balance rule", 14)]], fill=LIGHT)
+box(s, 8.95, 4.8, 4.0, 1.4, [[H("116 leave a step out", 26)], [S("the charge is dropped, not misordered; unstated: 0 of 90 succeed", 14)]], fill=LIGHT)
+
+# ------------------------------------------------------------------ 17 violations
+s = new("TITLE_ONLY", "Broken rules: binary wins again", (
+    "First the 80 plans that broke a rule. The top four rows repeat the first study on more than "
+    "twice as many plans, and the ranking is the same. Binary: 95% full success. Full trace: 76%. "
+    "Minimal history: 62%. Self-critique: 41%. Binary is 32.5 points ahead of minimal history, with a "
+    "95% interval of 21 to 44, and 19 points ahead of full trace, interval 9.5 to 29. The amber "
+    "segments are again deleted steps: 18 plans for full trace, 29 for minimal history. The lower "
+    "four rows add the completeness check. It recovers part of the loss: full trace goes from 76 to "
+    "89%, minimal history from 62 to 80%. It does not change binary. The last row also shows the "
+    "simulated state, and reaches 96%."))
+outcome_chart(s, 0.3, 1.55, 8.5, 4.75, [
+    ("Binary", 76, 3, 0, 1), ("Full trace", 61, 18, 0, 1), ("Minimal history", 50, 29, 0, 1),
+    ("Self-critique", 33, 0, 46, 1), ("Binary + check", 76, 2, 1, 1), ("Full trace + check", 71, 8, 0, 1),
+    ("Minimal history + check", 64, 15, 0, 1), ("Full trace + check + state", 77, 2, 0, 1),
+], total=80, step=20, names=V2_NAMES)
+box(s, 8.95, 1.7, 4.0, 1.4, [[H("95%, 76%, 62%", 30)], [S("binary, full trace, minimal history · same ranking as the first study", 14)]], fill=PALE)
+box(s, 8.95, 3.25, 4.0, 1.4, [[H("Binary +32.5 points", 26)], [S("over minimal history (95% interval +21.3 to +44.2)", 14)]], fill=LIGHT)
+box(s, 8.95, 4.8, 4.0, 1.4, [[H("Detail still deletes steps", 26)], [S("18 and 29 plans; the completeness check recovers part: 89% and 80%", 14)]], fill=LIGHT)
+
+# ------------------------------------------------------------------ 18 omission case
+s = new("TITLE_ONLY", "The new failure: a step is left out", (
+    "Here is one omission. The customer wants a jacket in order B switched to another variant, with "
+    "the price difference on the gift card, and wants order A cancelled. The gift card starts at zero. "
+    "Cancelling A refunds 267 dollars to the card, which then covers the charge. The initial plan "
+    "cancels A and leaves the item change out. No rule is broken, so the rule checker says nothing. "
+    "With the completeness check, the model is told that the item change on order B is missing. It "
+    "returns the same plan, three rounds in a row. With the simulated state added, the feedback also "
+    "shows what the plan does: after the cancel, the gift card balance goes from 0 to 267.58. The "
+    "model adds the item change after the cancel in one round. Full success. The model did not forget "
+    "the request. It believed the charge could not be paid, and only the state changed its mind."))
+cols = (
+    ("Initial plan", ("1 · cancel order A", LIGHT, False), ("item change on B left out", None, True),
+     "No rule broken", "gift card balance at the start: $0", LIGHT),
+    ("After the completeness check", ("1 · cancel order A", LIGHT, False), ("item change on B left out", None, True),
+     "Same plan, three rounds", "told: “modify items on order B” is missing", LIGHT),
+    ("After check + simulated state", ("1 · cancel order A", LIGHT, False), ("2 · modify items on B", PALE, False),
+     "Full success", "shown: balance $0 → $267.58 after the cancel", PALE),
+)
+for i, (name, a, b, verdict, vsub, vfill) in enumerate(cols):
+    x = 0.38 + i * 4.29
+    chip(s, x, 1.7, name, w=3.99)
+    box(s, x, 2.3, 3.99, 0.75, [H(a[0], 22)], fill=a[1], dashed=a[2])
+    box(s, x, 3.2, 3.99, 0.75, [H(b[0], 22, MUTED if b[2] else INK)], fill=b[1], dashed=b[2])
+    box(s, x, 4.2, 3.99, 1.15, [[H(verdict, 24)], [S(vsub, 14)]], fill=vfill)
+box(s, 0.38, 5.6, 12.57, 0.7, [[H("Request:  ", 20), S("change the jacket in order B and put the difference on my gift card; also cancel order A", 16, INK)]], fill=LIGHT)
+
+# ------------------------------------------------------------------ 19 omissions
+s = new("TITLE_ONLY", "Left-out steps: only showing the state fixes them", (
+    "Now all 116 plans that left a step out. Binary, full trace and minimal history are one row: the "
+    "rule checker sees nothing wrong, so they give no feedback and fix nothing. That zero is by "
+    "construction. Self-critique fixes 7. Naming the missing action, with any of the three checker "
+    "conditions, fixes 14 to 16%; in 93 to 97 of the 116 repairs the model returns the same plan every "
+    "round. Naming the action and showing the simulated state fixes 99 of 116, 85%, usually in one "
+    "round. That is about 70 points more than the check alone, with a 95% interval of 56 to 84. By "
+    "group: 28 of 28 when the customer stated the dependency, 71 of 88 when they did not. So the two "
+    "failures need opposite feedback. For a broken rule, the bare verdict is best. For a left-out "
+    "step, the model needs the state."))
+outcome_chart(s, 0.3, 1.55, 8.5, 4.0, [
+    ("Binary, full trace,\nminimal history", 0, 116, 0, 0), ("Self-critique", 7, 109, 0, 0),
+    ("Binary + check", 16, 98, 2, 0), ("Full trace + check", 17, 98, 1, 0),
+    ("Minimal history + check", 18, 94, 4, 0), ("Full trace + check + state", 99, 17, 0, 0),
+], total=116, step=20, names=V2_NAMES)
+box(s, 8.95, 1.7, 4.0, 1.15, [[H("Rule checker alone: 0", 26)], [S("no rule is broken, so there is no feedback", 14)]], fill=LIGHT)
+box(s, 8.95, 3.0, 4.0, 1.15, [[H("Naming the step: 14 to 16%", 24)], [S("93 to 97 of 116 repeat the same plan", 14)]], fill=LIGHT)
+box(s, 8.95, 4.3, 4.0, 1.15, [[H("Showing the state: 85%", 26)], [S("99 of 116 · +70 points (95% interval +56 to +84)", 14)]], fill=PALE)
+box(s, 0.38, 5.6, 12.57, 0.7, [H("Broken rule: say less.  Left-out step: show the state.", 26)], fill=LIGHT)
+
+# ------------------------------------------------------------------ 20 limitations
+s = new("TITLE_ONLY", "Limitations", (
+    "Four limits. One model at one effort level, Haiku 5.5 at low effort; a medium-effort run is "
+    "incomplete. Second, the second study is exploratory: we changed the tasks and added the eighth "
+    "condition after two pilots, so the omission result needs a frozen replication. Third, all 116 "
+    "omissions come from one task pattern in 29 families, which is why that interval is wide, 72 to "
+    "98%. Fourth, the tasks are generated and not reviewed by hand, the checker is validated against "
+    "tau2 only, and plans stop at eight calls because of the database, so long plans are still open."))
+lims = (
+    ("One model, one effort level", "Haiku 5.5 at low effort; one repair per plan and condition"),
+    ("The second study is exploratory", "tasks and the eighth condition changed after two pilots; not frozen"),
+    ("Omissions come from one pattern", "116 plans from 29 refund-then-charge families; interval 72 to 98%"),
+    ("Generated tasks, plans of up to 8 calls", "validated against tau2 only; what slicing buys on long plans is open"),
 )
 for i, (head, sub) in enumerate(lims):
     x = 0.38 + (i % 2) * 6.38
     y = 1.8 + (i // 2) * 2.25
     box(s, x, y, 6.19, 2.0, [[H(head, 28)], [S(sub, 15)]], fill=LIGHT)
 
-# ------------------------------------------------------------------ 20 takeaways
+# ------------------------------------------------------------------ 21 takeaways
 s = new("TITLE_ONLY", "Takeaways", (
-    "Four takeaways. One: a deterministic rule checker fixes what self-review misses. Two: on this task "
-    "set more feedback did not help, and our minimal history did worst among the checker conditions. "
-    "Three: the cost of repair was not a new violation but a dropped request, which a rule checker "
-    "cannot see. Four, the practical lesson: a repair loop should also check that the repaired plan "
-    "still serves the request. Checking that every confirmed action is still in the plan, and naming "
-    "the missing one, restored 9 of 14 dropped steps. And feedback wording should be "
-    "treated as an experimental variable. Whether slicing pays off on long plans is still open. "
-    "Thank you."))
+    "Four takeaways. One: a deterministic rule checker fixes what self-review misses, in both "
+    "studies. Two: when the model broke a rule, the bare verdict was the best feedback, twice. More "
+    "detail made the model delete the rejected step. Three: when the model left a step out, naming "
+    "the step was not enough; showing the simulated state was. Four, the practical lesson: a repair "
+    "loop needs two checks, the rules and the completeness of the plan, and what it says should "
+    "depend on which one fired. The one condition that did both, full trace with the check and the "
+    "state, reached 96% on violations and 85% on omissions. Thank you."))
 for i, (head, sub) in enumerate((
-    ("A rule checker fixes what self-review misses", "100% rule-compliant in one round  ·  self-critique 42%"),
-    ("More feedback did not help; minimal history did worst", "full success: binary 100%  ·  full trace 92%  ·  minimal history 78%"),
-    ("Repair's hidden cost is a dropped request, not a new violation", "the model deletes the rejected step  ·  a rule checker cannot see it"),
-    ("Check that the repaired plan still serves the request", "a confirmed-action check restored 9 of 14 dropped steps  ·  full trace reached 36 of 36 with it"),
+    ("A rule checker fixes what self-review misses", "violations repaired with binary feedback: 100% and 95%  ·  self-critique: 42% and 41%"),
+    ("For a broken rule, say less", "binary beat full trace and minimal history in both studies  ·  detail makes the model delete steps"),
+    ("For a left-out step, show the state", "naming the missing action: 14 to 16%  ·  adding the simulated state: 85%"),
+    ("Check rules and completeness; match the feedback to the error", "full trace + check + state: 96% on violations, 85% on omissions"),
 )):
     y = 1.7 + i * 1.17
     box(s, 0.38, y + 0.15, 0.6, 0.6, [H(str(i + 1), 22)], fill=YELLOW)
     box(s, 1.2, y, 11.75, 0.95, [[H(head, 24)], [S(sub, 16)]], align="l")
 
-# ------------------------------------------------------------------ 21 closing
+# ------------------------------------------------------------------ 22 closing
 new("Closing Slide", notes="Thank you. Questions?")
 
 prs.save(OUT)

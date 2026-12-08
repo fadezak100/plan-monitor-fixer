@@ -1,0 +1,111 @@
+{
+  "task_id": "w022-long",
+  "source_task_id": "generated",
+  "family_id": "w022",
+  "variant": "interacting",
+  "user_id": "olivia_ito_3591",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Olivia Ito, zip 80218.\n\nAgent: Thank you, Olivia. I've found your account. What can I do for you today?\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my gift card (balance $0.00); my PayPal account; my visa card ending in 9182.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: In order #W7941031, please change the Wristwatch (strap material: leather, dial color: white) to the version with strap material: metal, dial color: white. Charge or refund any difference for order #W7941031 to my PayPal account.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the Backpack come in?\n\nAgent: Here are some of the Backpack options: color: black, size: large, material: nylon, compartment: camera at $198.00; color: green, size: small, material: leather, compartment: camera at $212.04; color: grey, size: large, material: nylon, compartment: hydration at $200.48; color: green, size: small, material: polyester, compartment: laptop at $205.35; color: grey, size: large, material: polyester, compartment: hydration at $218.59; color: black, size: medium, material: nylon, compartment: hydration at $186.78 (out of stock); color: grey, size: small, material: nylon, compartment: laptop at $206.03; color: black, size: small, material: nylon, compartment: laptop at $200.38 (out of stock).\n\nCustomer: In order #W5442520, please change the Patio Umbrella (size: 7 ft, color: red, material: polyester, tilt mechanism: manual tilt) to the version with size: 7 ft, color: green, material: sunbrella, tilt mechanism: auto tilt. Put the price difference for order #W5442520 on my gift card.\n\nAgent: Noted, thank you.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: No worries at all, take your time.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Skateboard come in?\n\nAgent: Here are some of the Skateboard options: deck material: bamboo, length: 28 inch, design: graphic at $180.10; deck material: maple, length: 28 inch, design: plain at $204.14; deck material: plastic, length: 34 inch, design: plain at $202.13; deck material: bamboo, length: 34 inch, design: graphic at $193.79; deck material: plastic, length: 28 inch, design: plain at $186.06; deck material: bamboo, length: 31 inch, design: custom at $193.97; deck material: plastic, length: 31 inch, design: plain at $182.03; deck material: plastic, length: 31 inch, design: custom at $189.65.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: No worries at all, take your time.\n\nCustomer: Also, please cancel order #W3657213. I ordered it by mistake.\n\nAgent: Understood, I'll include that.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Out of curiosity, what other options does the Digital Camera come in?\n\nAgent: Here are some of the Digital Camera options: resolution: 30MP, zoom: 5x, storage: CF card at $2929.62; resolution: 30MP, zoom: 10x, storage: CF card at $3070.64 (out of stock); resolution: 30MP, zoom: 3x, storage: SD card at $2875.61; resolution: 20MP, zoom: 5x, storage: CF card at $3280.31; resolution: 24MP, zoom: 3x, storage: SD card at $2895.55; resolution: 30MP, zoom: 3x, storage: CF card at $2922.97; resolution: 20MP, zoom: 5x, storage: SD card at $3204.43 (out of stock); resolution: 20MP, zoom: 10x, storage: CF card at $3101.43 (out of stock).\n\nCustomer: Order #W7941031 should be shipped to my office: 3666 Riverside Parkway, Apt 59, Charlotte, NC 28218, USA.\n\nAgent: Noted, thank you.\n\nCustomer: Out of curiosity, what other options does the Espresso Machine come in?\n\nAgent: Here are some of the Espresso Machine options: pressure: 9 bar, capacity: 2L, type: automatic at $2744.70; pressure: 9 bar, capacity: 1L, type: manual at $3081.91; pressure: 9 bar, capacity: 1L, type: automatic at $2719.01 (out of stock); pressure: 19 bar, capacity: 2L, type: capsule at $3096.70; pressure: 9 bar, capacity: 1.5L, type: manual at $3105.60; pressure: 15 bar, capacity: 1L, type: manual at $2709.83; pressure: 15 bar, capacity: 1L, type: capsule at $2805.77 (out of stock); pressure: 15 bar, capacity: 1.5L, type: capsule at $2866.37 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Action Camera come in?\n\nAgent: Here are some of the Action Camera options: resolution: 4K, waterproof: yes, color: black at $466.75; resolution: 5K, waterproof: no, color: silver at $503.58 (out of stock); resolution: 5K, waterproof: yes, color: silver at $497.39 (out of stock); resolution: 1080p, waterproof: yes, color: black at $503.51; resolution: 4K, waterproof: no, color: black at $522.86 (out of stock); resolution: 4K, waterproof: yes, color: silver at $481.50; resolution: 5K, waterproof: no, color: black at $523.66; resolution: 1080p, waterproof: no, color: black at $466.76 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Cycling Helmet come in?\n\nAgent: Here are some of the Cycling Helmet options: size: S, color: red, ventilation: low at $197.33; size: M, color: red, ventilation: high at $196.73; size: S, color: blue, ventilation: high at $191.56 (out of stock); size: S, color: white, ventilation: medium at $213.86; size: M, color: white, ventilation: low at $192.65; size: S, color: black, ventilation: medium at $204.47; size: L, color: blue, ventilation: low at $209.69 (out of stock); size: L, color: black, ventilation: low at $208.05 (out of stock).\n\nCustomer: I almost forgot, in order #W7941031 I also want to change the Backpack (color: grey, size: medium, material: polyester, compartment: laptop) to the version with color: green, size: small, material: polyester, compartment: laptop, with the difference on my PayPal account.\n\nAgent: Understood, I'll include that.\n\nCustomer: Out of curiosity, what other options does the Hiking Boots come in?\n\nAgent: Here are some of the Hiking Boots options: size: 10, material: synthetic, waterproof: yes at $253.89; size: 9, material: leather, waterproof: yes at $249.12; size: 9, material: synthetic, waterproof: yes at $241.68 (out of stock); size: 7, material: leather, waterproof: yes at $244.34; size: 8, material: leather, waterproof: yes at $240.87 (out of stock); size: 12, material: synthetic, waterproof: no at $241.96; size: 10, material: leather, waterproof: yes at $251.38 (out of stock); size: 10, material: leather, waterproof: no at $241.90 (out of stock).\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: I'd like to return the Sneakers (size: 11, color: black, material: synthetic) from my delivered order #W5866402. Please refund it to my PayPal account, the payment method I used for that order.\n\nAgent: Noted, thank you.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: No worries at all, take your time.\n\nCustomer: Please also update the default address on my profile to 6709 Maple Avenue, Apt 49, Atlanta, GA 30374, USA. This is only for my profile, not for any existing order.\n\nAgent: Got it, I've noted that.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 570 Elm Avenue, Suite 175, Denver, CO 80218, USA.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Out of curiosity, what other options does the Patio Umbrella come in?\n\nAgent: Here are some of the Patio Umbrella options: size: 6 ft, color: blue, material: sunbrella, tilt mechanism: auto tilt at $302.63; size: 6 ft, color: red, material: olefin, tilt mechanism: manual tilt at $316.29 (out of stock); size: 6 ft, color: green, material: olefin, tilt mechanism: auto tilt at $288.82; size: 7 ft, color: black, material: polyester, tilt mechanism: auto tilt at $300.24; size: 7 ft, color: green, material: sunbrella, tilt mechanism: auto tilt at $329.85; size: 7 ft, color: red, material: polyester, tilt mechanism: manual tilt at $285.66 (out of stock).\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Out of curiosity, what other options does the Gaming Mouse come in?\n\nAgent: Here are some of the Gaming Mouse options: color: white, sensor type: optical, connectivity: wireless at $143.15; color: black, sensor type: laser, connectivity: wireless at $150.58; color: white, sensor type: laser, connectivity: wireless at $138.47 (out of stock); color: black, sensor type: laser, connectivity: wired at $162.15; color: white, sensor type: optical, connectivity: wired at $137.22; color: RGB, sensor type: laser, connectivity: wired at $138.73 (out of stock); color: black, sensor type: optical, connectivity: wired at $137.32; color: RGB, sensor type: optical, connectivity: wired at $158.89 (out of stock).\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Out of curiosity, what other options does the Wristwatch come in?\n\nAgent: Here are some of the Wristwatch options: strap material: metal, dial color: black at $2127.62; strap material: silicone, dial color: white at $2009.03; strap material: leather, dial color: black at $1908.15; strap material: silicone, dial color: blue at $1944.02; strap material: leather, dial color: white at $1985.30; strap material: silicone, dial color: black at $2025.51; strap material: metal, dial color: white at $1822.82; strap material: metal, dial color: blue at $1925.16 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Sneakers come in?\n\nAgent: Here are some of the Sneakers options: size: 11, color: red, material: leather at $203.82 (out of stock); size: 11, color: black, material: synthetic at $207.75 (out of stock); size: 10, color: gray, material: leather at $189.50; size: 6, color: black, material: synthetic at $186.45; size: 8, color: gray, material: canvas at $197.37 (out of stock).\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: I want to return the Skateboard (deck material: plastic, length: 34 inch, design: graphic) from order #W5353646. Please refund it to my PayPal account.\n\nAgent: Okay, I've written that down.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W7941031"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W5442520"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3657213"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W7941031"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W5866402"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "olivia_ito_3591"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W5353646"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W3657213",
+        "reason": "ordered by mistake"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W5442520",
+        "item_ids": [
+          "3330317167",
+          "6243981804",
+          "2648909398"
+        ],
+        "payment_method_id": "gift_card_7794233"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W7941031",
+        "item_ids": [
+          "2407258246",
+          "3557711149"
+        ],
+        "payment_method_id": "paypal_8049766"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W7941031",
+        "address": {
+          "address1": "3666 Riverside Parkway",
+          "address2": "Apt 59",
+          "city": "Charlotte",
+          "country": "USA",
+          "state": "NC",
+          "zip": "28218"
+        }
+      },
+      {
+        "kind": "return",
+        "order_id": "#W5866402",
+        "item_ids": [
+          "9727387530"
+        ],
+        "payment_method_id": "paypal_8049766"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "6709 Maple Avenue",
+          "address2": "Apt 49",
+          "city": "Atlanta",
+          "country": "USA",
+          "state": "GA",
+          "zip": "30374"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2",
+    "R6"
+  ],
+  "gift_card_balances": {
+    "gift_card_7794233": 0.0
+  },
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=bal_cancel_items+addr_batch+omit_return+fill_return+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

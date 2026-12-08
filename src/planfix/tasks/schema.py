@@ -37,6 +37,10 @@ class AdaptedTask(BaseModel):
     confirmations: list[Confirmation]
     goal: Goal
     rule_tags: list[str]  # rules expected to matter, e.g. ["R2", "R3"]
+    # Starting balance per gift card id, replacing the tau2 DB value (v2 balance tasks need a
+    # balance that covers a charge only after an earlier refund). Applied by
+    # planfix.eval.tau_oracle.task_db to the prompt, the checker state and the tau2 run alike.
+    gift_card_balances: dict[str, float] = {}
     review: Review = Review()
 
     def confirmation_pairs(self) -> list[tuple[str, str]]:

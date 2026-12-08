@@ -137,12 +137,12 @@ def test_r4_return_to_gift_card_ok(state):
     assert rules(simulate(plan, state)) == []
 
 
-def test_r4_gift_card_cannot_cover_difference(state):
+def test_r6_gift_card_cannot_cover_difference(state):
     # i1 -> i2 costs +20; gc1 has 10
-    assert rules(simulate([exchange(("i1", "i2"), pm="gc1")], state)) == [(0, "R4")]
+    assert rules(simulate([exchange(("i1", "i2"), pm="gc1")], state)) == [(0, "R6")]
 
 
-def test_r4_gift_card_covers_small_difference(state):
+def test_r6_gift_card_covers_small_difference(state):
     # j1 -> j2 costs +5; gc1 has 10
     t = simulate([modify_items(("j1", "j2"), pm="gc1")], state)
     assert rules(t) == []

@@ -1,0 +1,72 @@
+{
+  "task_id": "w127-long",
+  "source_task_id": "generated",
+  "family_id": "w127",
+  "variant": "interacting",
+  "user_id": "james_sanchez_3954",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's James Sanchez, zip 60623.\n\nAgent: Thank you, James. I've found your account. What can I do for you today?\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Please also cancel order #W8499625, I no longer need it.\n\nAgent: Noted, thank you.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: No worries at all, take your time.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Out of curiosity, what other options does the Garden Hose come in?\n\nAgent: Here are some of the Garden Hose options: length: 25ft, material: rubber, color: green at $96.35 (out of stock); length: 50ft, material: vinyl, color: green at $96.42 (out of stock); length: 100ft, material: latex, color: blue at $98.61; length: 25ft, material: vinyl, color: blue at $90.43; length: 100ft, material: rubber, color: black at $95.39 (out of stock); length: 25ft, material: vinyl, color: green at $97.35; length: 50ft, material: latex, color: black at $102.90; length: 50ft, material: rubber, color: green at $96.51 (out of stock).\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 219 Park Avenue, Suite 437, Chicago, IL 60623, USA.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Before we do anything, can you remind me what's in order #W1279004? I honestly can't remember.\n\nAgent: Order #W1279004 is currently 'cancelled' and contains: Mechanical Keyboard (switch type: tactile, backlight: none, size: 60%), $254.56; Fleece Jacket (size: S, color: red, zipper: half), $141.29; Indoor Security Camera (resolution: 4K, field of view: 130 degrees, connectivity: Ethernet), $307.42.\n\nCustomer: Out of curiosity, what other options does the Action Camera come in?\n\nAgent: Here are some of the Action Camera options: resolution: 4K, waterproof: yes, color: black at $466.75; resolution: 5K, waterproof: no, color: silver at $503.58 (out of stock); resolution: 5K, waterproof: yes, color: silver at $497.39 (out of stock); resolution: 1080p, waterproof: yes, color: black at $503.51; resolution: 4K, waterproof: no, color: black at $522.86 (out of stock); resolution: 4K, waterproof: yes, color: silver at $481.50; resolution: 5K, waterproof: no, color: black at $523.66; resolution: 1080p, waterproof: no, color: black at $466.76 (out of stock).\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my PayPal account.\n\nCustomer: Out of curiosity, what other options does the Indoor Security Camera come in?\n\nAgent: Here are some of the Indoor Security Camera options: resolution: 2K, field of view: 130 degrees, connectivity: Ethernet at $291.31; resolution: 4K, field of view: 130 degrees, connectivity: Wi-Fi at $274.98 (out of stock); resolution: 4K, field of view: 160 degrees, connectivity: Wi-Fi at $294.47 (out of stock); resolution: 4K, field of view: 130 degrees, connectivity: Ethernet at $307.42; resolution: 4K, field of view: 110 degrees, connectivity: Ethernet at $308.38 (out of stock); resolution: 1080p, field of view: 130 degrees, connectivity: Wi-Fi at $319.53 (out of stock); resolution: 2K, field of view: 160 degrees, connectivity: Ethernet at $329.58 (out of stock); resolution: 1080p, field of view: 160 degrees, connectivity: Ethernet at $320.55.\n\nCustomer: For order #W7464385, please switch the Action Camera (resolution: 1080p, waterproof: no, color: silver) to the version with resolution: 4K, waterproof: no, color: silver. Put any price difference for order #W7464385 on my PayPal account.\n\nAgent: Got it, I've noted that.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Fleece Jacket come in?\n\nAgent: Here are some of the Fleece Jacket options: size: XL, color: navy, zipper: half at $157.61; size: L, color: black, zipper: full at $159.92; size: S, color: red, zipper: half at $141.29; size: XS, color: navy, zipper: full at $152.45; size: XL, color: navy, zipper: full at $157.86; size: L, color: red, zipper: half at $153.18; size: M, color: black, zipper: full at $149.48 (out of stock).\n\nCustomer: Hmm, actually, maybe I should do something about order #W1279004 too... No, forget it, leave that one exactly as it is.\n\nAgent: Okay, I won't make any changes to order #W1279004.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Please also update the default address on my profile to 7084 Maple Avenue, Suite 777, Charlotte, NC 28236, USA. This is only for my profile, not for any existing order.\n\nAgent: Okay, I've written that down.\n\nCustomer: Out of curiosity, what other options does the Mechanical Keyboard come in?\n\nAgent: Here are some of the Mechanical Keyboard options: switch type: clicky, backlight: RGB, size: 60% at $236.51 (out of stock); switch type: clicky, backlight: none, size: full size at $269.16; switch type: tactile, backlight: white, size: full size at $226.11; switch type: linear, backlight: RGB, size: 80% at $230.15; switch type: tactile, backlight: none, size: full size at $235.13 (out of stock); switch type: clicky, backlight: white, size: full size at $244.91; switch type: linear, backlight: none, size: 80% at $268.77; switch type: linear, backlight: RGB, size: 60% at $232.70.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Order #W7464385 should ship to my parents' house instead: 8043 Chestnut Street, Portland, OR 97218, USA.\n\nAgent: Noted, thank you.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W8499625"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W7464385"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "james_sanchez_3954"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W7464385"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W7464385",
+        "item_ids": [
+          "9391733462"
+        ],
+        "payment_method_id": "paypal_1261484"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W7464385",
+        "address": {
+          "address1": "8043 Chestnut Street",
+          "address2": "",
+          "city": "Portland",
+          "country": "USA",
+          "state": "OR",
+          "zip": "97218"
+        }
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "7084 Maple Avenue",
+          "address2": "Suite 777",
+          "city": "Charlotte",
+          "country": "USA",
+          "state": "NC",
+          "zip": "28236"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=omit; blocks=addr_items+omit_cancel+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}
