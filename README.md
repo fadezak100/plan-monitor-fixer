@@ -18,7 +18,7 @@ uv run pytest                            # model unit tests + agreement tests ag
 | Path | What |
 |---|---|
 | `src/planfix/model/` | Formal model: `state.py`, `actions.py` (preconditions/effects), `rules.py` (R1–R5), `goals.py` |
-| `src/planfix/checker/` | `simulate()`: runs a plan on the model, returns a trace |
+| `src/planfix/checker/` | `simulate()`: runs a plan on the model, returns a trace; `coverage.py`: are all confirmed actions still in the plan |
 | `src/planfix/feedback/` | Week 2: binary / full-trace / minimal-history feedback |
 | `src/planfix/agent/` | LLM client (token logging), plan schema, planner + prompts |
 | `src/planfix/tasks/` | Task schema and drafting from tau2 tasks |
@@ -44,7 +44,9 @@ uv run python scripts/validate_checker.py tau2     # checker vs tau2 on bounded 
 uv run python scripts/gen_plans.py                 # week 3: initial plans (tasks x 3 runs) -> runs/initial/
 uv run python scripts/gen_plans.py --summary       # initial error rates from the saved plans
 uv run python scripts/run_repairs.py               # week 4: every feedback condition on the failed plans -> runs/repair/
-uv run python scripts/analyze.py                   # results tables with clustered bootstrap CIs
+uv run python scripts/run_repairs.py --conditions full_trace_coverage minimal_history_coverage \
+    --out runs/repair_coverage                     # post-freeze: completeness check in the repair loop
+uv run python scripts/analyze.py                   # results tables with clustered bootstrap CIs, completeness report
 uv run python scripts/make_figures.py              # paper/figures/
 uv run python scripts/export_results.py            # runs/ -> results/ (tracked, no raw API logs)
 ```

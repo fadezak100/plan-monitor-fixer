@@ -6,6 +6,7 @@ raw API logs and conversations, so the paper's numbers can be checked without AP
 results/initial_plans.jsonl       600 initial plans with verdicts (no conversations)
 results/repairs.jsonl             144 frozen repairs: feedback text, each round's plan, verdicts
 results/repairs_exploratory.jsonl 72 post-freeze repairs (step_only, minimal_no_policy)
+results/repairs_coverage.jsonl    post-freeze repairs with the completeness check, if run
 results/outcomes.csv              one row per repair, as used by scripts/analyze.py
 """
 
@@ -14,6 +15,7 @@ import json
 from pathlib import Path
 
 from planfix.eval.metrics import outcome
+from planfix.tasks.schema import load_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS, OUT = ROOT / "runs", ROOT / "results"
@@ -36,7 +38,12 @@ def main() -> None:
     extra = load(RUNS / "repair_exploratory" / "results.jsonl")
     dump(frozen, "repairs.jsonl")
     dump(extra, "repairs_exploratory.jsonl")
-    rows = [outcome(r) for r in frozen + extra]
+    cover = RUNS / "repair_coverage" / "results.jsonl"
+    coverage = load(cover) if cover.exists() else []
+    if coverage:
+        dump(coverage, "repairs_coverage.jsonl")
+    confirmed = {t.task_id: t.confirmation_pairs() for t in load_tasks(ROOT / "data" / "tasks_gen")}
+    rows = [outcome(r, confirmed[r["task_id"]]) for r in frozen + extra + coverage]
     with (OUT / "outcomes.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

@@ -9,6 +9,10 @@ included, are sent back unchanged).
   misses the goal is not repaired: saying so would reveal the hidden goal.
 * self_critique never sees the checker. It always runs all `max_rounds` rounds, since
   stopping early would leak the checker's verdict.
+* Coverage conditions (post-freeze, e.g. minimal_history_coverage) behave like their base
+  condition, except that a rule-compliant plan which leaves out a confirmed action does
+  not end the loop: the next round names the missing (tool, target) pairs. Those pairs are
+  in the planner's prompt, so this reveals nothing about the goal.
 """
 
 from __future__ import annotations
@@ -19,9 +23,10 @@ from pathlib import Path
 from planfix.agent.llm import LLM, IncompleteOutputError, InvalidOutputError, RefusalError, Usage
 from planfix.agent.plan_schema import Plan
 from planfix.agent.planner import system_prompt
+from planfix.checker.coverage import missing_confirmed
 from planfix.checker.simulate import Trace, simulate
 from planfix.feedback import RENDERERS
-from planfix.feedback.exploratory import EXPLORATORY
+from planfix.feedback.exploratory import COVERAGE, COVERAGE_SUFFIX, EXPLORATORY, missing_actions
 from planfix.model.actions import ToolCall
 from planfix.model.state import State
 from planfix.tasks.schema import AdaptedTask
@@ -62,16 +67,27 @@ def repair(
     `initial` is the state the plan starts from (with the task's confirmations). Returns
     the rounds actually run; `messages` is not modified.
     """
-    if condition not in CONDITIONS and condition not in EXPLORATORY:
+    if condition not in (*CONDITIONS, *EXPLORATORY, *COVERAGE):
         raise ValueError(
-            f"unknown condition {condition!r}; expected one of {(*CONDITIONS, *EXPLORATORY)}"
+            f"unknown condition {condition!r}; "
+            f"expected one of {(*CONDITIONS, *EXPLORATORY, *COVERAGE)}"
         )
+    coverage = condition in COVERAGE
+    base = condition.removesuffix(COVERAGE_SUFFIX) if coverage else condition
+    confirmed = task.confirmation_pairs()
     messages = list(messages)
     rounds: list[Round] = []
     for index in range(1, max_rounds + 1):
-        if condition != "self_critique" and trace.rule_compliant:
-            break
-        r = Round(index, feedback_for(condition, trace))
+        if base != "self_critique" and trace.rule_compliant:
+            missing = (
+                missing_confirmed(confirmed, [s.call for s in trace.steps]) if coverage else []
+            )
+            if not missing:
+                break
+            feedback = missing_actions(missing)
+        else:
+            feedback = feedback_for(base, trace)
+        r = Round(index, feedback)
         rounds.append(r)
         messages.append({"role": "user", "content": r.feedback})
         tag = {"stage": "repair", "task_id": task.task_id, "run": run, "condition": condition}

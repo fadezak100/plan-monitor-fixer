@@ -423,7 +423,43 @@ Open, for the team before Nov 29:
 - `refspec` was not written; the paper states the tau2 comparison as the validation.
 - Archive `runs/` (93 MB, gitignored: raw API logs and conversations) outside the repo.
 
-## 14. Risks
+## 14. Completeness check (Dec 7, after the report)
+
+Post-freeze and exploratory, like the section 13 ablation. The frozen config, prompts and
+results are unchanged.
+
+- **Check** (`checker/coverage.py`): a plan is complete if it has a call for every
+  confirmed (tool, target) pair. The pairs are in the planner prompt, so the check does not
+  use or reveal the goal. It looks at which actions are present, not at their arguments.
+- **On the saved plans, no model** (`scripts/analyze.py`, last section): the check flags 0 of
+  730 full successes and 26 of 26 goal-lost repairs (frozen + ablation). It does not flag
+  the 3 initial plans that missed the goal: they have every confirmed action with a wrong
+  argument. Against the generator's reference plans, 729 of the 730 successes are identical
+  and 1 has the same calls in another order.
+- **In the repair loop** (`agent/repair.py`, conditions `full_trace_coverage` and
+  `minimal_history_coverage`; `runs/repair_coverage/`, 72 repairs, no refusals or invalid
+  outputs): a rule-compliant repair that leaves out a confirmed action gets one more round
+  that names the missing action.
+
+| Condition | Full success | Dropped a step in round 1 | Restored in round 2 |
+|---|---|---|---|
+| Full trace (frozen) | 33/36 | 3 | n/a |
+| Full trace + check | 36/36 | 3 | 3 |
+| Minimal history (frozen) | 28/36 | 8 | n/a |
+| Minimal history + check | 31/36 | 11 | 6 |
+
+  9 of 14 dropped steps were restored, always in the valid order. The 5 that were not
+  (all minimal history; 3 `two_orders`, 1 `addr_items`, 1 `addr_batch`) returned the same
+  plan again. No repair broke a rule in round 2. Minimal history + check against frozen
+  minimal history is +8.3 pp, CI [-2.9, +20.5]: the first round is a new sample and dropped
+  11 steps where the frozen run dropped 8. Mean input tokens: full trace + check 20.2k,
+  minimal history + check 24.9k (frozen: 19.0k and 18.9k).
+- The check uses the second and last repair round, so a plan that needs both a rule fix
+  and a restored step has no round left. That did not happen here.
+
+Not done: the paper (`paper/report.tex`, `paper/paper.md`) does not mention this yet.
+
+## 15. Risks
 
 - **Model rarely fails:** pilot measures base error rate; add interacting tasks or a smaller model.
 - **Model/tau2 rule mismatch:** caught by the validation diff; document deliberate differences.

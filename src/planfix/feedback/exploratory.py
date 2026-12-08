@@ -8,6 +8,11 @@ parts of the minimal-history feedback to see which part goes with the deletions:
     step_only              + which step failed
     minimal_no_policy      + the violation message and the causal history
     minimal_history        + the policy text of the violated rule   (frozen condition)
+
+A second kind of variant adds the completeness check to a frozen condition
+(`full_trace_coverage`, `minimal_history_coverage`): the violation feedback is unchanged,
+but a rule-compliant repair that leaves out a confirmed action gets `missing_actions`
+feedback instead of ending the loop (see planfix/checker/coverage.py and agent/repair.py).
 """
 
 from __future__ import annotations
@@ -46,4 +51,22 @@ def minimal_no_policy(trace: Trace) -> str:
     return "\n".join([*lines, "", REVISE])
 
 
+def missing_actions(missing: list[tuple[str, str]]) -> str:
+    """Feedback for a rule-compliant plan that leaves out confirmed actions.
+
+    Uses the same "tool on target" wording as the planner prompt's confirmed-actions list.
+    """
+    if not missing:
+        raise ValueError("missing-actions feedback needs at least one missing action")
+    lines = [
+        "The plan breaks no rule, but it leaves out actions the customer confirmed:",
+        *(f"- {tool} on {target}" for tool, target in missing),
+        "",
+        "Every confirmed action must be in the plan.",
+    ]
+    return "\n".join([*lines, "", REVISE])
+
+
 EXPLORATORY = {"step_only": step_only, "minimal_no_policy": minimal_no_policy}
+COVERAGE_SUFFIX = "_coverage"
+COVERAGE = ("full_trace_coverage", "minimal_history_coverage")

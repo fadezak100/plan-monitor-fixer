@@ -109,6 +109,26 @@ def test_invalid_output_ends_the_loop(tmp_path):
     assert len(rounds) == 1 and rounds[0].error.startswith("InvalidOutputError")
 
 
+def test_coverage_condition_asks_for_a_dropped_confirmed_action(tmp_path):
+    """A compliant repair that drops a confirmed action gets missing-actions feedback."""
+    pair = TASK.confirmation_pairs()[0]
+    rounds, requests, _ = _run(
+        tmp_path, [SPLIT, {"steps": []}, BATCHED], "minimal_history_coverage"
+    )
+    assert len(rounds) == 2 and len(requests) == 3
+    assert "R2" in rounds[0].feedback and rounds[0].trace.rule_compliant
+    assert f"- {pair[0]} on {pair[1]}" in rounds[1].feedback and "R2" not in rounds[1].feedback
+    assert rounds[1].trace.success
+    # The base condition stops at the empty (rule-compliant) plan.
+    rounds, _, _ = _run(tmp_path, [SPLIT, {"steps": []}, BATCHED], "minimal_history")
+    assert len(rounds) == 1 and not rounds[0].trace.success
+
+
+def test_coverage_condition_stops_when_complete(tmp_path):
+    rounds, requests, _ = _run(tmp_path, [SPLIT, BATCHED, BATCHED], "full_trace_coverage")
+    assert len(rounds) == 1 and rounds[0].trace.success and len(requests) == 2
+
+
 def test_unknown_condition(tmp_path):
     with pytest.raises(ValueError):
         _run(tmp_path, [SPLIT], "oracle")

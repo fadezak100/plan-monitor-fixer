@@ -1,12 +1,24 @@
-"""Build the final presentation on the Waterloo template. Usage: build_deck.py template.pptx out.pptx"""
+"""Build the final presentation on the Waterloo template. Usage: build_deck.py template.pptx out.pptx
+
+The template can be the current deck itself (its slides are dropped and rebuilt). Charts are
+drawn with matplotlib and placed as pictures:
+
+    uv run --no-project --with python-pptx --with lxml --with matplotlib \
+        python presentations/build_final_deck.py in.pptx out.pptx
+"""
 import copy
 import sys
+import tempfile
+from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 from lxml import etree
+from matplotlib.patches import Patch
 from pptx import Presentation
-from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
 from pptx.enum.dml import MSO_THEME_COLOR as TC
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
@@ -36,7 +48,20 @@ def solid(fill_format, name):
 def line_color(line, name):
     line.color.rgb = RGBColor(0, 0, 0)
     scheme(line._get_or_add_ln().find(qn("a:solidFill")), name)
-BLACK, GOLD, SILVER = RGBColor(0, 0, 0), RGBColor(0xFE, 0xD3, 0x4C), RGBColor(0xBF, 0xBF, 0xBF)
+# Chart colours. The deck's black and gold fail as a series pair (lightness band, chroma), so
+# the two task forms use a validated blue and yellow, with the count on every bar (yellow is
+# below 3:1 on white). Single-series charts use the blue alone. Plan outcomes (stacked bars)
+# use a validated green, amber and red, with a legend and the count on each segment.
+C_GOOD, C_WARN, C_CRIT = "#008a17", "#f2a600", "#ec4647"
+C_INK, C_MUTED, C_GRID, C_AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+C_PLAIN, C_LONG = "#257de0", "#f2a600"
+FIGDIR = Path(tempfile.mkdtemp(prefix="deck_figs_"))
+plt.rcParams.update({
+    "font.family": "Verdana", "font.size": 12, "text.color": C_INK,
+    "axes.edgecolor": C_AXIS, "axes.labelcolor": C_MUTED, "axes.linewidth": 0.8,
+    "xtick.color": C_MUTED, "ytick.color": C_MUTED, "xtick.labelsize": 11, "ytick.labelsize": 11,
+    "legend.fontsize": 11.5, "legend.frameon": False,
+})
 STOPS = ["Problem", "Method", "Setup", "Results", "Takeaways"]
 
 prs = Presentation(SRC)
@@ -200,58 +225,73 @@ def table(slide, x, y, widths, rows, highlight=(), size=15, row_h=0.55):
     return gf
 
 
-def style_chart(chart, legend=True):
-    chart.font.name = BODY
-    chart.font.size = Pt(12)
-    chart.has_title = False
-    chart.has_legend = legend
-    if legend:
-        chart.legend.position = XL_LEGEND_POSITION.TOP
-        chart.legend.include_in_layout = False
-        chart.legend.font.size = Pt(12)
-    va = chart.value_axis
-    va.has_major_gridlines = True
-    va.major_gridlines.format.line.color.rgb = RGBColor(0xDF, 0xDF, 0xDF)
-    va.format.line.fill.background()
-    va.tick_labels.font.size = Pt(11)
-    chart.category_axis.format.line.color.rgb = RGBColor(0xA2, 0xA2, 0xA2)
-    chart.category_axis.tick_labels.font.size = Pt(11)
+def place(slide, fig, x, y, w, h, alt):
+    """Save a matplotlib figure and put it on the slide as a picture with alt text."""
+    path = FIGDIR / f"chart_{len(list(FIGDIR.iterdir())):02d}.png"
+    fig.savefig(path, dpi=220, facecolor="white")
+    plt.close(fig)
+    pic = slide.shapes.add_picture(str(path), Inches(x), Inches(y), Inches(w), Inches(h))
+    pic._element.nvPicPr.cNvPr.set("descr", alt)
+    return pic
 
 
-def outcome_chart(slide, x, y, w, h, rows):
-    """rows: (label, success, goal lost, rule broken) -> stacked horizontal bars."""
-    data = CategoryChartData()
-    data.categories = [r[0] for r in rows]
-    names = ["Full success", "Rule-compliant, goal lost", "Still breaks a rule"]
-    for k, name in enumerate(names):
-        data.add_series(name, [r[k + 1] for r in rows])
-    gf = slide.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED, Inches(x), Inches(y), Inches(w), Inches(h), data)
-    ch = gf.chart
-    style_chart(ch)
-    ch.category_axis.reverse_order = True
-    ch.category_axis.tick_labels.font.size = Pt(13)
-    ch.value_axis.maximum_scale = 36
-    ch.value_axis.major_unit = 6
-    ch.value_axis.tick_label_position  # keep default
-    plot = ch.plots[0]
-    plot.gap_width = 55
-    plot.overlap = 100
-    for k, (ser, color) in enumerate(zip(plot.series, (GOLD, BLACK, SILVER))):
-        ser.format.fill.solid()
-        ser.format.fill.fore_color.rgb = color
-        ser.format.line.color.rgb = RGBColor(255, 255, 255)
-        ser.format.line.width = Pt(2)
-        for i, r in enumerate(rows):
-            v = r[k + 1]
+def bare(ax, keep):
+    """Hairline grid behind the marks, only the baseline spine, no tick marks."""
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(side == keep)
+    ax.tick_params(length=0)
+    ax.set_axisbelow(True)
+
+
+def outcome_chart(slide, x, y, w, h, rows, total=36):
+    """rows: (label, success, goal lost, rule broken) -> stacked horizontal bars of plan counts."""
+    series = (("Full success", C_GOOD, "#ffffff"), ("Rule-compliant, goal lost", C_WARN, "#0b0b0b"),
+              ("Still breaks a rule", C_CRIT, "#ffffff"))
+    fig, ax = plt.subplots(figsize=(w, h), layout="constrained")
+    for i, row in enumerate(rows):
+        left = 0
+        for (_, color, ink), v in zip(series, row[1:]):
             if v:
-                dl = ser.points[i].data_label
-                tf = dl.text_frame
-                tf.text = str(v)
-                f = tf.paragraphs[0].runs[0].font
-                f.size, f.bold, f.name = Pt(14), True, BODY
-                f.color.rgb = RGBColor(255, 255, 255) if color == BLACK else BLACK
-                dl.position = XL_LABEL_POSITION.CENTER
-    return ch
+                ax.barh(i, v, left=left, height=0.46, color=color, edgecolor="white", linewidth=2)
+                ax.text(left + v / 2, i, str(v), ha="center", va="center", color=ink,
+                        fontsize=12.5, fontweight="bold")
+            left += v
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows], color=C_INK, fontsize=12.5)
+    ax.set_ylim(len(rows) - 0.45, -0.55)
+    ax.set_xlim(0, total)
+    ax.set_xticks(range(0, total + 1, 12))
+    ax.set_xlabel(f"failed plans (of {total})")
+    ax.grid(axis="x", color=C_GRID, linewidth=0.8)
+    bare(ax, keep=None)
+    shown = [(n, c) for k, (n, c, _) in enumerate(series) if any(r[1 + k] for r in rows)]
+    ax.legend(handles=[Patch(color=c, label=n) for n, c in shown], ncol=3, loc="lower left",
+              bbox_to_anchor=(-0.01, 1.0), handlelength=1.0, handleheight=1.0, columnspacing=1.4)
+    alt = "Plans by outcome. " + "; ".join(
+        f"{r[0]}: {r[1]} full success, {r[2]} goal lost, {r[3]} still break a rule" for r in rows)
+    return place(slide, fig, x, y, w, h, alt)
+
+
+def rules_chart(slide, x, y, w, h, rules, n_form):
+    """rules: (label, plain, long), largest first -> horizontal bars, one per task form."""
+    fig, ax = plt.subplots(figsize=(w, h), layout="constrained")
+    for k, (name, color) in enumerate((("Plain form", C_PLAIN), ("Long form", C_LONG))):
+        ys = [i + (k - 0.5) * 0.34 for i in range(len(rules))]
+        vals = [r[1 + k] for r in rules]
+        ax.barh(ys, vals, height=0.3, color=color, label=name)
+        for yv, v in zip(ys, vals):
+            ax.text(v + 0.4, yv, str(v), ha="left", va="center", fontsize=12,
+                    color=C_INK if v else C_MUTED, fontweight="bold" if v else "normal")
+    ax.set_yticks(range(len(rules)), [r[0] for r in rules], color=C_INK, fontsize=12)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 33)
+    ax.set_xticks(range(0, 31, 10))
+    ax.set_xlabel(f"plans that break the rule (of {n_form} per form)")
+    ax.grid(axis="x", color=C_GRID, linewidth=0.8)
+    bare(ax, keep="left")
+    ax.legend(ncol=1, loc="lower right", handlelength=1.0, handleheight=1.0)
+    alt = "Initial plans that break each rule. " + "; ".join(
+        f"{r[0].replace(chr(10), ' ')}: {r[1]} plain, {r[2]} long" for r in rules)
+    return place(slide, fig, x, y, w, h, alt)
 
 
 # ------------------------------------------------------------------ 1 title
@@ -406,6 +446,33 @@ box(s, 0.38, 5.25, 12.57, 1.0, [[H("Same failed plan, same conversation, at most
 divider(2, "Setup", "Tasks, protocol, and validating the checker",
         "Now the setup. The main story here is that we had to change the task set, because the model would not fail.")
 
+# ------------------------------------------------------------------ 9b benchmark
+s = new("TITLE_ONLY", "The benchmark: tau2-bench Retail", (
+    "Our benchmark is tau2-bench from Sierra Research, the Retail domain, pinned at tag v2.0.0. In it, "
+    "an agent serves customers of an online store. It comes with a database of 500 users, 1,000 orders "
+    "and 50 products, 114 tasks, and a written policy the agent must follow. The agent acts through "
+    "tools: seven of them write to the database, such as cancel, modify, return and exchange, and seven "
+    "only read. In tau2 itself a simulated customer chats with the agent, and the run is scored on the "
+    "database it leaves behind. We keep the database, the policy text and the seven write tools. Our "
+    "five rules come from that policy. What we change is the mode: the model outputs one whole plan, "
+    "and tau2 executes and scores it."))
+box(s, 0.38, 1.7, 12.57, 1.25, [[H("A customer-service agent for an online store", 34)],
+                               [S("tau2-bench by Sierra Research, Retail domain, pinned at tag v2.0.0 · the agent calls tools under a written policy", 15)]], fill=PALE)
+for i, (head, sub) in enumerate((
+    ("114 tasks", "customer-service requests"),
+    ("1,000 orders", "plus 500 users and 50 products in the database"),
+    ("7 write tools", "cancel, modify, return, exchange; plus 7 read tools"),
+    ("One policy", "the store's written rules; the source of R1 to R5"),
+)):
+    box(s, 0.38 + i * 3.19, 3.15, 3.0, 1.5, [[H(head, 32)], [S(sub, 14)]], fill=LIGHT)
+for i, (k, v) in enumerate((
+    ("In tau2", "a simulated customer chats with the agent; the run is scored on the database it leaves behind"),
+    ("In our study", "same database, policy and write tools; the model outputs one whole plan, and tau2 executes and scores it"),
+)):
+    y = 4.95 + i * 0.65
+    chip(s, 0.38, y, k)
+    box(s, 2.5, y, 10.45, 0.45, [B(v, 14)], align="l")
+
 # ------------------------------------------------------------------ 10 tasks
 s = new("TITLE_ONLY", "No errors on tau2 tasks, so we built trap tasks", (
     "Our plan was to adapt tau2 Retail tasks. We adapted 25. In pilot probes, Opus 5.5 at medium effort "
@@ -454,77 +521,47 @@ divider(3, "Results", "Initial plans, repair, and one ablation",
 # ------------------------------------------------------------------ 13 initial plans
 s = new("TITLE_ONLY", "6% of initial plans break a rule, all the same way", (
     "All 600 calls returned a well-formed plan. 36 broke a rule, from 27 of the 100 families. The chart "
-    "shows the share by pattern and form. Almost all failures are on two patterns that end with an "
-    "address change after the item change. And in fact all 36 failures are that one mistake: an address "
-    "or payment change after the item modification. No plan split a batch. Two surprises. The long form "
+    "shows the share of plans that broke each rule, by form. Every one of the 36 breaks R2, the one-shot "
+    "item change. Two of them also break R4, the payment rule. No plan broke R1, R3 or R5. And all 36 "
+    "are one mistake: an address or payment change after the item modification, mostly on the task "
+    "patterns that mention the item change first. No plan split a batch. Two surprises. The long form "
     "failed less than the plain form, 2% against 10%. And tau2 itself accepts 34 of these 36 plans, "
     "because it does not enforce the lock. The policy says error; only the checker catches it."))
-data = CategoryChartData()
-pats = [("items, then address", 19, 60, 4, 60), ("two orders interleaved", 7, 45, 2, 45),
-        ("item, address, item", 2, 45, 0, 45), ("items, address, payment", 0, 30, 1, 30),
-        ("items, then payment", 1, 45, 0, 45), ("two item changes", 0, 45, 0, 45),
-        ("two exchanges", 0, 30, 0, 30)]
-data.categories = [p[0] for p in pats]
-data.add_series("Plain form", [round(100 * p[1] / p[2], 1) for p in pats])
-data.add_series("Long form", [round(100 * p[3] / p[4], 1) for p in pats])
-gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.3), Inches(1.6), Inches(8.5), Inches(4.75), data)
-ch = gf.chart
-style_chart(ch)
-ch.value_axis.maximum_scale = 40
-ch.value_axis.major_unit = 10
-ch.value_axis.tick_labels.number_format = '0"%"'
-ch.value_axis.tick_labels.number_format_is_linked = False
-ch.category_axis.tick_labels.font.size = Pt(11)
-plot = ch.plots[0]
-plot.gap_width = 60
-plot.overlap = -10
-for k, (ser, color) in enumerate(zip(plot.series, (BLACK, GOLD))):
-    ser.format.fill.solid()
-    ser.format.fill.fore_color.rgb = color
-    for i, p in enumerate(pats):
-        dl = ser.points[i].data_label
-        dl.text_frame.text = f"{p[1 + 2 * k]}/{p[2 + 2 * k]}"
-        f = dl.text_frame.paragraphs[0].runs[0].font
-        f.size, f.name = Pt(11), BODY
-        dl.position = XL_LABEL_POSITION.OUTSIDE_END
+# Initial plans with at least one violation of the rule: (label, plain, long), out of 300 each.
+# Two plans (one plain, one long) break both R2 and R4, so the bars add up to 38, not 36.
+rules_chart(s, 0.3, 1.6, 8.5, 4.75, [
+    ("R2 · one item change,\nthen the order is locked", 29, 7),
+    ("R4 · payment method,\ngift card balance", 1, 1),
+    ("R1 · order status", 0, 0), ("R3 · replacement item", 0, 0),
+    ("R5 · own orders,\nconfirmed actions", 0, 0),
+], n_form=300)
 box(s, 8.95, 1.75, 4.0, 1.45, [[H("36 of 600 plans", 34)], [S("6% · from 27 of 100 families", 15)]], fill=PALE)
-box(s, 8.95, 3.35, 4.0, 1.35, [[H("One error type", 26)], [S("address or payment change after the item change", 14)]], fill=LIGHT)
+box(s, 8.95, 3.35, 4.0, 1.35, [[H("One error type", 26)], [S("address or payment change after the item change; 2 plans also break R4", 14)]], fill=LIGHT)
 box(s, 8.95, 4.85, 4.0, 1.35, [[H("tau2 accepts 34 of 36", 26)], [S("only the checker enforces the policy's lock", 14)]], fill=LIGHT)
 
 # ------------------------------------------------------------------ 14 repair outcomes
 s = new("TITLE_ONLY", "Only binary feedback kept every request", (
-    "Here is what each condition did with the 36 failed plans. Yellow is a full success. Gray is a plan "
-    "that still breaks the rule. Black is the interesting one: the plan is rule-compliant, but the goal "
+    "Here is what each condition did with the 36 failed plans. Green is a full success. Red is a plan "
+    "that still breaks the rule. Amber is the interesting one: the plan is rule-compliant, but the goal "
     "is lost. All three checker conditions produced a rule-compliant plan in one round. Self-critique "
-    "fixed 15 of 36 after two rounds, at twice the input tokens. But look at the black segments. Binary "
+    "fixed 15 of 36 after two rounds, at twice the input tokens. But look at the amber segments. Binary "
     "feedback gave 36 full successes. Full trace lost the goal 3 times. Minimal history, our proposal, "
-    "lost it 8 times. The more the feedback said, the more requests were dropped."))
-outcome_chart(s, 0.3, 1.55, 8.5, 3.95, [("Binary", 36, 0, 0), ("Full trace", 33, 3, 0),
+    "lost it 8 times. The more the feedback said, the more requests were dropped. Compared on the same "
+    "36 plans, binary is 22 points ahead of minimal history in full success, and the 95% interval, from "
+    "resampling task families, runs from about 10 to 35 points, so it excludes zero. The smaller gaps, "
+    "binary over full trace and full trace over minimal history, point the same way but their intervals "
+    "reach zero. Every checker condition is far ahead of self-critique. So for question one the answer "
+    "is yes, the checker helps. For question two the answer is no: selected history did not help, and "
+    "here it hurt. For question three: no repair introduced a new rule violation."))
+outcome_chart(s, 0.3, 1.55, 8.5, 3.75, [("Binary", 36, 0, 0), ("Full trace", 33, 3, 0),
                                         ("Minimal history (ours)", 28, 8, 0), ("Self-critique", 15, 0, 21)])
-box(s, 8.95, 1.75, 4.0, 1.65, [[H("Checker: 100% rule-compliant in one round", 24)],
-                              [S("self-critique: 42% after two rounds", 14)]], fill=PALE)
-box(s, 8.95, 3.55, 4.0, 1.65, [[H("Goal lost: 0, 3, 8", 30)],
-                              [S("binary, full trace, minimal history", 14)]], fill=LIGHT)
-box(s, 0.38, 5.6, 12.57, 0.7, [H("The more the feedback said, the more requests were dropped", 26)], fill=LIGHT)
-
-# ------------------------------------------------------------------ 15 paired differences
-s = new("TITLE_ONLY", "Binary beats minimal history by 22 points", (
-    "These are paired differences in full success on the same 36 failed plans, with 95% intervals from "
-    "resampling task families. Binary is 22 points above minimal history, and that interval excludes "
-    "zero. Binary against full trace, and full trace against minimal history, point the same way but "
-    "their intervals touch zero. Every checker condition is far above self-critique. So for question "
-    "one the answer is yes, the checker helps. For question two the answer is no: selected history did "
-    "not help, and here it hurt. We also counted new rule violations introduced by repair: there were none."))
-table(s, 0.38, 1.7, [5.6, 2.6, 4.37], [
-    ["Full success: first minus second", "Difference", "95% interval"],
-    ["Binary vs minimal history", "+22.2 points", "+10.5 to +35.0"],
-    ["Binary vs full trace", "+8.3 points", "0.0 to +18.2"],
-    ["Full trace vs minimal history", "+13.9 points", "0.0 to +27.0"],
-    ["Minimal history vs self-critique", "+36.1 points", "+13.9 to +57.1"],
-    ["Full trace vs self-critique", "+50.0 points", "+29.7 to +68.6"],
-    ["Binary vs self-critique", "+58.3 points", "+42.9 to +73.0"],
-], highlight=(1,), size=15, row_h=0.52)
-box(s, 0.38, 5.55, 12.57, 0.75, [[H("No repair introduced a new rule violation", 26)]], fill=LIGHT)
+box(s, 8.95, 1.75, 4.0, 1.6, [[H("Checker: 100% rule-compliant in one round", 24)],
+                             [S("self-critique: 42% after two rounds", 14)]], fill=PALE)
+box(s, 8.95, 3.5, 4.0, 1.7, [[H("Goal lost: 0, 3, 8", 30)],
+                            [S("binary, full trace, minimal history", 14)],
+                            [S("no repair introduced a new rule violation", 14)]], fill=LIGHT)
+box(s, 0.38, 5.35, 12.57, 0.95, [[H("The more the feedback said, the more requests were dropped", 26)],
+                                [S("binary is 22 points ahead of minimal history in full success (95% interval +10.5 to +35.0)", 15)]], fill=LIGHT)
 
 # ------------------------------------------------------------------ 16 case study
 s = new("TITLE_ONLY", "Case study: the step is deleted, not moved", (
@@ -567,6 +604,27 @@ box(s, 8.95, 3.25, 4.0, 1.35, [[H("Message and history: deletions appear", 24)],
                               [S("“… is no longer allowed”", 14)]], fill=PALE)
 box(s, 8.95, 4.75, 4.0, 1.35, [[H("Policy text reduces them", 24)], [S("58% without it, 78% with it", 14)]], fill=LIGHT)
 
+# ------------------------------------------------------------------ 17b completeness check
+s = new("TITLE_ONLY", "One more check restores most dropped steps", (
+    "The rule checker cannot see a deleted step, and we cannot show the model the hidden goal. But the "
+    "actions the customer confirmed are already in the prompt. So we added a second check to the loop: "
+    "is every confirmed tool and order pair still in the plan? If not, the next round names the missing "
+    "action. This is exploratory, run after the freeze, on the same 36 failed plans. With full trace, "
+    "3 repairs dropped a step and all 3 put it back in the right order: 36 of 36. With minimal history, "
+    "11 repairs dropped a step; 6 put it back, and 5 returned the same plan again, so 31 of 36. That is "
+    "9 of 14 dropped steps restored. The gain for minimal history, 28 to 31, is within the noise of one "
+    "run. Applied to all saved plans without a model, the check flags all 26 goal-lost repairs and none "
+    "of the 730 successes."))
+chip(s, 0.38, 1.6, "Exploratory, run after the freeze", w=3.6, h=0.4)
+outcome_chart(s, 0.3, 2.0, 8.5, 3.6, [("Full trace", 33, 3, 0), ("Full trace + check", 36, 0, 0),
+                                      ("Minimal history", 28, 8, 0), ("Minimal history + check", 31, 5, 0)])
+box(s, 8.95, 1.75, 4.0, 1.35, [[H("9 of 14 dropped steps restored", 24)],
+                              [S("full trace 3 of 3  ·  minimal history 6 of 11", 14)]], fill=PALE)
+box(s, 8.95, 3.25, 4.0, 1.35, [[H("5 repairs repeat the same plan", 24)],
+                              [S("all with minimal history, after being told what is missing", 14)]], fill=LIGHT)
+box(s, 8.95, 4.75, 4.0, 1.35, [[H("Saved plans: 26 of 26 flagged", 24)],
+                              [S("and none of the 730 successes; no hidden goal needed", 14)]], fill=LIGHT)
+
 # ------------------------------------------------------------------ 18 takeaways divider
 divider(4, "Takeaways", "Limits of the study, and what we learned",
         "Last section: what this study cannot show, and what we take from it.")
@@ -596,14 +654,15 @@ s = new("TITLE_ONLY", "Takeaways", (
     "set more feedback did not help, and our minimal history did worst among the checker conditions. "
     "Three: the cost of repair was not a new violation but a dropped request, which a rule checker "
     "cannot see. Four, the practical lesson: a repair loop should also check that the repaired plan "
-    "still serves the request, for example by comparing the tool and order pairs before and after, and "
-    "feedback wording should be treated as an experimental variable. Whether slicing pays off on long "
-    "plans is still open. Thank you."))
+    "still serves the request. Checking that every confirmed action is still in the plan, and naming "
+    "the missing one, restored 9 of 14 dropped steps. And feedback wording should be "
+    "treated as an experimental variable. Whether slicing pays off on long plans is still open. "
+    "Thank you."))
 for i, (head, sub) in enumerate((
     ("A rule checker fixes what self-review misses", "100% rule-compliant in one round  ·  self-critique 42%"),
     ("More feedback did not help; minimal history did worst", "full success: binary 100%  ·  full trace 92%  ·  minimal history 78%"),
     ("Repair's hidden cost is a dropped request, not a new violation", "the model deletes the rejected step  ·  a rule checker cannot see it"),
-    ("Check that the repaired plan still serves the request", "compare (tool, order) pairs before and after  ·  treat feedback wording as a variable"),
+    ("Check that the repaired plan still serves the request", "a confirmed-action check restored 9 of 14 dropped steps  ·  full trace reached 36 of 36 with it"),
 )):
     y = 1.7 + i * 1.17
     box(s, 0.38, y + 0.15, 0.6, 0.6, [H(str(i + 1), 22)], fill=YELLOW)
