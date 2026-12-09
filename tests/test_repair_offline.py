@@ -132,3 +132,18 @@ def test_coverage_condition_stops_when_complete(tmp_path):
 def test_unknown_condition(tmp_path):
     with pytest.raises(ValueError):
         _run(tmp_path, [SPLIT], "oracle")
+
+
+def test_missing_action_feedback_with_state_shows_the_simulation():
+    """The second experiment's omission feedback: the missing pair plus the plan's own trace."""
+    from planfix.checker.simulate import simulate
+    from planfix.feedback.exploratory import missing_actions, missing_actions_with_state
+
+    state = from_tau2_db(fresh_db(), TASK.user_id, TASK.confirmation_pairs())
+    trace = simulate([], state, TASK.goal)
+    pair = TASK.confirmation_pairs()[0]
+    text = missing_actions_with_state([pair], trace)
+    assert f"- {pair[0]} on {pair[1]}" in text and "Simulation of the plan as it stands" in text
+    assert text.endswith(missing_actions([pair]).split("\n")[-1])  # same closing instruction
+    for atom in TASK.goal.atoms:  # the goal is never rendered
+        assert str(atom.model_dump()) not in text

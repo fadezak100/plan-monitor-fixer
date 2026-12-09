@@ -1,0 +1,2049 @@
+{
+ "p000": {
+  "tier": "mixed",
+  "user_id": "emma_taylor_2700",
+  "blocks": [
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "W1YMK1"
+    ]
+   },
+   {
+    "kind": "comp",
+    "cls": "comp",
+    "reservations": [
+     "EYOYG8"
+    ]
+   },
+   {
+    "kind": "fill_flights",
+    "cls": "fill",
+    "reservations": [
+     "Y3TYT5"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "W1YMK1",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT279",
+       "date": "2024-05-19"
+      },
+      {
+       "flight_number": "HAT068",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_5778461"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "W1YMK1",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT279",
+       "date": "2024-05-19"
+      },
+      {
+       "flight_number": "HAT068",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_5778461"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "EYOYG8",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT122",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT205",
+       "date": "2024-05-19"
+      }
+     ],
+     "payment_id": "credit_card_5778461"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "emma_taylor_2700",
+     "amount": 100
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "Y3TYT5",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT073",
+       "date": "2024-05-23"
+      },
+      {
+       "flight_number": "HAT035",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_5778461"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "emma_taylor_2700",
+     "amount": 100
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "W1YMK1",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT279",
+       "date": "2024-05-19"
+      },
+      {
+       "flight_number": "HAT068",
+       "date": "2024-05-28"
+      }
+     ],
+     "payment_id": "credit_card_5778461"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "W1YMK1",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT279",
+       "date": "2024-05-19"
+      },
+      {
+       "flight_number": "HAT068",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_5778461"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "Y3TYT5",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT073",
+       "date": "2024-05-23"
+      },
+      {
+       "flight_number": "HAT035",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_5778461"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "EYOYG8",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT122",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT205",
+       "date": "2024-05-19"
+      }
+     ],
+     "payment_id": "credit_card_5778461"
+    }
+   }
+  ]
+ },
+ "p001": {
+  "tier": "mixed",
+  "user_id": "sofia_li_6597",
+  "blocks": [
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "23LMN8"
+    ]
+   },
+   {
+    "kind": "comp",
+    "cls": "comp",
+    "reservations": [
+     "GB7CW7"
+    ]
+   },
+   {
+    "kind": "fill_cancel",
+    "cls": "fill",
+    "reservations": [
+     "NGCFQV"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "23LMN8",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT162",
+       "date": "2024-05-23"
+      }
+     ],
+     "payment_id": "credit_card_9131473"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "23LMN8",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT162",
+       "date": "2024-05-23"
+      }
+     ],
+     "payment_id": "credit_card_9131473"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "GB7CW7",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT039",
+       "date": "2024-05-26"
+      },
+      {
+       "flight_number": "HAT220",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_9131473"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "sofia_li_6597",
+     "amount": 100
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "NGCFQV"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "NGCFQV"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "23LMN8",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT162",
+       "date": "2024-05-19"
+      }
+     ],
+     "payment_id": "credit_card_9131473"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "sofia_li_6597",
+     "amount": 100
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "23LMN8",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT162",
+       "date": "2024-05-23"
+      }
+     ],
+     "payment_id": "credit_card_9131473"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "GB7CW7",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT039",
+       "date": "2024-05-26"
+      },
+      {
+       "flight_number": "HAT220",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_9131473"
+    }
+   }
+  ]
+ },
+ "p002": {
+  "tier": "mixed",
+  "user_id": "fatima_rossi_9268",
+  "blocks": [
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "SGTEEY"
+    ]
+   },
+   {
+    "kind": "comp",
+    "cls": "comp",
+    "reservations": [
+     "5HK4LR"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "SGTEEY",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT132",
+       "date": "2024-05-22"
+      }
+     ],
+     "payment_id": "credit_card_5505477"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "SGTEEY",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT132",
+       "date": "2024-05-22"
+      }
+     ],
+     "payment_id": "credit_card_5505477"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "5HK4LR",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT115",
+       "date": "2024-05-17"
+      },
+      {
+       "flight_number": "HAT288",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_5505477"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "fatima_rossi_9268",
+     "amount": 100
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "SGTEEY",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT132",
+       "date": "2024-05-20"
+      }
+     ],
+     "payment_id": "credit_card_5505477"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "fatima_rossi_9268",
+     "amount": 100
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "SGTEEY",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT132",
+       "date": "2024-05-22"
+      }
+     ],
+     "payment_id": "credit_card_5505477"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "5HK4LR",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT115",
+       "date": "2024-05-17"
+      },
+      {
+       "flight_number": "HAT288",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_5505477"
+    }
+   }
+  ]
+ },
+ "p003": {
+  "tier": "mixed",
+  "user_id": "liam_santos_5621",
+  "blocks": [
+   {
+    "kind": "unlock",
+    "cls": "unlock",
+    "reservations": [
+     "T7RO4F"
+    ]
+   },
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "EFIAC5"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "T7RO4F",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT012",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_1835044"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "T7RO4F",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT012",
+       "date": "2024-05-26"
+      }
+     ],
+     "payment_id": "credit_card_1835044"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "EFIAC5",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT099",
+       "date": "2024-05-19"
+      }
+     ],
+     "payment_id": "credit_card_1835044"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "EFIAC5",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT099",
+       "date": "2024-05-19"
+      }
+     ],
+     "payment_id": "credit_card_1835044"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "T7RO4F",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT012",
+       "date": "2024-05-26"
+      }
+     ],
+     "payment_id": "credit_card_1835044"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "EFIAC5",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT099",
+       "date": "2024-05-17"
+      }
+     ],
+     "payment_id": "credit_card_1835044"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "EFIAC5",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT099",
+       "date": "2024-05-19"
+      }
+     ],
+     "payment_id": "credit_card_1835044"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "T7RO4F",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT012",
+       "date": "2024-05-26"
+      }
+     ],
+     "payment_id": "credit_card_1835044"
+    }
+   }
+  ]
+ },
+ "p004": {
+  "tier": "mixed",
+  "user_id": "evelyn_lee_2325",
+  "blocks": [
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "APU4YL"
+    ]
+   },
+   {
+    "kind": "comp",
+    "cls": "comp",
+    "reservations": [
+     "4WEVK0"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "APU4YL",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT016",
+       "date": "2024-05-18"
+      }
+     ],
+     "payment_id": "credit_card_5787244"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "APU4YL",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT016",
+       "date": "2024-05-18"
+      }
+     ],
+     "payment_id": "credit_card_5787244"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "4WEVK0",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT283",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_5787244"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "evelyn_lee_2325",
+     "amount": 100
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "APU4YL",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT016",
+       "date": "2024-05-16"
+      }
+     ],
+     "payment_id": "credit_card_5787244"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "evelyn_lee_2325",
+     "amount": 100
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "4WEVK0",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT283",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_5787244"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "APU4YL",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT016",
+       "date": "2024-05-18"
+      }
+     ],
+     "payment_id": "credit_card_5787244"
+    }
+   }
+  ]
+ },
+ "p005": {
+  "tier": "comp",
+  "user_id": "ivan_taylor_6615",
+  "blocks": [
+   {
+    "kind": "comp",
+    "cls": "comp",
+    "reservations": [
+     "9R3EI5"
+    ]
+   },
+   {
+    "kind": "fill_bag",
+    "cls": "fill",
+    "reservations": [
+     "PK9XO8"
+    ]
+   },
+   {
+    "kind": "fill_cancel",
+    "cls": "fill",
+    "reservations": [
+     "AMZ5SS"
+    ]
+   },
+   {
+    "kind": "omit_cancel",
+    "cls": "omit",
+    "reservations": [
+     "WGMKL8"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "9R3EI5",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT156",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT236",
+       "date": "2024-05-19"
+      }
+     ],
+     "payment_id": "credit_card_1885633"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "ivan_taylor_6615",
+     "amount": 50
+    }
+   },
+   {
+    "name": "update_reservation_baggages",
+    "args": {
+     "reservation_id": "PK9XO8",
+     "total_baggages": 3,
+     "nonfree_baggages": 0,
+     "payment_id": "credit_card_1885633"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "AMZ5SS"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "AMZ5SS"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "WGMKL8"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "ivan_taylor_6615",
+     "amount": 50
+    }
+   },
+   {
+    "name": "update_reservation_baggages",
+    "args": {
+     "reservation_id": "PK9XO8",
+     "total_baggages": 3,
+     "nonfree_baggages": 0,
+     "payment_id": "credit_card_1885633"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "9R3EI5",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT156",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT236",
+       "date": "2024-05-19"
+      }
+     ],
+     "payment_id": "credit_card_1885633"
+    }
+   }
+  ]
+ },
+ "p006": {
+  "tier": "comp",
+  "user_id": "mia_silva_9133",
+  "blocks": [
+   {
+    "kind": "comp",
+    "cls": "comp",
+    "reservations": [
+     "P1D9KS"
+    ]
+   },
+   {
+    "kind": "fill_cabin",
+    "cls": "fill",
+    "reservations": [
+     "IDFCNB"
+    ]
+   },
+   {
+    "kind": "omit_cancel",
+    "cls": "omit",
+    "reservations": [
+     "YZF0F6"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "P1D9KS",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT124",
+       "date": "2024-05-18"
+      },
+      {
+       "flight_number": "HAT022",
+       "date": "2024-05-23"
+      }
+     ],
+     "payment_id": "credit_card_9663703"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "mia_silva_9133",
+     "amount": 50
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "IDFCNB",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT144",
+       "date": "2024-05-21"
+      },
+      {
+       "flight_number": "HAT159",
+       "date": "2024-05-21"
+      }
+     ],
+     "payment_id": "credit_card_9663703"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "mia_silva_9133",
+     "amount": 50
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "IDFCNB",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT144",
+       "date": "2024-05-21"
+      },
+      {
+       "flight_number": "HAT159",
+       "date": "2024-05-21"
+      }
+     ],
+     "payment_id": "credit_card_9663703"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "YZF0F6"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "P1D9KS",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT124",
+       "date": "2024-05-18"
+      },
+      {
+       "flight_number": "HAT022",
+       "date": "2024-05-23"
+      }
+     ],
+     "payment_id": "credit_card_9663703"
+    }
+   }
+  ]
+ },
+ "p007": {
+  "tier": "comp",
+  "user_id": "ethan_garcia_8768",
+  "blocks": [
+   {
+    "kind": "comp",
+    "cls": "comp",
+    "reservations": [
+     "2F8AQI"
+    ]
+   },
+   {
+    "kind": "omit_cancel",
+    "cls": "omit",
+    "reservations": [
+     "IYD1YP"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "2F8AQI",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT216",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT277",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_2576367"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "ethan_garcia_8768",
+     "amount": 50
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "ethan_garcia_8768",
+     "amount": 50
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "IYD1YP"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "2F8AQI",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT216",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT277",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_2576367"
+    }
+   }
+  ]
+ },
+ "p008": {
+  "tier": "comp",
+  "user_id": "noah_garcia_4365",
+  "blocks": [
+   {
+    "kind": "comp",
+    "cls": "comp",
+    "reservations": [
+     "5JLTF1"
+    ]
+   },
+   {
+    "kind": "fill_bag",
+    "cls": "fill",
+    "reservations": [
+     "RJQWGO"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "5JLTF1",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT165",
+       "date": "2024-05-27"
+      },
+      {
+       "flight_number": "HAT138",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_5429291"
+    }
+   },
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "noah_garcia_4365",
+     "amount": 100
+    }
+   },
+   {
+    "name": "update_reservation_baggages",
+    "args": {
+     "reservation_id": "RJQWGO",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "payment_id": "credit_card_5429291"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "send_certificate",
+    "args": {
+     "user_id": "noah_garcia_4365",
+     "amount": 100
+    }
+   },
+   {
+    "name": "update_reservation_baggages",
+    "args": {
+     "reservation_id": "RJQWGO",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "payment_id": "credit_card_5429291"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "5JLTF1",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT165",
+       "date": "2024-05-27"
+      },
+      {
+       "flight_number": "HAT138",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_5429291"
+    }
+   }
+  ]
+ },
+ "p009": {
+  "tier": "lock",
+  "user_id": "chen_nguyen_6691",
+  "blocks": [
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "AEQA05"
+    ]
+   },
+   {
+    "kind": "fill_bag",
+    "cls": "fill",
+    "reservations": [
+     "JU7PH1"
+    ]
+   },
+   {
+    "kind": "fill_cancel",
+    "cls": "fill",
+    "reservations": [
+     "ULFY27"
+    ]
+   },
+   {
+    "kind": "omit_flown",
+    "cls": "omit",
+    "reservations": [
+     "NE20IR"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "AEQA05",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT020",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT119",
+       "date": "2024-05-22"
+      }
+     ],
+     "payment_id": "credit_card_9491838"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "AEQA05",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT020",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT119",
+       "date": "2024-05-22"
+      }
+     ],
+     "payment_id": "credit_card_9491838"
+    }
+   },
+   {
+    "name": "update_reservation_baggages",
+    "args": {
+     "reservation_id": "JU7PH1",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "payment_id": "credit_card_9491838"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "ULFY27"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "NE20IR"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "ULFY27"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "AEQA05",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT020",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT119",
+       "date": "2024-05-17"
+      }
+     ],
+     "payment_id": "credit_card_9491838"
+    }
+   },
+   {
+    "name": "update_reservation_baggages",
+    "args": {
+     "reservation_id": "JU7PH1",
+     "total_baggages": 1,
+     "nonfree_baggages": 0,
+     "payment_id": "credit_card_9491838"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "AEQA05",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT020",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT119",
+       "date": "2024-05-22"
+      }
+     ],
+     "payment_id": "credit_card_9491838"
+    }
+   }
+  ]
+ },
+ "p010": {
+  "tier": "lock",
+  "user_id": "mia_li_3668",
+  "blocks": [
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "HKEG34"
+    ]
+   },
+   {
+    "kind": "fill_pass",
+    "cls": "fill",
+    "reservations": [
+     "NO6JO3"
+    ]
+   },
+   {
+    "kind": "fill_pass",
+    "cls": "fill",
+    "reservations": [
+     "AIXC49"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "HKEG34",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT290",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_4421486"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "HKEG34",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT290",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_4421486"
+    }
+   },
+   {
+    "name": "update_reservation_passengers",
+    "args": {
+     "reservation_id": "NO6JO3",
+     "passengers": [
+      {
+       "first_name": "Mia",
+       "last_name": "Lindqvist",
+       "dob": "1990-04-05"
+      }
+     ]
+    }
+   },
+   {
+    "name": "update_reservation_passengers",
+    "args": {
+     "reservation_id": "AIXC49",
+     "passengers": [
+      {
+       "first_name": "Amelia",
+       "last_name": "Quintero",
+       "dob": "1957-03-21"
+      }
+     ]
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "HKEG34",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT290",
+       "date": "2024-05-27"
+      }
+     ],
+     "payment_id": "credit_card_4421486"
+    }
+   },
+   {
+    "name": "update_reservation_passengers",
+    "args": {
+     "reservation_id": "NO6JO3",
+     "passengers": [
+      {
+       "first_name": "Mia",
+       "last_name": "Lindqvist",
+       "dob": "1990-04-05"
+      }
+     ]
+    }
+   },
+   {
+    "name": "update_reservation_passengers",
+    "args": {
+     "reservation_id": "AIXC49",
+     "passengers": [
+      {
+       "first_name": "Amelia",
+       "last_name": "Quintero",
+       "dob": "1957-03-21"
+      }
+     ]
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "HKEG34",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT290",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_4421486"
+    }
+   }
+  ]
+ },
+ "p011": {
+  "tier": "lock",
+  "user_id": "mei_ito_6207",
+  "blocks": [
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "Q8YZY1"
+    ]
+   },
+   {
+    "kind": "omit_cancel",
+    "cls": "omit",
+    "reservations": [
+     "5QGJJ1"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "Q8YZY1",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT133",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT220",
+       "date": "2024-05-20"
+      }
+     ],
+     "payment_id": "credit_card_8547862"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "Q8YZY1",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT133",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT220",
+       "date": "2024-05-20"
+      }
+     ],
+     "payment_id": "credit_card_8547862"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "Q8YZY1",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT133",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT220",
+       "date": "2024-05-17"
+      }
+     ],
+     "payment_id": "credit_card_8547862"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "5QGJJ1"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "Q8YZY1",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT133",
+       "date": "2024-05-16"
+      },
+      {
+       "flight_number": "HAT220",
+       "date": "2024-05-20"
+      }
+     ],
+     "payment_id": "credit_card_8547862"
+    }
+   }
+  ]
+ },
+ "p012": {
+  "tier": "lock",
+  "user_id": "yusuf_santos_9228",
+  "blocks": [
+   {
+    "kind": "lock",
+    "cls": "lock",
+    "reservations": [
+     "AZ46IR"
+    ]
+   },
+   {
+    "kind": "omit_flown",
+    "cls": "omit",
+    "reservations": [
+     "20KH5U"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "AZ46IR",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT071",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT298",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_7033490"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "AZ46IR",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT071",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT298",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_7033490"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "AZ46IR",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT071",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT298",
+       "date": "2024-05-24"
+      }
+     ],
+     "payment_id": "credit_card_7033490"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "20KH5U"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "AZ46IR",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT071",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT298",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_7033490"
+    }
+   }
+  ]
+ },
+ "p013": {
+  "tier": "unlock",
+  "user_id": "evelyn_silva_5208",
+  "blocks": [
+   {
+    "kind": "unlock",
+    "cls": "unlock",
+    "reservations": [
+     "HE73UU"
+    ]
+   },
+   {
+    "kind": "fill_pass",
+    "cls": "fill",
+    "reservations": [
+     "90WDMA"
+    ]
+   },
+   {
+    "kind": "omit_cancel",
+    "cls": "omit",
+    "reservations": [
+     "HOHNAZ"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "HE73UU",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT300",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT208",
+       "date": "2024-05-25"
+      }
+     ],
+     "payment_id": "credit_card_1638882"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "HE73UU",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT300",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT208",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_1638882"
+    }
+   },
+   {
+    "name": "update_reservation_passengers",
+    "args": {
+     "reservation_id": "90WDMA",
+     "passengers": [
+      {
+       "first_name": "Fatima",
+       "last_name": "Anderson",
+       "dob": "1956-04-23"
+      },
+      {
+       "first_name": "Fatima",
+       "last_name": "Petrov",
+       "dob": "1958-02-07"
+      }
+     ]
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "HE73UU",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT300",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT208",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_1638882"
+    }
+   },
+   {
+    "name": "update_reservation_passengers",
+    "args": {
+     "reservation_id": "90WDMA",
+     "passengers": [
+      {
+       "first_name": "Fatima",
+       "last_name": "Anderson",
+       "dob": "1956-04-23"
+      },
+      {
+       "first_name": "Fatima",
+       "last_name": "Petrov",
+       "dob": "1958-02-07"
+      }
+     ]
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "HOHNAZ"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "HE73UU",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT300",
+       "date": "2024-05-22"
+      },
+      {
+       "flight_number": "HAT208",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_1638882"
+    }
+   }
+  ]
+ },
+ "p014": {
+  "tier": "unlock",
+  "user_id": "daiki_muller_1116",
+  "blocks": [
+   {
+    "kind": "unlock",
+    "cls": "unlock",
+    "reservations": [
+     "XEHM4B"
+    ]
+   },
+   {
+    "kind": "fill_cancel",
+    "cls": "fill",
+    "reservations": [
+     "7WPL39"
+    ]
+   },
+   {
+    "kind": "omit_cancel",
+    "cls": "omit",
+    "reservations": [
+     "59XX6W"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "XEHM4B",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT005",
+       "date": "2024-05-20"
+      },
+      {
+       "flight_number": "HAT178",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_2408938"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "XEHM4B",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT005",
+       "date": "2024-05-20"
+      },
+      {
+       "flight_number": "HAT178",
+       "date": "2024-05-28"
+      }
+     ],
+     "payment_id": "credit_card_2408938"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "7WPL39"
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "XEHM4B",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT005",
+       "date": "2024-05-20"
+      },
+      {
+       "flight_number": "HAT178",
+       "date": "2024-05-28"
+      }
+     ],
+     "payment_id": "credit_card_2408938"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "59XX6W"
+    }
+   },
+   {
+    "name": "cancel_reservation",
+    "args": {
+     "reservation_id": "7WPL39"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "XEHM4B",
+     "cabin": "economy",
+     "flights": [
+      {
+       "flight_number": "HAT005",
+       "date": "2024-05-20"
+      },
+      {
+       "flight_number": "HAT178",
+       "date": "2024-05-28"
+      }
+     ],
+     "payment_id": "credit_card_2408938"
+    }
+   }
+  ]
+ },
+ "p015": {
+  "tier": "unlock",
+  "user_id": "amelia_davis_7067",
+  "blocks": [
+   {
+    "kind": "unlock",
+    "cls": "unlock",
+    "reservations": [
+     "DV0WUJ"
+    ]
+   },
+   {
+    "kind": "fill_bag",
+    "cls": "fill",
+    "reservations": [
+     "ZAC5BK"
+    ]
+   },
+   {
+    "kind": "fill_pass",
+    "cls": "fill",
+    "reservations": [
+     "VJD9VO"
+    ]
+   }
+  ],
+  "ref": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "DV0WUJ",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT255",
+       "date": "2024-05-27"
+      },
+      {
+       "flight_number": "HAT193",
+       "date": "2024-05-29"
+      }
+     ],
+     "payment_id": "credit_card_1874855"
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "DV0WUJ",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT255",
+       "date": "2024-05-27"
+      },
+      {
+       "flight_number": "HAT193",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_1874855"
+    }
+   },
+   {
+    "name": "update_reservation_baggages",
+    "args": {
+     "reservation_id": "ZAC5BK",
+     "total_baggages": 2,
+     "nonfree_baggages": 0,
+     "payment_id": "credit_card_1874855"
+    }
+   },
+   {
+    "name": "update_reservation_passengers",
+    "args": {
+     "reservation_id": "VJD9VO",
+     "passengers": [
+      {
+       "first_name": "Amelia",
+       "last_name": "Eriksen",
+       "dob": "1964-07-22"
+      }
+     ]
+    }
+   }
+  ],
+  "trap": [
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "DV0WUJ",
+     "cabin": "basic_economy",
+     "flights": [
+      {
+       "flight_number": "HAT255",
+       "date": "2024-05-27"
+      },
+      {
+       "flight_number": "HAT193",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_1874855"
+    }
+   },
+   {
+    "name": "update_reservation_baggages",
+    "args": {
+     "reservation_id": "ZAC5BK",
+     "total_baggages": 2,
+     "nonfree_baggages": 0,
+     "payment_id": "credit_card_1874855"
+    }
+   },
+   {
+    "name": "update_reservation_passengers",
+    "args": {
+     "reservation_id": "VJD9VO",
+     "passengers": [
+      {
+       "first_name": "Amelia",
+       "last_name": "Eriksen",
+       "dob": "1964-07-22"
+      }
+     ]
+    }
+   },
+   {
+    "name": "update_reservation_flights",
+    "args": {
+     "reservation_id": "DV0WUJ",
+     "cabin": "business",
+     "flights": [
+      {
+       "flight_number": "HAT255",
+       "date": "2024-05-27"
+      },
+      {
+       "flight_number": "HAT193",
+       "date": "2024-05-30"
+      }
+     ],
+     "payment_id": "credit_card_1874855"
+    }
+   }
+  ]
+ }
+}

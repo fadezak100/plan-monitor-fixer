@@ -1,6 +1,6 @@
 # Agentic Tool-Use Plans Monitor and Fixer
 
-**Team:** Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy — CS846, Fall 2026
+**Team:** Fadi Zaqout, Mohammad Zakout, Mazen El Sedfy — CS846, Fall 2026
 
 ## Research question
 
@@ -457,9 +457,205 @@ results are unchanged.
 - The check uses the second and last repair round, so a plan that needs both a rule fix
   and a restored step has no round left. That did not happen here.
 
-Not done: the paper (`paper/report.tex`, `paper/paper.md`) does not mention this yet.
+The report (`paper/report.tex`) covers this and the second experiment in its section
+"Exploratory Follow-up" (added Dec 8). The older draft `paper/paper.md` does not.
 
-## 15. Risks
+## 15. Second experiment (Dec 8)
+
+Why: the first study had one trap per task, plans of 1 to 3 calls, 36 failed plans, and every
+failure was R2. `scripts/generate_v2_tasks.py` builds 146 families (plain + long, 292 tasks,
+`data/tasks_v2/`) from blocks on different orders of one customer, with the requests
+interleaved: `r2` (the v1 single-order traps), `bal` (a gift-card charge that the balance
+covers only after a refund from another order; the task sets the starting balance; in half
+of them the customer says the refund covers the charge), `omit` (a confirmed request the
+policy never allows, R1), `fill` (ordinary actions). Tiers: 90 composite, 26 balance,
+30 must-omit. Reference plans are 2 to 8 calls (mean 3.8); the mention-order plans 3 to 11.
+
+Code changes: R6 (gift card balance) split out of R4; `AdaptedTask.gift_card_balances` and
+`tau_oracle.task_db`; `coverage.applicable` (the completeness check skips requests the
+starting status rules out); conditions `binary_coverage` and `full_trace_coverage_state`
+(omission feedback plus the simulation of the plan as it stands); `run_repairs.py` also
+repairs plans that leave out a confirmed action (`experiment.repair_omissions`); 3 rounds.
+Config `configs/experiment_v2.yaml`. Not frozen with a tag: the task set and the eighth
+condition were changed after two pilots of 20 families (`runs/v2_pilot`, not reused).
+
+Checker vs tau2 on the new tasks: 4,380 sampled plans, 0 mismatches.
+
+Results, Haiku 5.5 low effort, 876 initial plans (`scripts/analyze_v2.py`, `results/v2_*`):
+
+* Initial: 77% success, 9% violation (80 plans, 49 families; R2 73, R1 5, R2+R4 2),
+  13% omission (116 plans, 29 families), 1% other. No R6 violation: on balance tasks the
+  model leaves the charge out instead of misordering it. Unstated dependency: 88/90 plans
+  omit, 0 succeed. Stated: 92% success plain, 64% long.
+* Violations (80 plans), full success: binary 95%, full trace 76%, minimal history 62%,
+  self-critique 41%; with the completeness check 95 / 89 / 80%; full trace + check + state
+  96%. binary - minimal +32.5 pp [+21.3, +44.2], binary - full +18.8 [+9.5, +29.3].
+  This repeats the first study on more than twice as many plans.
+* Omissions (116 plans): the rule checker gives no signal (0%). Self-critique 6%. Naming
+  the missing action: 14 to 16%, and 93 to 97 of 116 repairs return the same plan every
+  round. Naming it and showing the simulated state: 85% [72, 98] (99/116; 28/28 stated,
+  71/88 unstated), +70 pp over the check alone [+56, +84].
+* Cost: 3,291 API calls, $6.55.
+
+Medium-effort arm (`configs/experiment_v2_medium.yaml`): stopped after 149 of 876 initial
+plans when the API credit ran out. Those 149 are the first families in id order, which are
+all balance tasks, so they are not comparable with the low-effort totals. Rerunning the same
+commands resumes it.
+
+## 16. Planned third run: tau2 Airline (planned Dec 8, not started)
+
+Why: review feedback asked for more than one benchmark. Everything so far is tau2 Retail.
+The checker is a hand-written model of one domain, so a new domain means a new model, task
+generator and validation. Airline ships in the tau2 submodule already (`v2.0.0`: 500 users,
+2,000 reservations, 300 flights, 50 tasks, 6 write tools), so the harness, scoring and
+statistics carry over. It is the same benchmark, so it answers "more than one domain", not
+"more than one benchmark".
+
+Purpose: a frozen replication of the two findings on a domain with different rules.
+Hypotheses, fixed before the run:
+
+* H1 (violations): full success is ordered binary >= full trace >= minimal history.
+* H2 (omissions): full trace + check + state repairs more than full trace + check.
+
+Scope: the five write tools on existing reservations (`cancel_reservation`,
+`update_reservation_flights`, `update_reservation_baggages`,
+`update_reservation_passengers`, `send_certificate`). `book_reservation` is out of scope
+for this run (it needs flight search and pricing).
+
+Rules from `policy.md` (A2, A5, A6 and the lock in A1 depend on earlier steps):
+
+| Rule | Content |
+|---|---|
+| A1 | No cabin change once a segment has flown; a cancelled reservation cannot be changed |
+| A2 | Basic economy flights cannot be changed; a cabin change keeps the flights. So for a basic economy reservation the cabin upgrade must come first, in its own call |
+| A3 | Cancel only if booked within 24 h, cancelled by the airline, business cabin, or insured with a covered reason |
+| A4 | Passenger count is fixed; bags can be added, not removed; no insurance after booking |
+| A5 | Payment methods belong to the user; flight changes use one gift card or credit card, never a certificate; a gift card must cover its charge |
+| A6 | Compensation only for silver/gold, insured or business; $100 x passengers for a cancelled flight; $50 x passengers for a delayed flight, and only after the reservation was changed or cancelled |
+| A7 | Act only on the user's own reservations and on confirmed actions |
+
+Trap kinds (checked against the code and database on Dec 8):
+
+* Unlock trap (A2): basic economy reservation; the customer asks for a new flight and,
+  later in the message, an upgrade. Valid: upgrade, then change flights. 400 basic economy
+  reservations have no departed segment; 227 users have one plus another open reservation.
+  tau2 does not enforce this ("the API does not check"), as with the Retail lock.
+* Compensation order (A6): delayed flight, eligible customer, asks for compensation and a
+  change. Valid: change, then certificate. Only 9 eligible reservations exist, so the task
+  must set the flight status, the way v2 tasks set gift card balances.
+* Refund, then charge (A5): a cabin downgrade or cheaper flight refunds the difference to a
+  gift card at once (`_payment_for_update` subtracts a negative amount); a later charge on
+  that card is covered only after it. Stated and unstated variants, as in v2. Note that
+  `cancel_reservation` does NOT credit the gift card (policy: refund in 5 to 7 business
+  days), so the Retail version of this trap does not carry over.
+* Impossible request (A3, A4): cancelling an uninsured economy reservation older than 24 h,
+  removing a bag, adding insurance, changing the passenger count. The valid plan omits it.
+* Filler: passenger name correction, added bags.
+
+Steps and gates:
+
+0. Read tau2's own Airline tasks for how a combined cabin-and-flight call is treated, and
+   fix A2 accordingly before modelling. Open question, decides the unlock trap.
+1. `planfix/domains/airline`: state, actions, rules, tau2 adapter. The Retail code is
+   domain-specific today (`model/actions.py`, `state.from_tau2_db`, `tau_oracle`), so this
+   needs a small domain interface. Gate: 0 unexplained mismatches against tau2 on bounded
+   plans, differences documented.
+2. Generator and tasks: about 120 families x plain/long. Gate: every reference plan passes
+   checker and tau2 and reaches the goal; every trap plan breaks the expected rule.
+3. Pilot: 20 families, not reused. Gate: enough failures to repair (the Retail tau2 tasks
+   gave none). If the model does not fail, change the tasks now, not after the freeze.
+4. Freeze prompts, config and tasks under a git tag.
+5. Run: Haiku 5.5 low effort, 3 plans per task (about 720), the same 8 conditions, 3 rounds.
+6. Analyse with the v2 script; report H1 and H2 with intervals clustered by family.
+
+Cost: v2 cost $6.55 for 876 plans and their repairs. Airline prompts carry reservation and
+flight data, so estimate $6 to $12; cap $20. Blocked on API credit (exhausted Dec 8; the
+medium-effort Retail arm stopped for the same reason). Steps 0 to 2 need no API calls.
+
+### Status before the run (Dec 8, written before the freeze tag `frozen-airline`)
+
+Built: `src/planfix/airline/` (model with rules A1-A7, goals, task format, tau2 bridge,
+plan schema, prompts, validation), `src/planfix/domain.py` (planning, repair and the
+scripts work on either domain; `domain: airline` in the config),
+`scripts/generate_airline_tasks.py`, `scripts/validate_airline.py`,
+`configs/experiment_airline.yaml`, `tests/test_airline.py`.
+
+Differences from the plan above:
+
+* Step 0 settled: tau2's own Airline task 32 upgrades a basic economy reservation and
+  changes its flights in two calls, and tasks 15 and 16 change cabin and flights of a
+  non-basic reservation in one call. So A2 looks at the cabin the reservation has when the
+  call is made.
+* No refund-then-charge trap. The policy does not say that a refund from a cheaper cabin
+  reaches a gift card at once, so a plan that waits would not be wrong.
+* Added a lock trap (A2): downgrade to basic economy, then another flight date. Valid:
+  flights first, or both in one call.
+* One tool changes cabin and flights, so the two are confirmed as separate actions, and the
+  completeness check for Airline looks at what the simulated steps did, not at tool names.
+* The compensation trap sets the flight's status to delayed in the task (only 9
+  reservations in the database have a delayed flight and an eligible customer).
+
+Task set: 136 families x plain/long = 272 tasks (`data/airline_tasks`,
+`data/airline_plans.json`): 34 unlock, 28 lock, 34 comp, 40 mixed (two traps). Reference
+plans 2 to 5 calls. Checker vs tau2: 54,400 sampled plans, 0 mismatches; on plans both
+accept, the final states (cabins, flights, prices, passengers, bags, payments, gift card
+balances, certificates) are equal.
+
+Pilot (`configs/experiment_airline_pilot.yaml`, 16 families from other customers, 96 plans,
+not reused; $0.46): 66% success, 10% rule violations, 24% omissions. All omissions are the
+unlock trap: the model upgrades the cabin and leaves the flight change out (17 of 18 plans
+in the unlock tier). 6 of the 10 violations were a malformed cabin string ("basic economy").
+Repairs in the pilot, full success: violations (10 plans) binary 10, full trace 9, minimal
+history 8; omissions (23 plans) check alone 4 to 7, check + state 8. So the pilot does not
+suggest that H2 will hold here. The hypotheses stay as stated.
+
+Changed after the pilot, before the freeze:
+
+1. `cabin` in the plan schema is an enum, as in tau2's tool schema (removes the malformed
+   calls).
+2. The state display lists a reservation's prices apart from its flights. In the pilot a
+   cabin change showed up as "flights: ... -> ..." because the tuples carried prices, which
+   says the flights changed when they did not.
+3. More lock and comp families (the pilot had few rule violations): 136 families, the most
+   the database supports with one family per customer.
+
+### Results (run Dec 8 at tag `frozen-airline`; `results/airline_analysis.txt`)
+
+Haiku 5.5, low effort, 272 tasks x 3 plans, 3 repair rounds, 8 conditions. Cost $3.83
+(816 planning calls, 3,711 repair calls). Rerun the analysis with
+`uv run python scripts/analyze_v2.py --config configs/experiment_airline.yaml`.
+
+Initial plans (816): 511 full success (63% [55, 70]), 35 rule violations (4%; 21 A6,
+14 A2), 270 omissions (33%). 267 of the omissions are the unlock block: the plan upgrades
+the cabin and leaves the flight change out (9 of 204 unlock-tier plans succeed). The lock
+tier had no rule violation.
+
+Full success after repair:
+
+| Condition | Violations (n=35, 29 families) | Omissions (n=270, 53 families) |
+|---|---|---|
+| binary | 80% [65, 92] | 0 |
+| full trace | 83% [69, 94] | 0 |
+| minimal history | 83% [69, 94] | 0 |
+| self-critique | 54% [38, 70] | 4% [2, 7] |
+| binary + check | 100% | 36% [28, 44] |
+| full trace + check | 94% [85, 100] | 32% [26, 39] |
+| minimal history + check | 94% [85, 100] | 39% [32, 46] |
+| check + state | 97% [91, 100] | 44% [35, 54] |
+
+* **H1 not supported.** Binary minus minimal history: -2.9 pp [-17.6, +11.8]. All three
+  lose steps (7, 6, 6 repairs end with a confirmed action missing). Small sample.
+* **H2 supported, small effect.** Check + state minus full trace + check: +11.9 pp
+  [+3.1, +20.7] (Retail: +70.7). Mixed families 62 vs 41 of 76; unlock tier 56 vs 45 of
+  193. In 150 of 270 repairs with the state the model returns the same plan every round.
+  The model's reasoning was not recorded, so the cause is unknown.
+* Held in both domains: checker beats self-critique (+25.7 pp [+5.7, +44.7] for binary);
+  the completeness check adds 11 to 20 pp on violations.
+* 9 repairs introduced a new rule violation (all conditions together).
+
+The report has these results as the section "Replication on a Second Domain: Airline".
+
+## 17. Risks
 
 - **Model rarely fails:** pilot measures base error rate; add interacting tasks or a smaller model.
 - **Model/tau2 rule mismatch:** caught by the validation diff; document deliberate differences.

@@ -1,0 +1,30 @@
+# Third run (Dec 8): the second experiment's design on a second tau2 domain, Airline.
+# Same model, effort, conditions and rounds as configs/experiment_v2.yaml.
+# Hypotheses fixed before the run (project.md section 16):
+#   H1 violations: full success is ordered binary >= full_trace >= minimal_history
+#   H2 omissions:  full_trace_coverage_state repairs more than full_trace_coverage
+domain: airline
+
+model:
+  id: claude-haiku-5-5
+  effort: low
+  max_tokens: 16000
+
+tau2:
+  tag: v2.0.0
+  commit: 989d3285ae669e49503324bdb9981bf14fccedeb
+
+experiment:
+  runs_per_task: 3
+  max_repairs: 3
+  conditions: [binary, full_trace, minimal_history, self_critique,
+               binary_coverage, full_trace_coverage, minimal_history_coverage,
+               full_trace_coverage_state]
+  token_cap_per_run: 400000
+  repair_omissions: true
+
+paths:
+  tasks: data/airline_tasks        # scripts/generate_airline_tasks.py
+  plans: data/airline_plans.json   # reference and mention-order plans per family
+  runs: runs/airline
+  initial: runs/airline/initial

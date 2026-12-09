@@ -1,0 +1,105 @@
+{
+  "task_id": "a002-long",
+  "source_task_id": "generated",
+  "family_id": "a002",
+  "user_id": "aarav_martin_4744",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Aarav Martin, zip 77182.\n\nAgent: Thank you, Aarav. I've found your account. What can I do for you today?\n\nCustomer: Out of curiosity, how many checked bags do I get for free?\n\nAgent: That depends on your membership level and the cabin of the reservation. I can check a specific reservation for you if you like.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: I understand. What else can I help you with?\n\nCustomer: My flight HAT144 on 2024-05-17 in reservation UUWF86 is delayed, and I would like compensation for the delay.\n\nAgent: Got it, I've noted that.\n\nCustomer: I'm planning a small family reunion next month, which is why there are so many bookings on my account right now.\n\nAgent: That sounds like a lot. I'm happy to help with the bookings.\n\nCustomer: Please downgrade reservation OYO62W from economy to basic economy.\n\nAgent: Understood, I'll include that.\n\nCustomer: Can you remind me what reservation RC7KVQ is? I'm not changing it, I just lost track.\n\nAgent: Reservation RC7KVQ is a round trip trip from DTW to LAS in economy for 3 passengers.\n\nCustomer: Because of the delay, please move that flight HAT144 in reservation UUWF86 to 2024-05-20 instead. Use my mastercard card ending in 6185 (credit_card_4742606) for any price difference.\n\nAgent: Noted, thank you.\n\nCustomer: Do you know how long a refund usually takes?\n\nAgent: Refunds go back to the original payment methods within 5 to 7 business days.\n\nCustomer: I've been flying with you for a few years now. A colleague recommended the airline when I started travelling for work, and it has mostly been fine, apart from one lost suitcase.\n\nAgent: I understand. What else can I help you with?\n\nCustomer: In reservation BTXA2X, the last name of the passenger Aarav Martin is wrong. It should be Moreau; everything else about the passengers stays the same.\n\nAgent: Understood, I'll include that.\n\nCustomer: Is travel insurance something I can add later?\n\nAgent: Travel insurance can only be bought when a reservation is first booked.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: I understand. What else can I help you with?\n\nCustomer: In the same reservation OYO62W, please also move my flight HAT148 from 2024-05-24 to 2024-05-25. Any refund or charge for reservation OYO62W goes to my mastercard card ending in 6185 (credit_card_4742606).\n\nAgent: Got it, I've noted that.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "send_certificate",
+      "target": "aarav_martin_4744"
+    },
+    {
+      "tool": "update_reservation_flights (cabin change)",
+      "target": "OYO62W"
+    },
+    {
+      "tool": "update_reservation_flights (flight change)",
+      "target": "UUWF86"
+    },
+    {
+      "tool": "update_reservation_passengers",
+      "target": "BTXA2X"
+    },
+    {
+      "tool": "update_reservation_flights (flight change)",
+      "target": "OYO62W"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "flights",
+        "reservation_id": "OYO62W",
+        "cabin": "basic_economy",
+        "flights": [
+          [
+            "HAT148",
+            "2024-05-25"
+          ]
+        ]
+      },
+      {
+        "kind": "flights",
+        "reservation_id": "UUWF86",
+        "cabin": "business",
+        "flights": [
+          [
+            "HAT144",
+            "2024-05-20"
+          ]
+        ]
+      },
+      {
+        "kind": "certificate",
+        "amount": 50
+      },
+      {
+        "kind": "passengers",
+        "reservation_id": "BTXA2X",
+        "passengers": [
+          {
+            "first_name": "Aarav",
+            "last_name": "Moreau",
+            "dob": "1965-10-06"
+          },
+          {
+            "first_name": "Noah",
+            "last_name": "Ito",
+            "dob": "1952-02-04"
+          }
+        ]
+      }
+    ]
+  },
+  "rule_tags": [
+    "A2",
+    "A6"
+  ],
+  "cancel_reasons": {},
+  "complaints": [
+    [
+      "UUWF86",
+      "delayed"
+    ]
+  ],
+  "flight_status": {
+    "HAT144|2024-05-17": "delayed"
+  },
+  "flight_lookups": [
+    [
+      "HAT148",
+      "2024-05-25"
+    ],
+    [
+      "HAT144",
+      "2024-05-20"
+    ]
+  ],
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=mixed; blocks=lock+comp+fill_pass; generated by scripts/generate_airline_tasks.py seed=846"
+  }
+}

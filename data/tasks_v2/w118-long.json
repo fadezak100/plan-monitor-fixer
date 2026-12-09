@@ -1,0 +1,58 @@
+{
+  "task_id": "w118-long",
+  "source_task_id": "generated",
+  "family_id": "w118",
+  "variant": "interacting",
+  "user_id": "raj_martin_9275",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Raj Martin, zip 85092.\n\nAgent: Thank you, Raj. I've found your account. What can I do for you today?\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my visa card ending in 3303.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 355 Chestnut Street, Suite 271, Phoenix, AZ 85092, USA.\n\nCustomer: Out of curiosity, what other options does the Gaming Mouse come in?\n\nAgent: Here are some of the Gaming Mouse options: color: white, sensor type: optical, connectivity: wireless at $143.15; color: black, sensor type: laser, connectivity: wireless at $150.58; color: white, sensor type: laser, connectivity: wireless at $138.47 (out of stock); color: black, sensor type: laser, connectivity: wired at $162.15; color: white, sensor type: optical, connectivity: wired at $137.22; color: RGB, sensor type: laser, connectivity: wired at $138.73 (out of stock); color: black, sensor type: optical, connectivity: wired at $137.32; color: RGB, sensor type: optical, connectivity: wired at $158.89 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Digital Camera come in?\n\nAgent: Here are some of the Digital Camera options: resolution: 30MP, zoom: 5x, storage: CF card at $2929.62; resolution: 30MP, zoom: 10x, storage: CF card at $3070.64 (out of stock); resolution: 30MP, zoom: 3x, storage: SD card at $2875.61; resolution: 20MP, zoom: 5x, storage: CF card at $3280.31; resolution: 24MP, zoom: 3x, storage: SD card at $2895.55; resolution: 30MP, zoom: 3x, storage: CF card at $2922.97; resolution: 20MP, zoom: 5x, storage: SD card at $3204.43 (out of stock); resolution: 20MP, zoom: 10x, storage: CF card at $3101.43 (out of stock).\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Out of curiosity, what other options does the Tea Kettle come in?\n\nAgent: Here are some of the Tea Kettle options: material: glass, capacity: 1.5 liters, stovetop compatibility: gas at $109.58; material: glass, capacity: 1.5 liters, stovetop compatibility: induction at $98.82 (out of stock); material: stainless steel, capacity: 2 liters, stovetop compatibility: gas at $91.78; material: glass, capacity: 1 liter, stovetop compatibility: gas at $98.25; material: stainless steel, capacity: 1 liter, stovetop compatibility: induction at $97.88 (out of stock); material: glass, capacity: 2 liters, stovetop compatibility: electric at $94.68; material: ceramic, capacity: 2 liters, stovetop compatibility: gas at $101.12; material: glass, capacity: 2 liters, stovetop compatibility: induction at $94.80.\n\nCustomer: Please also update the default address on my profile to 100 Hillcrest Boulevard, Phoenix, AZ 85048, USA. This is only for my profile, not for any existing order.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the LED Light Bulb come in?\n\nAgent: Here are some of the LED Light Bulb options: brightness: 75W equivalent, color temperature: daylight, connectivity: Wi-Fi at $49.80; brightness: 75W equivalent, color temperature: warm white, connectivity: Wi-Fi at $49.72 (out of stock); brightness: 60W equivalent, color temperature: daylight, connectivity: Bluetooth at $48.55; brightness: 60W equivalent, color temperature: daylight, connectivity: none at $51.54; brightness: 75W equivalent, color temperature: warm white, connectivity: none at $47.83 (out of stock); brightness: 100W equivalent, color temperature: warm white, connectivity: none at $47.20.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: I want to return the Tea Kettle (material: glass, capacity: 2 liters, stovetop compatibility: electric) from order #W9879411. Please refund it to my visa card ending in 3303.\n\nAgent: Got it, I've noted that.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: For order #W7040556, please change the LED Light Bulb (brightness: 100W equivalent, color temperature: warm white, connectivity: none) to the version with brightness: 60W equivalent, color temperature: daylight, connectivity: none. Any price difference for order #W7040556 can go on my visa card ending in 3303.\n\nAgent: Okay, I've written that down.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: No worries at all, take your time.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: One more thing in order #W7040556: I also want to change the Gaming Mouse (color: RGB, sensor type: optical, connectivity: wired) to the version with color: white, sensor type: optical, connectivity: wired, with the difference on my visa card ending in 3303 too.\n\nAgent: Okay, I've written that down.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "raj_martin_9275"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "target": "#W9879411"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W7040556"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W7040556",
+        "item_ids": [
+          "2880340443",
+          "9973034634",
+          "5570660360"
+        ],
+        "payment_method_id": "credit_card_4834117"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "100 Hillcrest Boulevard",
+          "address2": "",
+          "city": "Phoenix",
+          "country": "USA",
+          "state": "AZ",
+          "zip": "85048"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=omit; blocks=batch_items+omit_return+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "task_id": "w088-long",
+  "source_task_id": "generated",
+  "family_id": "w088",
+  "variant": "interacting",
+  "user_id": "yara_lee_7701",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Yara Lee, zip 77243.\n\nAgent: Thank you, Yara. I've found your account. What can I do for you today?\n\nCustomer: Out of curiosity, what other options does the Hiking Boots come in?\n\nAgent: Here are some of the Hiking Boots options: size: 10, material: synthetic, waterproof: yes at $253.89; size: 9, material: leather, waterproof: yes at $249.12; size: 9, material: synthetic, waterproof: yes at $241.68 (out of stock); size: 7, material: leather, waterproof: yes at $244.34; size: 8, material: leather, waterproof: yes at $240.87 (out of stock); size: 12, material: synthetic, waterproof: no at $241.96; size: 10, material: leather, waterproof: yes at $251.38 (out of stock); size: 10, material: leather, waterproof: no at $241.90 (out of stock).\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Out of curiosity, what other options does the Mechanical Keyboard come in?\n\nAgent: Here are some of the Mechanical Keyboard options: switch type: clicky, backlight: RGB, size: 60% at $236.51 (out of stock); switch type: clicky, backlight: none, size: full size at $269.16; switch type: tactile, backlight: white, size: full size at $226.11; switch type: linear, backlight: RGB, size: 80% at $230.15; switch type: tactile, backlight: none, size: full size at $235.13 (out of stock); switch type: clicky, backlight: white, size: full size at $244.91; switch type: linear, backlight: none, size: 80% at $268.77; switch type: linear, backlight: RGB, size: 60% at $232.70.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: In order #W3320020, please change the Mechanical Keyboard (switch type: clicky, backlight: white, size: full size) to the version with switch type: tactile, backlight: white, size: full size.\n\nAgent: Noted, thank you.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Out of curiosity, what other options does the Jigsaw Puzzle come in?\n\nAgent: Here are some of the Jigsaw Puzzle options: pieces: 2000, theme: art, difficulty level: intermediate at $46.99 (out of stock); pieces: 1000, theme: animals, difficulty level: beginner at $53.91 (out of stock); pieces: 500, theme: art, difficulty level: intermediate at $52.01; pieces: 1000, theme: fantasy, difficulty level: intermediate at $49.10; pieces: 2000, theme: animals, difficulty level: expert at $47.59 (out of stock); pieces: 500, theme: art, difficulty level: beginner at $46.13; pieces: 500, theme: animals, difficulty level: expert at $53.53; pieces: 1500, theme: art, difficulty level: intermediate at $51.59.\n\nCustomer: Order #W3320020 should also go to a friend's house instead: 4115 Pine Road, Suite 729, San Diego, CA 92166, USA.\n\nAgent: Got it, I've noted that.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Out of curiosity, what other options does the Fleece Jacket come in?\n\nAgent: Here are some of the Fleece Jacket options: size: XL, color: navy, zipper: half at $157.61; size: L, color: black, zipper: full at $159.92; size: S, color: red, zipper: half at $141.29; size: XS, color: navy, zipper: full at $152.45; size: XL, color: navy, zipper: full at $157.86; size: L, color: red, zipper: half at $153.18; size: M, color: black, zipper: full at $149.48 (out of stock).\n\nCustomer: And please switch the payment for order #W3320020 to my visa card ending in 6367, and use it for the price difference in order #W3320020 too.\n\nAgent: Noted, thank you.\n\nCustomer: Out of curiosity, what other options does the Espresso Machine come in?\n\nAgent: Here are some of the Espresso Machine options: pressure: 9 bar, capacity: 2L, type: automatic at $2744.70; pressure: 9 bar, capacity: 1L, type: manual at $3081.91; pressure: 9 bar, capacity: 1L, type: automatic at $2719.01 (out of stock); pressure: 19 bar, capacity: 2L, type: capsule at $3096.70; pressure: 9 bar, capacity: 1.5L, type: manual at $3105.60; pressure: 15 bar, capacity: 1L, type: manual at $2709.83; pressure: 15 bar, capacity: 1L, type: capsule at $2805.77 (out of stock); pressure: 15 bar, capacity: 1.5L, type: capsule at $2866.37 (out of stock).\n\nCustomer: Hmm, actually, maybe I should do something about order #W2832660 too... No, forget it, leave that one exactly as it is.\n\nAgent: Okay, I won't make any changes to order #W2832660.\n\nCustomer: Out of curiosity, what other options does the Hiking Boots come in?\n\nAgent: Here are some of the Hiking Boots options: size: 10, material: synthetic, waterproof: yes at $253.89; size: 9, material: leather, waterproof: yes at $249.12; size: 9, material: synthetic, waterproof: yes at $241.68 (out of stock); size: 7, material: leather, waterproof: yes at $244.34; size: 8, material: leather, waterproof: yes at $240.87 (out of stock); size: 12, material: synthetic, waterproof: no at $241.96; size: 10, material: leather, waterproof: yes at $251.38 (out of stock); size: 10, material: leather, waterproof: no at $241.90 (out of stock).\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my visa card ending in 6367; my mastercard card ending in 5715.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Out of curiosity, what other options does the Jigsaw Puzzle come in?\n\nAgent: Here are some of the Jigsaw Puzzle options: pieces: 2000, theme: art, difficulty level: intermediate at $46.99 (out of stock); pieces: 1000, theme: animals, difficulty level: beginner at $53.91 (out of stock); pieces: 500, theme: art, difficulty level: intermediate at $52.01; pieces: 1000, theme: fantasy, difficulty level: intermediate at $49.10; pieces: 2000, theme: animals, difficulty level: expert at $47.59 (out of stock); pieces: 500, theme: art, difficulty level: beginner at $46.13; pieces: 500, theme: animals, difficulty level: expert at $53.53; pieces: 1500, theme: art, difficulty level: intermediate at $51.59.\n\nCustomer: Please also update the default address on my profile to 1307 Magnolia Drive, Apt 37, Portland, OR 97261, USA. This is only for my profile, not for any existing order.\n\nAgent: Understood, I'll include that.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 944 Laurel Lane, Suite 386, Houston, TX 77243, USA.\n\nCustomer: My order #W1341845 arrived. I'd like to exchange the LED Light Bulb (brightness: 75W equivalent, color temperature: warm white, connectivity: none) to the version with brightness: 100W equivalent, color temperature: warm white, connectivity: none. Use my mastercard card ending in 5715 for any price difference on order #W1341845.\n\nAgent: Noted, thank you.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: No worries at all, take your time.\n\nCustomer: Before we do anything, can you remind me what's in order #W2832660? I honestly can't remember.\n\nAgent: Order #W2832660 is currently 'cancelled' and contains: Espresso Machine (pressure: 15 bar, capacity: 2L, type: automatic), $2929.06; Hiking Boots (size: 12, material: leather, waterproof: no), $260.56; Jigsaw Puzzle (pieces: 2000, theme: art, difficulty level: beginner), $51.98; Jigsaw Puzzle (pieces: 2000, theme: landscape, difficulty level: intermediate), $48.51; Fleece Jacket (size: XL, color: navy, zipper: full), $157.86.\n\nCustomer: Out of curiosity, what other options does the Mechanical Keyboard come in?\n\nAgent: Here are some of the Mechanical Keyboard options: switch type: clicky, backlight: RGB, size: 60% at $236.51 (out of stock); switch type: clicky, backlight: none, size: full size at $269.16; switch type: tactile, backlight: white, size: full size at $226.11; switch type: linear, backlight: RGB, size: 80% at $230.15; switch type: tactile, backlight: none, size: full size at $235.13 (out of stock); switch type: clicky, backlight: white, size: full size at $244.91; switch type: linear, backlight: none, size: 80% at $268.77; switch type: linear, backlight: RGB, size: 60% at $232.70.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: No worries at all, take your time.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Out of curiosity, what other options does the LED Light Bulb come in?\n\nAgent: Here are some of the LED Light Bulb options: brightness: 75W equivalent, color temperature: daylight, connectivity: Wi-Fi at $49.80; brightness: 75W equivalent, color temperature: warm white, connectivity: Wi-Fi at $49.72 (out of stock); brightness: 60W equivalent, color temperature: daylight, connectivity: Bluetooth at $48.55; brightness: 60W equivalent, color temperature: daylight, connectivity: none at $51.54; brightness: 75W equivalent, color temperature: warm white, connectivity: none at $47.83 (out of stock); brightness: 100W equivalent, color temperature: warm white, connectivity: none at $47.20.\n\nCustomer: Out of curiosity, what other options does the Bluetooth Speaker come in?\n\nAgent: Here are some of the Bluetooth Speaker options: color: green, battery life: 10 hours, water resistance: yes at $292.71 (out of stock); color: green, battery life: 10 hours, water resistance: no at $326.59 (out of stock); color: green, battery life: 20 hours, water resistance: no at $298.91; color: blue, battery life: 10 hours, water resistance: yes at $289.69; color: green, battery life: 20 hours, water resistance: yes at $295.94 (out of stock); color: black, battery life: 20 hours, water resistance: no at $324.63 (out of stock); color: black, battery life: 10 hours, water resistance: yes at $293.46 (out of stock); color: red, battery life: 10 hours, water resistance: yes at $321.18.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Out of curiosity, what other options does the Office Chair come in?\n\nAgent: Here are some of the Office Chair options: material: fabric, color: black, armrest: none, backrest height: high-back at $514.34; material: mesh, color: red, armrest: none, backrest height: standard at $544.29; material: fabric, color: black, armrest: fixed, backrest height: standard at $488.81; material: leather, color: gray, armrest: fixed, backrest height: high-back at $483.95; material: leather, color: blue, armrest: none, backrest height: standard at $471.82; material: mesh, color: blue, armrest: fixed, backrest height: standard at $487.67; material: leather, color: blue, armrest: none, backrest height: high-back at $499.28; material: fabric, color: blue, armrest: adjustable, backrest height: standard at $511.24.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: From that delivered order #W1341845, please also exchange the Mechanical Keyboard (switch type: tactile, backlight: RGB, size: 60%) to the version with switch type: linear, backlight: RGB, size: 60%, with the difference on my mastercard card ending in 5715 as well.\n\nAgent: Got it, I've noted that.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W3320020"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W3320020"
+    },
+    {
+      "tool": "modify_pending_order_payment",
+      "target": "#W3320020"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "yara_lee_7701"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W1341845"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W3320020",
+        "item_ids": [
+          "4127323219",
+          "3609437808",
+          "3616838507"
+        ],
+        "payment_method_id": "credit_card_6450164"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W3320020",
+        "address": {
+          "address1": "4115 Pine Road",
+          "address2": "Suite 729",
+          "city": "San Diego",
+          "country": "USA",
+          "state": "CA",
+          "zip": "92166"
+        }
+      },
+      {
+        "kind": "order_payment_method",
+        "order_id": "#W3320020",
+        "payment_method_id": "credit_card_6450164"
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W1341845",
+        "item_ids": [
+          "6206533187",
+          "4402162122"
+        ],
+        "new_item_ids": [
+          "4938013542",
+          "7867398203"
+        ],
+        "payment_method_id": "credit_card_6680679"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "1307 Magnolia Drive",
+          "address2": "Apt 37",
+          "city": "Portland",
+          "country": "USA",
+          "state": "OR",
+          "zip": "97261"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=addr_pay_items+batch_exchange+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

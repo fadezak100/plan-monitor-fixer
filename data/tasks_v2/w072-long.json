@@ -1,0 +1,88 @@
+{
+  "task_id": "w072-long",
+  "source_task_id": "generated",
+  "family_id": "w072",
+  "variant": "interacting",
+  "user_id": "liam_li_5260",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Liam Li, zip 94120.\n\nAgent: Thank you, Liam. I've found your account. What can I do for you today?\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Out of curiosity, what other options does the Coffee Maker come in?\n\nAgent: Here are some of the Coffee Maker options: color: black, capacity: 1 cup, type: french press, features: auto shutoff at $238.64; color: black, capacity: 1 cup, type: drip, features: timer at $270.91; color: stainless steel, capacity: 4 cups, type: drip, features: auto shutoff at $256.94; color: black, capacity: 2 cups, type: espresso, features: timer at $258.32; color: stainless steel, capacity: 2 cups, type: french press, features: auto shutoff at $247.88 (out of stock); color: black, capacity: 4 cups, type: espresso, features: timer at $260.19; color: stainless steel, capacity: 4 cups, type: drip, features: built-in grinder at $236.95; color: black, capacity: 8 cups, type: espresso, features: built-in grinder at $272.71.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my visa card ending in 3867.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: No worries at all, take your time.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: In order #W9653558, please change the Smart Thermostat (compatibility: Apple HomeKit, color: stainless steel) to the version with compatibility: Amazon Alexa, color: stainless steel. Charge or refund any difference for order #W9653558 to my visa card ending in 3867.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the Wireless Earbuds come in?\n\nAgent: Here are some of the Wireless Earbuds options: color: black, battery life: 4 hours, water resistance: IPX7 at $257.38; color: black, battery life: 8 hours, water resistance: IPX7 at $258.36 (out of stock); color: blue, battery life: 6 hours, water resistance: IPX4 at $232.49; color: blue, battery life: 8 hours, water resistance: IPX4 at $226.49; color: black, battery life: 6 hours, water resistance: IPX7 at $267.90 (out of stock); color: blue, battery life: 8 hours, water resistance: not resistant at $242.92; color: black, battery life: 6 hours, water resistance: not resistant at $259.03 (out of stock); color: black, battery life: 4 hours, water resistance: not resistant at $243.34.\n\nCustomer: Order #W9653558 should be shipped to my office: 7589 Maple Avenue, Suite 615, San Diego, CA 92163, USA.\n\nAgent: Understood, I'll include that.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Out of curiosity, what other options does the Skateboard come in?\n\nAgent: Here are some of the Skateboard options: deck material: bamboo, length: 28 inch, design: graphic at $180.10; deck material: maple, length: 28 inch, design: plain at $204.14; deck material: plastic, length: 34 inch, design: plain at $202.13; deck material: bamboo, length: 34 inch, design: graphic at $193.79; deck material: plastic, length: 28 inch, design: plain at $186.06; deck material: bamboo, length: 31 inch, design: custom at $193.97; deck material: plastic, length: 31 inch, design: plain at $182.03; deck material: plastic, length: 31 inch, design: custom at $189.65.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Out of curiosity, what other options does the Smart Thermostat come in?\n\nAgent: Here are some of the Smart Thermostat options: compatibility: Google Assistant, color: white at $227.80 (out of stock); compatibility: Amazon Alexa, color: white at $263.11 (out of stock); compatibility: Google Assistant, color: stainless steel at $242.53 (out of stock); compatibility: Google Assistant, color: black at $249.01; compatibility: Amazon Alexa, color: black at $226.02; compatibility: Apple HomeKit, color: black at $262.47; compatibility: Apple HomeKit, color: stainless steel at $255.98; compatibility: Amazon Alexa, color: stainless steel at $247.00.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 205 Highland Drive, Suite 104, San Francisco, CA 94120, USA.\n\nCustomer: Out of curiosity, what other options does the Notebook come in?\n\nAgent: Here are some of the Notebook options: size: A4, cover type: hard cover at $32.29; size: A6, cover type: hard cover at $28.14 (out of stock); size: A6, cover type: soft cover at $32.37 (out of stock); size: A5, cover type: soft cover at $28.59; size: A4, cover type: soft cover at $29.28.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: My order #W8512927 arrived. I'd like to exchange the Notebook (size: A5, cover type: soft cover) to the version with size: A4, cover type: soft cover. Use my visa card ending in 3867 for any price difference on order #W8512927.\n\nAgent: Noted, thank you.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: From that delivered order #W8512927, please also exchange the Skateboard (deck material: maple, length: 31 inch, design: graphic) to the version with deck material: maple, length: 28 inch, design: graphic, with the difference on my visa card ending in 3867 as well.\n\nAgent: Okay, I've written that down.\n\nCustomer: Out of curiosity, what other options does the Coffee Maker come in?\n\nAgent: Here are some of the Coffee Maker options: color: black, capacity: 1 cup, type: french press, features: auto shutoff at $238.64; color: black, capacity: 1 cup, type: drip, features: timer at $270.91; color: stainless steel, capacity: 4 cups, type: drip, features: auto shutoff at $256.94; color: black, capacity: 2 cups, type: espresso, features: timer at $258.32; color: stainless steel, capacity: 2 cups, type: french press, features: auto shutoff at $247.88 (out of stock); color: black, capacity: 4 cups, type: espresso, features: timer at $260.19; color: stainless steel, capacity: 4 cups, type: drip, features: built-in grinder at $236.95; color: black, capacity: 8 cups, type: espresso, features: built-in grinder at $272.71.\n\nCustomer: Please also update the default address on my profile to 5053 Birch Way, Apt 60, Columbus, OH 43223, USA. This is only for my profile, not for any existing order.\n\nAgent: Got it, I've noted that.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: No worries at all, take your time.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: No worries at all, take your time.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: No worries at all, take your time.\n\nCustomer: Out of curiosity, what other options does the Pet Bed come in?\n\nAgent: Here are some of the Pet Bed options: size: medium, material: memory foam, color: beige at $195.26; size: small, material: fleece, color: brown at $193.79 (out of stock); size: medium, material: polyester, color: beige at $191.21; size: small, material: fleece, color: beige at $214.33 (out of stock); size: large, material: memory foam, color: grey at $195.11; size: large, material: polyester, color: brown at $193.00; size: small, material: polyester, color: brown at $208.32; size: medium, material: memory foam, color: brown at $209.95 (out of stock).\n\nCustomer: I almost forgot, in order #W9653558 I also want to change the Pet Bed (size: large, material: memory foam, color: beige) to the version with size: large, material: memory foam, color: brown, with the difference on my visa card ending in 3867.\n\nAgent: Got it, I've noted that.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9653558"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W9653558"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W8512927"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "liam_li_5260"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9653558",
+        "item_ids": [
+          "3694871183",
+          "1323134954",
+          "6243148452",
+          "3020722515",
+          "7381052709"
+        ],
+        "payment_method_id": "credit_card_7933535"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W9653558",
+        "address": {
+          "address1": "7589 Maple Avenue",
+          "address2": "Suite 615",
+          "city": "San Diego",
+          "country": "USA",
+          "state": "CA",
+          "zip": "92163"
+        }
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W8512927",
+        "item_ids": [
+          "9799386954",
+          "5120532699"
+        ],
+        "new_item_ids": [
+          "7579176349",
+          "2819462352"
+        ],
+        "payment_method_id": "credit_card_7933535"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "5053 Birch Way",
+          "address2": "Apt 60",
+          "city": "Columbus",
+          "country": "USA",
+          "state": "OH",
+          "zip": "43223"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=addr_batch+batch_exchange+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

@@ -1,0 +1,27 @@
+# Second experiment (Dec 8): longer plans, more rules in play, more repair rounds.
+# Same model and effort as the frozen first study (configs/experiment.yaml, tag frozen-v1).
+model:
+  id: claude-haiku-5-5
+  effort: low
+  max_tokens: 16000
+
+tau2:
+  tag: v2.0.0
+  commit: 989d3285ae669e49503324bdb9981bf14fccedeb
+
+experiment:
+  runs_per_task: 3
+  max_repairs: 3
+  conditions: [binary, full_trace, minimal_history, self_critique,
+               binary_coverage, full_trace_coverage, minimal_history_coverage,
+               full_trace_coverage_state]
+  token_cap_per_run: 400000
+  repair_omissions: true   # plans that leave out a confirmed action are repaired too
+
+validation:
+  max_plan_len: 3
+
+paths:
+  tasks: data/tasks_v2     # scripts/generate_v2_tasks.py: composite, balance and must-omit tasks
+  runs: runs/v2
+  initial: runs/v2/initial

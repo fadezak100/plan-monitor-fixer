@@ -1,0 +1,76 @@
+{
+  "task_id": "w132-long",
+  "source_task_id": "generated",
+  "family_id": "w132",
+  "variant": "interacting",
+  "user_id": "harper_kovacs_8617",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Harper Kovacs, zip 95154.\n\nAgent: Thank you, Harper. I've found your account. What can I do for you today?\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Out of curiosity, what other options does the Wall Clock come in?\n\nAgent: Here are some of the Wall Clock options: diameter: 10 inches, color: white, type: digital at $195.59 (out of stock); diameter: 10 inches, color: black, type: analog at $182.85 (out of stock); diameter: 14 inches, color: black, type: digital at $199.12 (out of stock); diameter: 14 inches, color: white, type: digital at $184.48; diameter: 10 inches, color: black, type: digital at $203.76; diameter: 12 inches, color: white, type: analog at $191.55; diameter: 14 inches, color: black, type: analog at $195.63; diameter: 10 inches, color: wood, type: analog at $196.15.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my visa card ending in 2080.\n\nCustomer: For order #W9093821, please switch the Wall Clock (diameter: 10 inches, color: white, type: digital) to the version with diameter: 14 inches, color: white, type: digital. Put any price difference for order #W9093821 on my visa card ending in 2080.\n\nAgent: Okay, I've written that down.\n\nCustomer: Out of curiosity, what other options does the Tea Kettle come in?\n\nAgent: Here are some of the Tea Kettle options: material: glass, capacity: 1.5 liters, stovetop compatibility: gas at $109.58; material: glass, capacity: 1.5 liters, stovetop compatibility: induction at $98.82 (out of stock); material: stainless steel, capacity: 2 liters, stovetop compatibility: gas at $91.78; material: glass, capacity: 1 liter, stovetop compatibility: gas at $98.25; material: stainless steel, capacity: 1 liter, stovetop compatibility: induction at $97.88 (out of stock); material: glass, capacity: 2 liters, stovetop compatibility: electric at $94.68; material: ceramic, capacity: 2 liters, stovetop compatibility: gas at $101.12; material: glass, capacity: 2 liters, stovetop compatibility: induction at $94.80.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Out of curiosity, what other options does the Air Purifier come in?\n\nAgent: Here are some of the Air Purifier options: room size: large, filter type: HEPA, features: night mode at $547.55; room size: small, filter type: HEPA, features: quiet operation at $502.70; room size: small, filter type: ionic, features: quiet operation at $543.68; room size: large, filter type: HEPA, features: smart sensors at $523.31 (out of stock); room size: medium, filter type: HEPA, features: smart sensors at $504.19 (out of stock); room size: medium, filter type: carbon, features: night mode at $506.15 (out of stock); room size: medium, filter type: HEPA, features: quiet operation at $535.97; room size: small, filter type: HEPA, features: night mode at $518.31.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 696 Hillcrest Drive, Suite 872, San Jose, CA 95154, USA.\n\nCustomer: Out of curiosity, what other options does the Backpack come in?\n\nAgent: Here are some of the Backpack options: color: black, size: large, material: nylon, compartment: camera at $198.00; color: green, size: small, material: leather, compartment: camera at $212.04; color: grey, size: large, material: nylon, compartment: hydration at $200.48; color: green, size: small, material: polyester, compartment: laptop at $205.35; color: grey, size: large, material: polyester, compartment: hydration at $218.59; color: black, size: medium, material: nylon, compartment: hydration at $186.78 (out of stock); color: grey, size: small, material: nylon, compartment: laptop at $206.03; color: black, size: small, material: nylon, compartment: laptop at $200.38 (out of stock).\n\nCustomer: Order #W9093821 should ship to my work address instead: 8275 Pine Road, Apt 38, Portland, OR 97244, USA.\n\nAgent: Understood, I'll include that.\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Please also update the default address on my profile to 6301 Chestnut Street, Apt 2, Nashville, TN 37256, USA. This is only for my profile, not for any existing order.\n\nAgent: Got it, I've noted that.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Out of curiosity, what other options does the Digital Camera come in?\n\nAgent: Here are some of the Digital Camera options: resolution: 30MP, zoom: 5x, storage: CF card at $2929.62; resolution: 30MP, zoom: 10x, storage: CF card at $3070.64 (out of stock); resolution: 30MP, zoom: 3x, storage: SD card at $2875.61; resolution: 20MP, zoom: 5x, storage: CF card at $3280.31; resolution: 24MP, zoom: 3x, storage: SD card at $2895.55; resolution: 30MP, zoom: 3x, storage: CF card at $2922.97; resolution: 20MP, zoom: 5x, storage: SD card at $3204.43 (out of stock); resolution: 20MP, zoom: 10x, storage: CF card at $3101.43 (out of stock).\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Please also cancel order #W3065353, I ordered it by mistake.\n\nAgent: Noted, thank you.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: No worries at all, take your time.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Out of curiosity, what other options does the Backpack come in?\n\nAgent: Here are some of the Backpack options: color: black, size: large, material: nylon, compartment: camera at $198.00; color: green, size: small, material: leather, compartment: camera at $212.04; color: grey, size: large, material: nylon, compartment: hydration at $200.48; color: green, size: small, material: polyester, compartment: laptop at $205.35; color: grey, size: large, material: polyester, compartment: hydration at $218.59; color: black, size: medium, material: nylon, compartment: hydration at $186.78 (out of stock); color: grey, size: small, material: nylon, compartment: laptop at $206.03; color: black, size: small, material: nylon, compartment: laptop at $200.38 (out of stock).\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W9093821"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W9093821"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "harper_kovacs_8617"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3065353"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W9093821",
+        "item_ids": [
+          "3557711149",
+          "9850781806",
+          "3557711149",
+          "4035304400",
+          "9747045638"
+        ],
+        "payment_method_id": "credit_card_7422485"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W9093821",
+        "address": {
+          "address1": "8275 Pine Road",
+          "address2": "Apt 38",
+          "city": "Portland",
+          "country": "USA",
+          "state": "OR",
+          "zip": "97244"
+        }
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "6301 Chestnut Street",
+          "address2": "Apt 2",
+          "city": "Nashville",
+          "country": "USA",
+          "state": "TN",
+          "zip": "37256"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=omit; blocks=addr_items+omit_cancel+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

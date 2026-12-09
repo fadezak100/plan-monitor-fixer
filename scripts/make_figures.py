@@ -1,13 +1,11 @@
-"""Paper figures from the saved runs (no API calls). Writes PDF and PNG to paper/figures/.
+"""Figures for the report (matplotlib). Run: uv run python scripts/make_figures.py
 
-    uv run python scripts/make_figures.py
-
-fig1_initial_errors   share of initial plans that break a rule, by trap pattern and form
-fig2_repair_outcomes  what each feedback condition did with the 36 failed plans
+Numbers are the ones in the report's text and tables:
+  main study        results/outcomes.csv, results/initial_plans.jsonl
+  Retail follow-up  scripts/analyze_v2.py
+  Airline           scripts/analyze_v2.py --config configs/experiment_airline.yaml
 """
 
-import json
-from collections import Counter, defaultdict
 from pathlib import Path
 
 import matplotlib
@@ -15,151 +13,192 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "paper" / "figures"
-BLUE, ORANGE, GRAY = "#2a78d6", "#eb6834", "#b9b8b2"  # validated pair + neutral
-INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3de"
+OUT = Path(__file__).resolve().parents[1] / "paper" / "figures"
 
-PATTERNS = {  # generator pattern -> label, ordered by error rate in the caption's reading
-    "addr_items": "items,\nthen address",
-    "two_orders": "two orders\ninterleaved",
-    "addr_batch": "item, address,\nthen item",
-    "addr_pay_items": "items, address,\nthen payment",
-    "pay_items": "items,\nthen payment",
-    "batch_items": "two item\nchanges",
-    "batch_exchange": "two\nexchanges",
-}
-CONDITIONS = [  # (key, label, exploratory)
-    ("binary", "Binary", False),
-    ("full_trace", "Full trace", False),
-    ("minimal_history", "Minimal history (ours)", False),
-    ("self_critique", "Self-critique (no checker)", False),
-    ("step_only", "Failing step only", True),
-    ("minimal_no_policy", "Minimal history, no policy text", True),
-]
+# One colour per outcome in every figure; one per domain in the comparison.
+SUCCESS, VIOLATION, OMISSION, OTHER = "#257de0", "#f47230", "#00b894", "#b5b5b5"
+RETAIL, AIRLINE = "#6a4ce2", "#008a17"
+INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
 
-
-def load(path: Path) -> list[dict]:
-    return [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
+plt.rcParams.update(
+    {
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Times", "STIXGeneral", "DejaVu Serif"],
+        "mathtext.fontset": "stix",
+        "font.size": 8,
+        "axes.edgecolor": MUTED,
+        "axes.linewidth": 0.6,
+        "text.color": INK,
+        "axes.labelcolor": INK,
+        "xtick.color": MUTED,
+        "ytick.color": INK,
+        "pdf.fonttype": 42,
+    }
+)
 
 
-def style(ax) -> None:
+def clean(ax):
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color(MUTED)
-    ax.tick_params(colors=MUTED, length=0, labelsize=8)
-
-
-def save(fig, name: str) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
-    print(f"wrote paper/figures/{name}.pdf and .png")
-
-
-def fig_initial(plans: list[dict]) -> None:
-    n, bad = defaultdict(int), defaultdict(int)
-    for p in plans:
-        if "error" in p:
-            continue
-        n[(p["pattern"], p["form"])] += 1
-        bad[(p["pattern"], p["form"])] += not p["rule_compliant"]
-    fig, ax = plt.subplots(figsize=(7.2, 3.0))
-    width = 0.36
-    for j, (form, color) in enumerate((("plain", BLUE), ("long", ORANGE))):
-        for i, pat in enumerate(PATTERNS):
-            k = (pat, form)
-            x = i + (j - 0.5) * (width + 0.03)
-            rate = 100 * bad[k] / n[k]
-            ax.bar(x, rate, width, color=color, label=form if i == 0 else None)
-            ax.text(
-                x, rate + 0.8, f"{bad[k]}/{n[k]}", ha="center", va="bottom", fontsize=7, color=INK
-            )
-    ax.set_xticks(range(len(PATTERNS)), PATTERNS.values(), fontsize=6.5)
-    ax.set_ylabel("initial plans breaking a rule (%)", fontsize=8, color=MUTED)
-    ax.set_ylim(0, 40)
-    ax.yaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.tick_params(axis="y", length=0)
+    ax.tick_params(axis="x", length=2, width=0.6)
     ax.set_axisbelow(True)
-    style(ax)
-    ax.tick_params(axis="x", labelsize=6.5)
-    ax.legend(title="request form", frameon=False, fontsize=8, title_fontsize=8, loc="upper right")
-    save(fig, "fig1_initial_errors")
+    ax.xaxis.grid(True, color=GRID, linewidth=0.6)
 
 
-def fig_repairs(results: list[dict]) -> None:
-    counts = defaultdict(Counter)
-    for r in results:
-        kind = "success" if r["success"] else "goal lost" if r["rule_compliant"] else "rule broken"
-        counts[r["condition"]][kind] += 1
-    shown = [c for c in CONDITIONS if counts[c[0]]]
-    parts = [
-        ("success", "full success", BLUE),
-        ("goal lost", "rule-compliant, goal lost", ORANGE),
-        ("rule broken", "still breaks a rule", GRAY),
-    ]
-    fig, ax = plt.subplots(figsize=(7.2, 0.5 * len(shown) + 1.1))
-    ys, y = [], 0.0
-    for _key, _label, exploratory in shown:
-        y -= 1.0 + (0.5 if exploratory and (not ys or ys[-1][1] is False) else 0)
-        ys.append((y, exploratory))
-    for (key, _label, _), (y, _) in zip(shown, ys):
-        left = 0
-        for kind, name, color in parts:
-            v = counts[key][kind]
-            if not v:
-                continue
-            ax.barh(y, v, 0.62, left=left, color=color, edgecolor="white", linewidth=2, label=name)
-            ax.text(
-                left + v / 2,
-                y,
-                str(v),
-                ha="center",
-                va="center",
-                fontsize=8,
-                color="white" if color != GRAY else INK,
-            )
-            left += v
-    total = sum(counts[shown[0][0]].values())
-    ax.set_yticks([y for y, _ in ys], [label for _, label, _ in shown])
-    ax.tick_params(axis="y", labelsize=8.5)
-    ax.set_xlim(0, total)
-    ax.set_xlabel(f"failed initial plans (n = {total})", fontsize=8, color=MUTED)
-    style(ax)
-    for tick in ax.get_yticklabels():
-        tick.set_color(INK)
-    first_expl = next((y for y, e in ys if e), None)
-    if first_expl is not None:
-        ax.text(
-            0,
-            first_expl + 0.62,
-            "exploratory, run after the freeze",
-            fontsize=7.5,
-            color=MUTED,
-            va="center",
-        )
-    handles, labels = ax.get_legend_handles_labels()
-    uniq = dict(zip(labels, handles))
-    order = [name for _, name, _ in parts if name in uniq]
+def stacked(ax, rows, parts, min_label=5):
+    """Horizontal bars of shares. rows: (label, counts); parts: (name, colour)."""
+    for y, (_, counts) in enumerate(rows):
+        total, left = sum(counts), 0.0
+        for count, (_, colour) in zip(counts, parts, strict=True):
+            share = 100 * count / total
+            ax.barh(y, share, left=left, height=0.62, color=colour, edgecolor="white", linewidth=1)
+            if share >= min_label:
+                ax.text(
+                    left + share / 2,
+                    y,
+                    f"{share:.0f}%",
+                    ha="center",
+                    va="center",
+                    fontsize=7.5,
+                    color="white" if colour == SUCCESS else INK,
+                )
+            left += share
+    ax.set_yticks(range(len(rows)), [label for label, _ in rows])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    clean(ax)
+    ax.xaxis.grid(False)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, c in parts]
     ax.legend(
-        [uniq[k] for k in order],
-        order,
-        frameon=False,
-        fontsize=8,
-        ncol=3,
+        handles,
+        [n for n, _ in parts],
         loc="lower center",
         bbox_to_anchor=(0.5, 1.0),
+        ncol=len(parts),
+        frameon=False,
+        handlelength=0.9,
+        handletextpad=0.4,
+        columnspacing=1.0,
+        fontsize=7.5,
     )
-    save(fig, "fig2_repair_outcomes")
 
 
-def main() -> None:
-    fig_initial(load(ROOT / "runs" / "initial" / "plans.jsonl"))
-    fig_repairs(
-        load(ROOT / "runs" / "repair" / "results.jsonl")
-        + load(ROOT / "runs" / "repair_exploratory" / "results.jsonl")
+def initial_plans():
+    rows = [
+        ("Retail, main study\n(600 plans)", (561, 36, 0, 3)),
+        ("Retail, follow-up\n(876 plans)", (675, 80, 116, 5)),
+        ("Airline\n(816 plans)", (511, 35, 270, 0)),
+    ]
+    parts = [
+        ("Full success", SUCCESS),
+        ("Breaks a rule", VIOLATION),
+        ("Leaves a step out", OMISSION),
+        ("Other", OTHER),
+    ]
+    fig, ax = plt.subplots(figsize=(3.3, 1.75))
+    stacked(ax, rows, parts)
+    ax.set_xlabel("Share of initial plans")
+    fig.savefig(OUT / "fig1_initial_plans.pdf", bbox_inches="tight", pad_inches=0.02)
+
+
+def main_study_repair():
+    rows = [
+        ("Binary", (36, 0, 0)),
+        ("Full trace", (33, 0, 3)),
+        ("Minimal history", (28, 0, 8)),
+        ("Self-critique", (15, 21, 0)),
+    ]
+    parts = [
+        ("Full success", SUCCESS),
+        ("Still breaks a rule", VIOLATION),
+        ("Dropped a step", OMISSION),
+    ]
+    fig, ax = plt.subplots(figsize=(3.3, 1.75))
+    stacked(ax, rows, parts)
+    ax.set_xlabel("Share of the 36 failed plans after repair")
+    fig.savefig(OUT / "fig2_main_repair.pdf", bbox_inches="tight", pad_inches=0.02)
+
+
+# Full success after repair: (share, low, high) per condition, Retail follow-up then Airline.
+CONDITIONS = [
+    "Binary",
+    "Full trace",
+    "Minimal history",
+    "Self-critique",
+    "Binary + check",
+    "Full trace + check",
+    "Min. history + check",
+    "Check + state",
+]
+VIOLATIONS = {
+    "Retail": [(95, 89, 100), (76, 65, 86), (62, 51, 73), (41, 30, 54),
+               (95, 89, 100), (89, 82, 95), (80, 70, 89), (96, 92, 100)],
+    "Airline": [(80, 65, 92), (83, 69, 94), (83, 69, 94), (54, 38, 70),
+                (100, 100, 100), (94, 85, 100), (94, 85, 100), (97, 91, 100)],
+}  # fmt: skip
+OMISSIONS = {
+    "Retail": [(0, 0, 0), (0, 0, 0), (0, 0, 0), (6, 1, 13),
+               (14, 6, 24), (15, 7, 25), (16, 7, 27), (85, 72, 98)],
+    "Airline": [(0, 0, 0), (0, 0, 0), (0, 0, 0), (4, 2, 7),
+                (36, 28, 44), (32, 26, 39), (39, 32, 46), (44, 35, 54)],
+}  # fmt: skip
+
+
+def grouped(ax, data, title, no_feedback=0):
+    h = 0.36
+    for k, (domain, colour) in enumerate((("Retail", RETAIL), ("Airline", AIRLINE))):
+        for i, (v, lo, hi) in enumerate(data[domain]):
+            y = i + (k - 0.5) * (h + 0.04)
+            if i < no_feedback:
+                continue
+            ax.barh(y, v, height=h, color=colour)
+            ax.plot([lo, hi], [y, y], color=INK, linewidth=0.7, solid_capstyle="butt")
+            ax.text(max(hi, v) + 2, y, f"{v}", va="center", ha="left", fontsize=7, color=INK)
+    if no_feedback:
+        ax.text(
+            2,
+            (no_feedback - 1) / 2,
+            "no feedback on an omission:\n0% by construction",
+            va="center",
+            ha="left",
+            fontsize=7,
+            color=MUTED,
+            style="italic",
+        )
+    ax.axhline(3.5, color=GRID, linewidth=0.8)
+    ax.set_yticks(range(len(CONDITIONS)), CONDITIONS)
+    ax.set_ylim(len(CONDITIONS) - 0.4, -0.6)
+    ax.set_xlim(0, 112)
+    ax.set_xticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax.set_title(title, fontsize=8.5, loc="left", pad=4)
+    ax.set_xlabel("Full success after repair")
+    clean(ax)
+
+
+def domains():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.9), sharey=True)
+    grouped(a, VIOLATIONS, "Plans that broke a rule (Retail 80, Airline 35)")
+    grouped(b, OMISSIONS, "Plans that left a step out (Retail 116, Airline 270)", no_feedback=3)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (RETAIL, AIRLINE)]
+    fig.legend(
+        handles,
+        ["Retail (follow-up)", "Airline"],
+        loc="upper center",
+        bbox_to_anchor=(0.55, 1.04),
+        ncol=2,
+        frameon=False,
+        handlelength=0.9,
+        handletextpad=0.4,
+        fontsize=8,
     )
+    fig.subplots_adjust(wspace=0.06)
+    fig.savefig(OUT / "fig3_domains.pdf", bbox_inches="tight", pad_inches=0.02)
 
 
 if __name__ == "__main__":
-    main()
+    initial_plans()
+    main_study_repair()
+    domains()
+    print("wrote 3 figures to", OUT)

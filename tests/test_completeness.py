@@ -104,3 +104,12 @@ def test_saved_results_coverage_separates_dropped_steps_from_successes():
     # 26 goal-lost repairs (all flagged) + 3 initial plans with a wrong argument (not flagged)
     assert flagged[False] == [29, 26]
     assert match == {"identical": 729, "reordered": 1, "different": 0}
+
+
+def test_applicable_drops_requests_the_starting_status_rules_out(state):
+    """A confirmed cancel of a delivered order can never run (R1), so it is not 'missing'."""
+    from planfix.checker.coverage import applicable
+
+    confirmed = [("cancel_pending_order", "#D"), ("cancel_pending_order", "#P"),
+                 ("modify_user_address", state.user_id)]
+    assert applicable(confirmed, state) == confirmed[1:]

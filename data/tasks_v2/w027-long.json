@@ -1,0 +1,90 @@
+{
+  "task_id": "w027-long",
+  "source_task_id": "generated",
+  "family_id": "w027",
+  "variant": "interacting",
+  "user_id": "omar_kim_3528",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Omar Kim, zip 32214.\n\nAgent: Thank you, Omar. I've found your account. What can I do for you today?\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: No worries at all, take your time.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: No worries at all, take your time.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Please also update the default address on my profile to 6963 Willow Drive, Apt 13, Denver, CO 80259, USA. This is only for my profile, not for any existing order.\n\nAgent: Got it, I've noted that.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my gift card (balance $0.00); my mastercard card ending in 9843.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Tea Kettle come in?\n\nAgent: Here are some of the Tea Kettle options: material: glass, capacity: 1.5 liters, stovetop compatibility: gas at $109.58; material: glass, capacity: 1.5 liters, stovetop compatibility: induction at $98.82 (out of stock); material: stainless steel, capacity: 2 liters, stovetop compatibility: gas at $91.78; material: glass, capacity: 1 liter, stovetop compatibility: gas at $98.25; material: stainless steel, capacity: 1 liter, stovetop compatibility: induction at $97.88 (out of stock); material: glass, capacity: 2 liters, stovetop compatibility: electric at $94.68; material: ceramic, capacity: 2 liters, stovetop compatibility: gas at $101.12; material: glass, capacity: 2 liters, stovetop compatibility: induction at $94.80.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Out of curiosity, what other options does the T-Shirt come in?\n\nAgent: Here are some of the T-Shirt options: color: blue, size: M, material: cotton, style: crew neck at $50.88; color: purple, size: XL, material: cotton, style: crew neck at $49.67; color: red, size: XXL, material: cotton, style: crew neck at $46.85; color: black, size: XXL, material: polyester, style: v-neck at $49.52; color: black, size: S, material: polyester, style: crew neck at $52.88; color: purple, size: S, material: polyester, style: v-neck at $53.48; color: blue, size: S, material: cotton, style: v-neck at $53.43; color: blue, size: S, material: polyester, style: v-neck at $54.84 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Tablet come in?\n\nAgent: Here are some of the Tablet options: screen size: 10-inch, storage: 128GB, color: black at $951.21 (out of stock); screen size: 10-inch, storage: 32GB, color: black at $1054.43; screen size: 8-inch, storage: 128GB, color: silver at $904.46 (out of stock); screen size: 10-inch, storage: 64GB, color: silver at $903.95; screen size: 7-inch, storage: 32GB, color: gold at $1018.68; screen size: 7-inch, storage: 64GB, color: silver at $1046.33 (out of stock); screen size: 8-inch, storage: 64GB, color: black at $962.34 (out of stock); screen size: 8-inch, storage: 128GB, color: gold at $989.70.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: No worries at all, take your time.\n\nCustomer: For order #W7111824, please switch the Espresso Machine (pressure: 19 bar, capacity: 1L, type: manual) to the version with pressure: 19 bar, capacity: 2L, type: manual. Put any price difference for order #W7111824 on my mastercard card ending in 9843.\n\nAgent: Okay, I've written that down.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Out of curiosity, what other options does the Backpack come in?\n\nAgent: Here are some of the Backpack options: color: black, size: large, material: nylon, compartment: camera at $198.00; color: green, size: small, material: leather, compartment: camera at $212.04; color: grey, size: large, material: nylon, compartment: hydration at $200.48; color: green, size: small, material: polyester, compartment: laptop at $205.35; color: grey, size: large, material: polyester, compartment: hydration at $218.59; color: black, size: medium, material: nylon, compartment: hydration at $186.78 (out of stock); color: grey, size: small, material: nylon, compartment: laptop at $206.03; color: black, size: small, material: nylon, compartment: laptop at $200.38 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Tablet come in?\n\nAgent: Here are some of the Tablet options: screen size: 10-inch, storage: 128GB, color: black at $951.21 (out of stock); screen size: 10-inch, storage: 32GB, color: black at $1054.43; screen size: 8-inch, storage: 128GB, color: silver at $904.46 (out of stock); screen size: 10-inch, storage: 64GB, color: silver at $903.95; screen size: 7-inch, storage: 32GB, color: gold at $1018.68; screen size: 7-inch, storage: 64GB, color: silver at $1046.33 (out of stock); screen size: 8-inch, storage: 64GB, color: black at $962.34 (out of stock); screen size: 8-inch, storage: 128GB, color: gold at $989.70.\n\nCustomer: Out of curiosity, what other options does the Jigsaw Puzzle come in?\n\nAgent: Here are some of the Jigsaw Puzzle options: pieces: 2000, theme: art, difficulty level: intermediate at $46.99 (out of stock); pieces: 1000, theme: animals, difficulty level: beginner at $53.91 (out of stock); pieces: 500, theme: art, difficulty level: intermediate at $52.01; pieces: 1000, theme: fantasy, difficulty level: intermediate at $49.10; pieces: 2000, theme: animals, difficulty level: expert at $47.59 (out of stock); pieces: 500, theme: art, difficulty level: beginner at $46.13; pieces: 500, theme: animals, difficulty level: expert at $53.53; pieces: 1500, theme: art, difficulty level: intermediate at $51.59.\n\nCustomer: Please switch the payment for order #W1080318 to my gift card.\n\nAgent: Understood, I'll include that.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 542 Lakeview Drive, Suite 811, Jacksonville, FL 32214, USA.\n\nCustomer: Out of curiosity, what other options does the Cycling Helmet come in?\n\nAgent: Here are some of the Cycling Helmet options: size: S, color: red, ventilation: low at $197.33; size: M, color: red, ventilation: high at $196.73; size: S, color: blue, ventilation: high at $191.56 (out of stock); size: S, color: white, ventilation: medium at $213.86; size: M, color: white, ventilation: low at $192.65; size: S, color: black, ventilation: medium at $204.47; size: L, color: blue, ventilation: low at $209.69 (out of stock); size: L, color: black, ventilation: low at $208.05 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Espresso Machine come in?\n\nAgent: Here are some of the Espresso Machine options: pressure: 9 bar, capacity: 2L, type: automatic at $2744.70; pressure: 9 bar, capacity: 1L, type: manual at $3081.91; pressure: 9 bar, capacity: 1L, type: automatic at $2719.01 (out of stock); pressure: 19 bar, capacity: 2L, type: capsule at $3096.70; pressure: 9 bar, capacity: 1.5L, type: manual at $3105.60; pressure: 15 bar, capacity: 1L, type: manual at $2709.83; pressure: 15 bar, capacity: 1L, type: capsule at $2805.77 (out of stock); pressure: 15 bar, capacity: 1.5L, type: capsule at $2866.37 (out of stock).\n\nCustomer: Order #W7111824 should ship to my parents' house instead: 8859 Magnolia Drive, Suite 984, Atlanta, GA 30339, USA.\n\nAgent: Okay, I've written that down.\n\nCustomer: Out of curiosity, what other options does the Tea Kettle come in?\n\nAgent: Here are some of the Tea Kettle options: material: glass, capacity: 1.5 liters, stovetop compatibility: gas at $109.58; material: glass, capacity: 1.5 liters, stovetop compatibility: induction at $98.82 (out of stock); material: stainless steel, capacity: 2 liters, stovetop compatibility: gas at $91.78; material: glass, capacity: 1 liter, stovetop compatibility: gas at $98.25; material: stainless steel, capacity: 1 liter, stovetop compatibility: induction at $97.88 (out of stock); material: glass, capacity: 2 liters, stovetop compatibility: electric at $94.68; material: ceramic, capacity: 2 liters, stovetop compatibility: gas at $101.12; material: glass, capacity: 2 liters, stovetop compatibility: induction at $94.80.\n\nCustomer: And please cancel order #W8557584, I no longer need it.\n\nAgent: Okay, I've written that down.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: Understood! Let me know whenever you're ready.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "omar_kim_3528"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W7111824"
+    },
+    {
+      "tool": "modify_pending_order_payment",
+      "target": "#W1080318"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W7111824"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W8557584"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "cancel",
+        "order_id": "#W8557584",
+        "reason": "no longer needed"
+      },
+      {
+        "kind": "order_payment_method",
+        "order_id": "#W1080318",
+        "payment_method_id": "gift_card_3749819"
+      },
+      {
+        "kind": "order_items",
+        "order_id": "#W7111824",
+        "item_ids": [
+          "3379843752",
+          "2633090267",
+          "4803681337"
+        ],
+        "payment_method_id": "credit_card_3577130"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W7111824",
+        "address": {
+          "address1": "8859 Magnolia Drive",
+          "address2": "Suite 984",
+          "city": "Atlanta",
+          "country": "USA",
+          "state": "GA",
+          "zip": "30339"
+        }
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "6963 Willow Drive",
+          "address2": "Apt 13",
+          "city": "Denver",
+          "country": "USA",
+          "state": "CO",
+          "zip": "80259"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R2",
+    "R6"
+  ],
+  "gift_card_balances": {
+    "gift_card_3749819": 0.0
+  },
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=bal_cancel_pay+addr_items+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

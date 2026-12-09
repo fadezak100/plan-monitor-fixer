@@ -27,7 +27,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from planfix.checker.simulate import Trace, simulate
-from planfix.eval.tau_oracle import execute, fresh_db, gold_write_calls, source_tasks
+from planfix.eval.tau_oracle import execute, gold_write_calls, source_tasks, task_db
 from planfix.model.actions import ToolCall
 from planfix.model.state import from_tau2_db
 from planfix.tasks.schema import AdaptedTask
@@ -36,14 +36,18 @@ ONE_SHOT = ("modify_pending_order_items", "exchange_delivered_order_items")
 PAYS = (*ONE_SHOT, "return_delivered_order_items", "modify_pending_order_payment")
 REASONS = ("no longer needed", "ordered by mistake")
 
-GENERATED_PLANS = Path(__file__).resolve().parents[3] / "data" / "tasks_gen_plans.json"
+DATA = Path(__file__).resolve().parents[3] / "data"
 
 Verdict = frozenset[tuple[int, str]]
 
 
 @lru_cache(maxsize=1)
 def _generated_plans() -> dict[str, dict]:
-    return json.loads(GENERATED_PLANS.read_text())
+    """Reference and mention-order plans of every generated task set, by family id."""
+    out: dict[str, dict] = {}
+    for path in sorted(DATA.glob("tasks*_plans.json")):
+        out.update(json.loads(path.read_text()))
+    return out
 
 
 def base_calls(task: AdaptedTask) -> list[ToolCall]:
@@ -56,7 +60,7 @@ def base_calls(task: AdaptedTask) -> list[ToolCall]:
 
 
 def alphabet(task: AdaptedTask) -> list[ToolCall]:
-    db = fresh_db()
+    db = task_db(task)
     user = db.users[task.user_id]
     gold = base_calls(task)
     out: list[ToolCall] = []
@@ -113,7 +117,7 @@ def plans(actions: list[ToolCall], k: int) -> Iterator[list[ToolCall]]:
 
 
 def checker_verdict(task: AdaptedTask, plan: list[ToolCall]) -> tuple[Verdict, Trace]:
-    state = from_tau2_db(fresh_db(), task.user_id, task.confirmation_pairs())
+    state = from_tau2_db(task_db(task), task.user_id, task.confirmation_pairs())
     trace = simulate(plan, state)
     return frozenset((v.step, v.rule_id) for v in trace.violations), trace
 
@@ -143,7 +147,7 @@ class Mismatch:
 
 
 def against_refspec(task: AdaptedTask, k: int, check: RefspecCheck) -> tuple[int, list[Mismatch]]:
-    db_json = fresh_db().model_dump(mode="json")
+    db_json = task_db(task).model_dump(mode="json")
     n, bad = 0, []
     for plan in plans(alphabet(task), k):
         n += 1
@@ -179,7 +183,7 @@ def _documented(trace: Trace, step: int) -> bool:
 
 def against_tau2(task: AdaptedTask, plan: list[ToolCall]) -> Mismatch | None:
     _, trace = checker_verdict(task, plan)
-    _, errors = execute(plan)
+    _, errors = execute(plan, task_db(task))
     tau_rejected = {s for s, _ in errors}
     for s in trace.steps:
         mine = bool(s.violations)

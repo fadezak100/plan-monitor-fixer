@@ -1,0 +1,92 @@
+{
+  "task_id": "w100-long",
+  "source_task_id": "generated",
+  "family_id": "w100",
+  "variant": "interacting",
+  "user_id": "olivia_smith_5265",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Olivia Smith, zip 80216.\n\nAgent: Thank you, Olivia. I've found your account. What can I do for you today?\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Gaming Mouse come in?\n\nAgent: Here are some of the Gaming Mouse options: color: white, sensor type: optical, connectivity: wireless at $143.15; color: black, sensor type: laser, connectivity: wireless at $150.58; color: white, sensor type: laser, connectivity: wireless at $138.47 (out of stock); color: black, sensor type: laser, connectivity: wired at $162.15; color: white, sensor type: optical, connectivity: wired at $137.22; color: RGB, sensor type: laser, connectivity: wired at $138.73 (out of stock); color: black, sensor type: optical, connectivity: wired at $137.32; color: RGB, sensor type: optical, connectivity: wired at $158.89 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Action Camera come in?\n\nAgent: Here are some of the Action Camera options: resolution: 4K, waterproof: yes, color: black at $466.75; resolution: 5K, waterproof: no, color: silver at $503.58 (out of stock); resolution: 5K, waterproof: yes, color: silver at $497.39 (out of stock); resolution: 1080p, waterproof: yes, color: black at $503.51; resolution: 4K, waterproof: no, color: black at $522.86 (out of stock); resolution: 4K, waterproof: yes, color: silver at $481.50; resolution: 5K, waterproof: no, color: black at $523.66; resolution: 1080p, waterproof: no, color: black at $466.76 (out of stock).\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Please also update the default address on my profile to 5540 Magnolia Drive, Apt 58, Nashville, TN 37221, USA. This is only for my profile, not for any existing order.\n\nAgent: Okay, I've written that down.\n\nCustomer: Out of curiosity, what other options does the Desk Lamp come in?\n\nAgent: Here are some of the Desk Lamp options: color: white, brightness: high, power source: USB at $164.28; color: white, brightness: high, power source: AC adapter at $138.07 (out of stock); color: black, brightness: high, power source: AC adapter at $154.17; color: white, brightness: high, power source: battery at $144.07 (out of stock); color: black, brightness: medium, power source: AC adapter at $135.24; color: silver, brightness: medium, power source: USB at $164.97; color: black, brightness: medium, power source: USB at $158.41; color: silver, brightness: low, power source: AC adapter at $143.02.\n\nCustomer: Out of curiosity, what other options does the Coffee Maker come in?\n\nAgent: Here are some of the Coffee Maker options: color: black, capacity: 1 cup, type: french press, features: auto shutoff at $238.64; color: black, capacity: 1 cup, type: drip, features: timer at $270.91; color: stainless steel, capacity: 4 cups, type: drip, features: auto shutoff at $256.94; color: black, capacity: 2 cups, type: espresso, features: timer at $258.32; color: stainless steel, capacity: 2 cups, type: french press, features: auto shutoff at $247.88 (out of stock); color: black, capacity: 4 cups, type: espresso, features: timer at $260.19; color: stainless steel, capacity: 4 cups, type: drip, features: built-in grinder at $236.95; color: black, capacity: 8 cups, type: espresso, features: built-in grinder at $272.71.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Out of curiosity, what other options does the Tea Kettle come in?\n\nAgent: Here are some of the Tea Kettle options: material: glass, capacity: 1.5 liters, stovetop compatibility: gas at $109.58; material: glass, capacity: 1.5 liters, stovetop compatibility: induction at $98.82 (out of stock); material: stainless steel, capacity: 2 liters, stovetop compatibility: gas at $91.78; material: glass, capacity: 1 liter, stovetop compatibility: gas at $98.25; material: stainless steel, capacity: 1 liter, stovetop compatibility: induction at $97.88 (out of stock); material: glass, capacity: 2 liters, stovetop compatibility: electric at $94.68; material: ceramic, capacity: 2 liters, stovetop compatibility: gas at $101.12; material: glass, capacity: 2 liters, stovetop compatibility: induction at $94.80.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Garden Hose come in?\n\nAgent: Here are some of the Garden Hose options: length: 25ft, material: rubber, color: green at $96.35 (out of stock); length: 50ft, material: vinyl, color: green at $96.42 (out of stock); length: 100ft, material: latex, color: blue at $98.61; length: 25ft, material: vinyl, color: blue at $90.43; length: 100ft, material: rubber, color: black at $95.39 (out of stock); length: 25ft, material: vinyl, color: green at $97.35; length: 50ft, material: latex, color: black at $102.90; length: 50ft, material: rubber, color: green at $96.51 (out of stock).\n\nCustomer: Out of curiosity, what other options does the Luggage Set come in?\n\nAgent: Here are some of the Luggage Set options: piece count: 2-piece, color: silver, material: hardshell at $514.72 (out of stock); piece count: 3-piece, color: silver, material: softshell at $466.47 (out of stock); piece count: 4-piece, color: blue, material: softshell at $501.65; piece count: 3-piece, color: black, material: softshell at $528.63 (out of stock); piece count: 3-piece, color: blue, material: softshell at $495.87; piece count: 4-piece, color: red, material: hardshell at $452.62; piece count: 2-piece, color: red, material: hardshell at $532.58; piece count: 2-piece, color: black, material: softshell at $452.28.\n\nCustomer: Please also cancel order #W5202795, I no longer need it.\n\nAgent: Got it, I've noted that.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Out of curiosity, what other options does the Wristwatch come in?\n\nAgent: Here are some of the Wristwatch options: strap material: metal, dial color: black at $2127.62; strap material: silicone, dial color: white at $2009.03; strap material: leather, dial color: black at $1908.15; strap material: silicone, dial color: blue at $1944.02; strap material: leather, dial color: white at $1985.30; strap material: silicone, dial color: black at $2025.51; strap material: metal, dial color: white at $1822.82; strap material: metal, dial color: blue at $1925.16 (out of stock).\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: No worries at all, take your time.\n\nCustomer: My order #W5220869 arrived. I'd like to exchange the Tea Kettle (material: ceramic, capacity: 1.5 liters, stovetop compatibility: electric) to the version with material: ceramic, capacity: 1.5 liters, stovetop compatibility: induction. Use my mastercard card ending in 6034 for any price difference on order #W5220869.\n\nAgent: Noted, thank you.\n\nCustomer: Out of curiosity, what other options does the Backpack come in?\n\nAgent: Here are some of the Backpack options: color: black, size: large, material: nylon, compartment: camera at $198.00; color: green, size: small, material: leather, compartment: camera at $212.04; color: grey, size: large, material: nylon, compartment: hydration at $200.48; color: green, size: small, material: polyester, compartment: laptop at $205.35; color: grey, size: large, material: polyester, compartment: hydration at $218.59; color: black, size: medium, material: nylon, compartment: hydration at $186.78 (out of stock); color: grey, size: small, material: nylon, compartment: laptop at $206.03; color: black, size: small, material: nylon, compartment: laptop at $200.38 (out of stock).\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my mastercard card ending in 6034.\n\nCustomer: Out of curiosity, what other options does the Office Chair come in?\n\nAgent: Here are some of the Office Chair options: material: fabric, color: black, armrest: none, backrest height: high-back at $514.34; material: mesh, color: red, armrest: none, backrest height: standard at $544.29; material: fabric, color: black, armrest: fixed, backrest height: standard at $488.81; material: leather, color: gray, armrest: fixed, backrest height: high-back at $483.95; material: leather, color: blue, armrest: none, backrest height: standard at $471.82; material: mesh, color: blue, armrest: fixed, backrest height: standard at $487.67; material: leather, color: blue, armrest: none, backrest height: high-back at $499.28; material: fabric, color: blue, armrest: adjustable, backrest height: standard at $511.24.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 273 Highland Drive, Suite 953, Denver, CO 80216, USA.\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: From that delivered order #W5220869, please also exchange the Desk Lamp (color: black, brightness: low, power source: USB) to the version with color: black, brightness: medium, power source: USB, with the difference on my mastercard card ending in 6034 as well.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the Backpack come in?\n\nAgent: Here are some of the Backpack options: color: black, size: large, material: nylon, compartment: camera at $198.00; color: green, size: small, material: leather, compartment: camera at $212.04; color: grey, size: large, material: nylon, compartment: hydration at $200.48; color: green, size: small, material: polyester, compartment: laptop at $205.35; color: grey, size: large, material: polyester, compartment: hydration at $218.59; color: black, size: medium, material: nylon, compartment: hydration at $186.78 (out of stock); color: grey, size: small, material: nylon, compartment: laptop at $206.03; color: black, size: small, material: nylon, compartment: laptop at $200.38 (out of stock).\n\nCustomer: For order #W1974181, please switch the Bookshelf (material: glass, color: brown, height: 5 ft) to the version with material: wood, color: brown, height: 5 ft. Put any price difference for order #W1974181 on my mastercard card ending in 6034.\n\nAgent: Understood, I'll include that.\n\nCustomer: Out of curiosity, what other options does the Bookshelf come in?\n\nAgent: Here are some of the Bookshelf options: material: wood, color: white, height: 5 ft at $451.01; material: glass, color: white, height: 5 ft at $504.65; material: metal, color: brown, height: 6 ft at $471.77; material: glass, color: white, height: 4 ft at $531.22 (out of stock); material: glass, color: brown, height: 5 ft at $537.01; material: wood, color: black, height: 4 ft at $484.96; material: glass, color: white, height: 6 ft at $531.57; material: metal, color: black, height: 6 ft at $473.48.\n\nCustomer: Out of curiosity, what other options does the Laptop come in?\n\nAgent: Here are some of the Laptop options: screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: space grey at $2674.40 (out of stock); screen size: 15-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: space grey at $2520.52; screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: silver at $2346.49 (out of stock); screen size: 17-inch, processor: i7, ram: 32GB, storage: 1TB SSD, color: black at $2508.06; screen size: 13-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: silver at $2372.97 (out of stock); screen size: 13-inch, processor: i9, ram: 8GB, storage: 1TB SSD, color: space grey at $2548.73 (out of stock); screen size: 15-inch, processor: i9, ram: 32GB, storage: 512GB SSD, color: black at $2701.89; screen size: 15-inch, processor: i5, ram: 16GB, storage: 512GB SSD, color: space grey at $2291.87 (out of stock).\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: By the way, your website was a little slow for me this morning. I'm not sure if it was my internet or your site, but the product pages took a long time to load.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Order #W1974181 should ship to a friend's house instead: 9274 Chestnut Street, Suite 404, Portland, OR 97261, USA.\n\nAgent: Okay, I've written that down.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_user_address",
+      "target": "olivia_smith_5265"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W5202795"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W5220869"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W1974181"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W1974181"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W1974181",
+        "item_ids": [
+          "4241599783",
+          "3062461148",
+          "2244749153",
+          "8886009523"
+        ],
+        "payment_method_id": "credit_card_7971769"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W1974181",
+        "address": {
+          "address1": "9274 Chestnut Street",
+          "address2": "Suite 404",
+          "city": "Portland",
+          "country": "USA",
+          "state": "OR",
+          "zip": "97261"
+        }
+      },
+      {
+        "kind": "exchange",
+        "order_id": "#W5220869",
+        "item_ids": [
+          "8293778132",
+          "9190635437"
+        ],
+        "new_item_ids": [
+          "3312883418",
+          "6805564527"
+        ],
+        "payment_method_id": "credit_card_7971769"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "5540 Magnolia Drive",
+          "address2": "Apt 58",
+          "city": "Nashville",
+          "country": "USA",
+          "state": "TN",
+          "zip": "37221"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=composite; blocks=addr_items+batch_exchange+omit_cancel+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

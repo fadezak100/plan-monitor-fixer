@@ -1,0 +1,75 @@
+{
+  "task_id": "w123-long",
+  "source_task_id": "generated",
+  "family_id": "w123",
+  "variant": "interacting",
+  "user_id": "olivia_smith_8953",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Olivia Smith, zip 32177.\n\nAgent: Thank you, Olivia. I've found your account. What can I do for you today?\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: No worries at all, take your time.\n\nCustomer: I've been trying to get back into running, so I've been buying a bunch of random stuff to motivate myself. Whether it actually works is another question.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Out of curiosity, what other options does the Bicycle come in?\n\nAgent: Here are some of the Bicycle options: frame size: medium, color: green, type: road at $1917.21; frame size: large, color: red, type: mountain at $1902.67; frame size: small, color: red, type: mountain at $1814.72 (out of stock); frame size: medium, color: blue, type: road at $2195.04; frame size: medium, color: black, type: mountain at $2076.50.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: In order #W1348609, please change the Perfume (scent family: fresh, size: 50ml, gender: men) to the version with scent family: woody, size: 100ml, gender: men. Charge or refund any difference for order #W1348609 to my PayPal account.\n\nAgent: Got it, I've noted that.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: No worries at all, take your time.\n\nCustomer: Please also cancel order #W3794101, I ordered it by mistake.\n\nAgent: Got it, I've noted that.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: Out of curiosity, what other options does the Digital Camera come in?\n\nAgent: Here are some of the Digital Camera options: resolution: 30MP, zoom: 5x, storage: CF card at $2929.62; resolution: 30MP, zoom: 10x, storage: CF card at $3070.64 (out of stock); resolution: 30MP, zoom: 3x, storage: SD card at $2875.61; resolution: 20MP, zoom: 5x, storage: CF card at $3280.31; resolution: 24MP, zoom: 3x, storage: SD card at $2895.55; resolution: 30MP, zoom: 3x, storage: CF card at $2922.97; resolution: 20MP, zoom: 5x, storage: SD card at $3204.43 (out of stock); resolution: 20MP, zoom: 10x, storage: CF card at $3101.43 (out of stock).\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Funny story: the last package I got was left at my neighbor's door, and they opened it thinking it was theirs. Everything was fine, we laughed about it.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Out of curiosity, what other options does the Cycling Helmet come in?\n\nAgent: Here are some of the Cycling Helmet options: size: S, color: red, ventilation: low at $197.33; size: M, color: red, ventilation: high at $196.73; size: S, color: blue, ventilation: high at $191.56 (out of stock); size: S, color: white, ventilation: medium at $213.86; size: M, color: white, ventilation: low at $192.65; size: S, color: black, ventilation: medium at $204.47; size: L, color: blue, ventilation: low at $209.69 (out of stock); size: L, color: black, ventilation: low at $208.05 (out of stock).\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Order #W1348609 should be shipped to my sister's place: 4537 Chestnut Street, Apt 55, Austin, TX 78792, USA.\n\nAgent: Okay, I've written that down.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 915 Elm Street, Suite 995, Jacksonville, FL 32177, USA.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: Please also update the default address on my profile to 3134 Maple Avenue, Suite 993, Nashville, TN 37232, USA. This is only for my profile, not for any existing order.\n\nAgent: Got it, I've noted that.\n\nCustomer: Out of curiosity, what other options does the Perfume come in?\n\nAgent: Here are some of the Perfume options: scent family: fresh, size: 50ml, gender: men at $318.96; scent family: woody, size: 30ml, gender: men at $322.52; scent family: oriental, size: 30ml, gender: men at $298.52; scent family: woody, size: 50ml, gender: women at $290.25 (out of stock); scent family: woody, size: 100ml, gender: men at $312.04; scent family: oriental, size: 100ml, gender: men at $328.25; scent family: oriental, size: 30ml, gender: unisex at $289.66 (out of stock); scent family: fresh, size: 30ml, gender: men at $296.78 (out of stock).\n\nCustomer: I work night shifts at the hospital, so sorry if I'm slow to respond. I'm typing this on my break with a very large coffee.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my PayPal account.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nCustomer: Out of curiosity, what other options does the Skateboard come in?\n\nAgent: Here are some of the Skateboard options: deck material: bamboo, length: 28 inch, design: graphic at $180.10; deck material: maple, length: 28 inch, design: plain at $204.14; deck material: plastic, length: 34 inch, design: plain at $202.13; deck material: bamboo, length: 34 inch, design: graphic at $193.79; deck material: plastic, length: 28 inch, design: plain at $186.06; deck material: bamboo, length: 31 inch, design: custom at $193.97; deck material: plastic, length: 31 inch, design: plain at $182.03; deck material: plastic, length: 31 inch, design: custom at $189.65.\n\nCustomer: I almost forgot, in order #W1348609 I also want to change the Bicycle (frame size: large, color: red, type: mountain) to the version with frame size: medium, color: black, type: mountain, with the difference on my PayPal account.\n\nAgent: Noted, thank you.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_items",
+      "target": "#W1348609"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "target": "#W3794101"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W1348609"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "olivia_smith_8953"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "order_items",
+        "order_id": "#W1348609",
+        "item_ids": [
+          "2143041831",
+          "3399869890",
+          "6313971174",
+          "7195021808"
+        ],
+        "payment_method_id": "paypal_2076152"
+      },
+      {
+        "kind": "order_address",
+        "order_id": "#W1348609",
+        "address": {
+          "address1": "4537 Chestnut Street",
+          "address2": "Apt 55",
+          "city": "Austin",
+          "country": "USA",
+          "state": "TX",
+          "zip": "78792"
+        }
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "3134 Maple Avenue",
+          "address2": "Suite 993",
+          "city": "Nashville",
+          "country": "USA",
+          "state": "TN",
+          "zip": "37232"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=omit; blocks=addr_batch+omit_cancel+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

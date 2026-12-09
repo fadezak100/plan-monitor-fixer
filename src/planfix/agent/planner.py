@@ -9,6 +9,7 @@ from tau2.domains.retail.utils import RETAIL_POLICY_PATH
 
 from planfix.agent.llm import LLM, Usage
 from planfix.agent.plan_schema import Plan
+from planfix.domain import current
 from planfix.tasks.schema import AdaptedTask
 
 PROMPTS = Path(__file__).parent / "prompts"
@@ -59,8 +60,17 @@ def plan(
 ) -> tuple[Plan, Usage, list[dict]]:
     """Returns the plan, its token usage, and the conversation so far (the request and the
     model's answer); repair rounds extend it."""
-    messages = [{"role": "user", "content": user_prompt(task, db, show_confirmations)}]
+    dom = current()
+    prompt = (
+        dom.user_prompt(task, db)
+        if show_confirmations
+        else user_prompt(task, db, show_confirmations)
+    )
+    messages = [{"role": "user", "content": prompt}]
     result, usage, content = llm.parse(
-        system_prompt(), messages, Plan, tag={"stage": "plan", "task_id": task.task_id, "run": run}
+        dom.system_prompt(),
+        messages,
+        dom.plan_model,
+        tag={"stage": "plan", "task_id": task.task_id, "run": run},
     )
     return result, usage, [*messages, {"role": "assistant", "content": content}]

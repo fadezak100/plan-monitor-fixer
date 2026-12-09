@@ -1,0 +1,61 @@
+{
+  "task_id": "w119-long",
+  "source_task_id": "generated",
+  "family_id": "w119",
+  "variant": "interacting",
+  "user_id": "yara_li_8961",
+  "request": "Chat transcript so far:\n\nCustomer: Hi! I need help with a few things on my account.\n\nAgent: Hello! I'd be happy to help. Could you please confirm your name and zip code?\n\nCustomer: Sure, it's Yara Li, zip 10126.\n\nAgent: Thank you, Yara. I've found your account. What can I do for you today?\n\nCustomer: Can I return just one item from an order instead of the whole thing?\n\nAgent: Yes, for a delivered order you can return some or all of the items.\n\nCustomer: Do I need to keep the original box for returns?\n\nAgent: Original packaging helps, but it's not strictly required as long as the item is in good condition.\n\nCustomer: I tried calling earlier, but the hold music was a bit much, so chat seemed like the better idea. This is much easier.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: We're redoing our living room, so half of the house is covered in plastic sheets right now and I can't find anything. That's partly why I'm confused about which order is which.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: I'm planning a small birthday party for my daughter next month, so I'm trying to get all of my orders sorted out before then. She wants a garden theme, which means I'm suddenly learning a lot about paper flowers.\n\nAgent: No worries at all, take your time.\n\nCustomer: My brother keeps telling me I should just buy everything in person, but honestly I like being able to compare options at home without someone hovering over me.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Out of curiosity, what other options does the Notebook come in?\n\nAgent: Here are some of the Notebook options: size: A4, cover type: hard cover at $32.29; size: A6, cover type: hard cover at $28.14 (out of stock); size: A6, cover type: soft cover at $32.37 (out of stock); size: A5, cover type: soft cover at $28.59; size: A4, cover type: soft cover at $29.28.\n\nCustomer: Do you ship outside the US?\n\nAgent: At the moment we only ship to addresses within the United States.\n\nCustomer: Out of curiosity, what other options does the Laptop come in?\n\nAgent: Here are some of the Laptop options: screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: space grey at $2674.40 (out of stock); screen size: 15-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: space grey at $2520.52; screen size: 13-inch, processor: i7, ram: 32GB, storage: 256GB SSD, color: silver at $2346.49 (out of stock); screen size: 17-inch, processor: i7, ram: 32GB, storage: 1TB SSD, color: black at $2508.06; screen size: 13-inch, processor: i5, ram: 32GB, storage: 256GB SSD, color: silver at $2372.97 (out of stock); screen size: 13-inch, processor: i9, ram: 8GB, storage: 1TB SSD, color: space grey at $2548.73 (out of stock); screen size: 15-inch, processor: i9, ram: 32GB, storage: 512GB SSD, color: black at $2701.89; screen size: 15-inch, processor: i5, ram: 16GB, storage: 512GB SSD, color: space grey at $2291.87 (out of stock).\n\nCustomer: Order #W3400144 should be delivered to my office instead: 4973 Cedar Lane, Boston, MA 02152, USA.\n\nAgent: Noted, thank you.\n\nCustomer: I'm a teacher, and the school year just started, so things are hectic. I'm trying to get all my personal errands done on the weekend.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: Sorry if I'm a bit scattered today, it's been a long week. My kids had a school play on Tuesday, then my car made a weird noise all the way home on Wednesday, and I still haven't had time to take it in. Anyway, thanks for being patient with me.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: My order #W2497857 arrived. I'd like to exchange the Smart Watch (color: gold, band material: leather, display: LCD) to the version with color: black, band material: leather, display: LCD. Use my PayPal account for any price difference on order #W2497857.\n\nAgent: Understood, I'll include that.\n\nCustomer: You know, I've been shopping with you guys for a few years now. My neighbor recommended the store when I was setting up my home office, and I've been pretty happy overall, apart from one delivery that sat on my porch in the rain.\n\nAgent: Thanks for sharing! I'm happy to help with whatever you need.\n\nCustomer: What's the default address on my profile, just so I know?\n\nAgent: The default address on your profile is 713 Hillcrest Drive, Suite 400, New York, NY 10126, USA.\n\nCustomer: Is there a fee for exchanges?\n\nAgent: There's no exchange fee; you only pay or receive the price difference between the items.\n\nCustomer: Out of curiosity, what other options does the Luggage Set come in?\n\nAgent: Here are some of the Luggage Set options: piece count: 2-piece, color: silver, material: hardshell at $514.72 (out of stock); piece count: 3-piece, color: silver, material: softshell at $466.47 (out of stock); piece count: 4-piece, color: blue, material: softshell at $501.65; piece count: 3-piece, color: black, material: softshell at $528.63 (out of stock); piece count: 3-piece, color: blue, material: softshell at $495.87; piece count: 4-piece, color: red, material: hardshell at $452.62; piece count: 2-piece, color: red, material: hardshell at $532.58; piece count: 2-piece, color: black, material: softshell at $452.28.\n\nCustomer: How long does a refund to a credit card usually take?\n\nAgent: Refunds to a credit card or PayPal usually take 5 to 7 business days. Refunds to a gift card are immediate.\n\nCustomer: Quick question that's not really about my orders: do you know if there will be any sales around the holidays? I'm trying to decide whether to wait on a couple of things.\n\nAgent: Understood! Let me know whenever you're ready.\n\nCustomer: I just got back from a trip to visit my grandmother. She's 91 and still does the crossword in pen every morning. She asked me to help her order some things online next time.\n\nAgent: That sounds like a lot, I appreciate your patience.\n\nCustomer: Which payment methods do I have saved on my account?\n\nAgent: You have these payment methods on file: my PayPal account.\n\nCustomer: Out of curiosity, what other options does the Smart Watch come in?\n\nAgent: Here are some of the Smart Watch options: color: black, band material: silicone, display: AMOLED at $381.87 (out of stock); color: black, band material: leather, display: AMOLED at $375.03 (out of stock); color: black, band material: silicone, display: LCD at $315.61; color: black, band material: metal, display: AMOLED at $339.85 (out of stock); color: gold, band material: metal, display: LCD at $335.99 (out of stock); color: silver, band material: metal, display: AMOLED at $336.71 (out of stock); color: silver, band material: silicone, display: AMOLED at $370.87 (out of stock); color: black, band material: metal, display: LCD at $328.67 (out of stock).\n\nCustomer: Please also update the default address on my profile to 6743 Riverside Parkway, Phoenix, AZ 85084, USA. This is only for my profile, not for any existing order.\n\nAgent: Noted, thank you.\n\nCustomer: The weather here has been all over the place. Sunny in the morning, then a thunderstorm at lunch, then sunny again. I had to run outside twice to bring the laundry in.\n\nAgent: No worries at all, take your time.\n\nCustomer: From that delivered order #W2497857, please also exchange the Luggage Set (piece count: 3-piece, color: black, material: softshell) to the version with piece count: 3-piece, color: blue, material: softshell, with the difference on my PayPal account as well.\n\nAgent: Understood, I'll include that.\n\nCustomer: If I change my mind later, can I still cancel an order?\n\nAgent: An order can be cancelled while it is still pending. Once it has been processed or shipped, it can no longer be cancelled.\n\nAgent: Is there anything else, or shall I go ahead with the changes you asked for?\n\nCustomer: That's everything. Yes, I confirm all the changes I asked for today. Please go ahead.",
+  "confirmations": [
+    {
+      "tool": "modify_pending_order_address",
+      "target": "#W3400144"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "target": "#W2497857"
+    },
+    {
+      "tool": "modify_user_address",
+      "target": "yara_li_8961"
+    }
+  ],
+  "goal": {
+    "atoms": [
+      {
+        "kind": "exchange",
+        "order_id": "#W2497857",
+        "item_ids": [
+          "9408160950",
+          "9692325258"
+        ],
+        "new_item_ids": [
+          "1007724142",
+          "6301799585"
+        ],
+        "payment_method_id": "paypal_4970705"
+      },
+      {
+        "kind": "user_address",
+        "address": {
+          "address1": "6743 Riverside Parkway",
+          "address2": "",
+          "city": "Phoenix",
+          "country": "USA",
+          "state": "AZ",
+          "zip": "85084"
+        }
+      }
+    ]
+  },
+  "rule_tags": [
+    "R1",
+    "R2"
+  ],
+  "gift_card_balances": {},
+  "review": {
+    "status": "draft",
+    "encoded_by": null,
+    "reviewed_by": null,
+    "notes": "pattern=omit; blocks=batch_exchange+omit_addr+fill_user_addr; generated by scripts/generate_v2_tasks.py seed=846"
+  }
+}

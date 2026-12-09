@@ -193,7 +193,7 @@ def _check_gift_card_covers(c: _Check, pm, amount: float | None, what: str) -> N
         c.read(_k_balance(pm.id))
         if pm.balance < amount:
             c.fail(
-                "R4",
+                "R6",
                 f"gift card {pm.id} balance {pm.balance:.2f} cannot cover {what} {amount:.2f}",
                 _k_balance(pm.id),
             )

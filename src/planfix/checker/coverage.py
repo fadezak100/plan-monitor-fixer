@@ -13,13 +13,40 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from planfix.model.actions import ToolCall
+from planfix.model.actions import _REQUIRED_STATUS, ToolCall
+from planfix.model.state import State
 
 Pair = tuple[str, str]  # (tool, order id or user id)
 
 
 def target(call: ToolCall) -> str:
-    return call.args.get("order_id") or call.args.get("user_id") or ""
+    return (
+        call.args.get("order_id")
+        or call.args.get("reservation_id")
+        or call.args.get("user_id")
+        or ""
+    )
+
+
+def applicable(confirmed: Iterable[Pair], state: State) -> list[Pair]:
+    """Confirmed pairs that could be carried out at all from the starting state.
+
+    A customer can confirm something the policy never allows, such as cancelling a delivered
+    order (R1). The plan must leave that out, so the completeness check must not ask for it.
+    Only the starting status is used: an order that starts in the wrong status for a tool
+    can never reach the right one.
+    """
+    out = []
+    for tool, tgt in confirmed:
+        order = state.orders.get(tgt)
+        if (
+            order is not None
+            and tool in _REQUIRED_STATUS
+            and order.status != _REQUIRED_STATUS[tool]
+        ):
+            continue
+        out.append((tool, tgt))
+    return out
 
 
 def missing_confirmed(confirmed: Iterable[Pair], calls: Iterable[ToolCall]) -> list[Pair]:
