@@ -1,6 +1,6 @@
 # Agentic Tool-Use Plans Monitor and Fixer
 
-**Team:** Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy — CS846, Fall 2026
+**Team:** Fadi Zaqout, Mohammad Zakout, Mazen El Sedfy — CS846, Fall 2026
 
 ## Research question
 
@@ -618,6 +618,42 @@ Changed after the pilot, before the freeze:
    says the flights changed when they did not.
 3. More lock and comp families (the pilot had few rule violations): 136 families, the most
    the database supports with one family per customer.
+
+### Results (run Dec 8 at tag `frozen-airline`; `results/airline_analysis.txt`)
+
+Haiku 5.5, low effort, 272 tasks x 3 plans, 3 repair rounds, 8 conditions. Cost $3.83
+(816 planning calls, 3,711 repair calls). Rerun the analysis with
+`uv run python scripts/analyze_v2.py --config configs/experiment_airline.yaml`.
+
+Initial plans (816): 511 full success (63% [55, 70]), 35 rule violations (4%; 21 A6,
+14 A2), 270 omissions (33%). 267 of the omissions are the unlock block: the plan upgrades
+the cabin and leaves the flight change out (9 of 204 unlock-tier plans succeed). The lock
+tier had no rule violation.
+
+Full success after repair:
+
+| Condition | Violations (n=35, 29 families) | Omissions (n=270, 53 families) |
+|---|---|---|
+| binary | 80% [65, 92] | 0 |
+| full trace | 83% [69, 94] | 0 |
+| minimal history | 83% [69, 94] | 0 |
+| self-critique | 54% [38, 70] | 4% [2, 7] |
+| binary + check | 100% | 36% [28, 44] |
+| full trace + check | 94% [85, 100] | 32% [26, 39] |
+| minimal history + check | 94% [85, 100] | 39% [32, 46] |
+| check + state | 97% [91, 100] | 44% [35, 54] |
+
+* **H1 not supported.** Binary minus minimal history: -2.9 pp [-17.6, +11.8]. All three
+  lose steps (7, 6, 6 repairs end with a confirmed action missing). Small sample.
+* **H2 supported, small effect.** Check + state minus full trace + check: +11.9 pp
+  [+3.1, +20.7] (Retail: +70.7). Mixed families 62 vs 41 of 76; unlock tier 56 vs 45 of
+  193. In 150 of 270 repairs with the state the model returns the same plan every round.
+  The model's reasoning was not recorded, so the cause is unknown.
+* Held in both domains: checker beats self-critique (+25.7 pp [+5.7, +44.7] for binary);
+  the completeness check adds 11 to 20 pp on violations.
+* 9 repairs introduced a new rule violation (all conditions together).
+
+The report has these results as the section "Replication on a Second Domain: Airline".
 
 ## 17. Risks
 

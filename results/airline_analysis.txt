@@ -1,0 +1,106 @@
+model claude-haiku-5-5 effort low; 272 tasks, 136 families
+
+== initial plans: 816 plans, 0 unusable outputs ==
+  group                form   plans    success  violation   omission      other
+  unlock               plain    102    6   6%     1   1%    95  93%     0   0% 
+  unlock               long     102    3   3%     1   1%    98  96%     0   0% 
+  unlock               both     204    9   4%     2   1%   193  95%     0   0% 
+  lock                 plain     84   83  99%     0   0%     1   1%     0   0% 
+  lock                 long      84   84 100%     0   0%     0   0%     0   0% 
+  lock                 both     168  167  99%     0   0%     1   1%     0   0% 
+  comp                 plain    102   90  88%    12  12%     0   0%     0   0% 
+  comp                 long     102  100  98%     2   2%     0   0%     0   0% 
+  comp                 both     204  190  93%    14   7%     0   0%     0   0% 
+  mixed                plain    120   73  61%    13  11%    34  28%     0   0% 
+  mixed                long     120   72  60%     6   5%    42  35%     0   0% 
+  mixed                both     240  145  60%    19   8%    76  32%     0   0% 
+  all                  plain    408  252  62%    26   6%   130  32%     0   0% 
+  all                  long     408  259  63%     9   2%   140  34%     0   0% 
+  all                  both     816  511  63%    35   4%   270  33%     0   0% 
+  success      63% [ 55%,  70%]
+  violation     4% [  3%,   6%]
+  omission     33% [ 26%,  41%]
+  other         0% [  0%,   0%]
+  rules broken (plans): {'A2': 14, 'A6': 21}
+  calls per plan: mean 3.01, reference mean 3.46, max 5
+
+== repairs of plans that started with a violation: 35 plans, 29 families ==
+  condition                         full success  final: success/violation/omission/other  rounds  in-tok out-tok
+  binary                        80% [ 65%,  92%]    28 /   0 /   7 /   0                   1.14   11969    959
+  full_trace                    83% [ 69%,  94%]    29 /   0 /   6 /   0                   1.00   11169    425
+  minimal_history               83% [ 69%,  94%]    29 /   0 /   6 /   0                   1.00   10671    402
+  self_critique                 54% [ 38%,  70%]    19 /  13 /   3 /   0                   3.00   33440   1467
+  binary_coverage              100% [100%, 100%]    35 /   0 /   0 /   0                   1.29   13862   1011
+  full_trace_coverage           94% [ 85%, 100%]    33 /   0 /   2 /   0                   1.20   13659    555
+  minimal_history_coverage      94% [ 85%, 100%]    33 /   0 /   2 /   0                   1.29   14186    566
+  full_trace_coverage_state     97% [ 91%, 100%]    34 /   0 /   1 /   0                   1.17   13456    537
+  paired differences in full success (first minus second; * = interval excludes 0)
+    binary                      - full_trace                    -2.9 pp [-15.6, +9.1] 
+    binary                      - minimal_history               -2.9 pp [-17.6, +11.8] 
+    binary                      - self_critique                +25.7 pp [+5.7, +44.7]*
+    binary                      - binary_coverage              -20.0 pp [-35.3, -7.9]*
+    binary                      - full_trace_coverage          -14.3 pp [-27.8, -3.0]*
+    binary                      - minimal_history_coverage     -14.3 pp [-27.3, -2.9]*
+    binary                      - full_trace_coverage_state    -17.1 pp [-31.4, -5.6]*
+    full_trace                  - minimal_history               +0.0 pp [-8.6, +8.6] 
+    full_trace                  - self_critique                +28.6 pp [+8.6, +47.4]*
+    full_trace                  - binary_coverage              -17.1 pp [-31.4, -5.6]*
+    full_trace                  - full_trace_coverage          -11.4 pp [-23.5, -2.6]*
+    full_trace                  - minimal_history_coverage     -11.4 pp [-24.2, -2.6]*
+    full_trace                  - full_trace_coverage_state    -14.3 pp [-28.1, -2.9]*
+    minimal_history             - self_critique                +28.6 pp [+8.6, +47.5]*
+    minimal_history             - binary_coverage              -17.1 pp [-31.4, -5.6]*
+    minimal_history             - full_trace_coverage          -11.4 pp [-23.5, -2.6]*
+    minimal_history             - minimal_history_coverage     -11.4 pp [-23.5, -2.6]*
+    minimal_history             - full_trace_coverage_state    -14.3 pp [-27.8, -2.9]*
+    self_critique               - binary_coverage              -45.7 pp [-61.8, -30.3]*
+    self_critique               - full_trace_coverage          -40.0 pp [-55.6, -24.3]*
+    self_critique               - minimal_history_coverage     -40.0 pp [-55.3, -25.0]*
+    self_critique               - full_trace_coverage_state    -42.9 pp [-58.3, -27.3]*
+
+== repairs of plans that started with a omission: 270 plans, 53 families ==
+  condition                         full success  final: success/violation/omission/other  rounds  in-tok out-tok
+  binary                         0% [  0%,   0%]     0 /   0 / 270 /   0                   0.00       0      0
+  full_trace                     0% [  0%,   0%]     0 /   0 / 270 /   0                   0.00       0      0
+  minimal_history                0% [  0%,   0%]     0 /   0 / 270 /   0                   0.00       0      0
+  self_critique                  4% [  2%,   7%]    11 /   0 / 259 /   0                   3.00   32006    969
+  binary_coverage               36% [ 28%,  44%]    97 /   0 / 173 /   0                   2.39   25119    830
+  full_trace_coverage           32% [ 26%,  39%]    87 /   0 / 183 /   0                   2.43   25544    822
+  minimal_history_coverage      39% [ 32%,  46%]   105 /   0 / 165 /   0                   2.33   24505    818
+  full_trace_coverage_state     44% [ 35%,  54%]   119 /   0 / 151 /   0                   2.16   24007    792
+  paired differences in full success (first minus second; * = interval excludes 0)
+    binary                      - full_trace                    +0.0 pp [+0.0, +0.0] 
+    binary                      - minimal_history               +0.0 pp [+0.0, +0.0] 
+    binary                      - self_critique                 -4.1 pp [-6.8, -1.8]*
+    binary                      - binary_coverage              -35.9 pp [-44.4, -27.7]*
+    binary                      - full_trace_coverage          -32.2 pp [-39.4, -25.5]*
+    binary                      - minimal_history_coverage     -38.9 pp [-45.9, -31.9]*
+    binary                      - full_trace_coverage_state    -44.1 pp [-53.6, -34.7]*
+    full_trace                  - minimal_history               +0.0 pp [+0.0, +0.0] 
+    full_trace                  - self_critique                 -4.1 pp [-6.8, -1.8]*
+    full_trace                  - binary_coverage              -35.9 pp [-44.4, -27.7]*
+    full_trace                  - full_trace_coverage          -32.2 pp [-39.4, -25.5]*
+    full_trace                  - minimal_history_coverage     -38.9 pp [-45.9, -31.9]*
+    full_trace                  - full_trace_coverage_state    -44.1 pp [-53.6, -34.7]*
+    minimal_history             - self_critique                 -4.1 pp [-6.8, -1.8]*
+    minimal_history             - binary_coverage              -35.9 pp [-44.4, -27.7]*
+    minimal_history             - full_trace_coverage          -32.2 pp [-39.4, -25.5]*
+    minimal_history             - minimal_history_coverage     -38.9 pp [-45.9, -31.9]*
+    minimal_history             - full_trace_coverage_state    -44.1 pp [-53.6, -34.7]*
+    self_critique               - binary_coverage              -31.9 pp [-40.2, -23.9]*
+    self_critique               - full_trace_coverage          -28.1 pp [-35.0, -21.6]*
+    self_critique               - minimal_history_coverage     -34.8 pp [-42.0, -27.6]*
+    self_critique               - full_trace_coverage_state    -40.0 pp [-49.4, -30.8]*
+    full_trace_coverage         - minimal_history_coverage      -6.7 pp [-12.6, -0.7]*
+    full_trace_coverage         - full_trace_coverage_state    -11.9 pp [-20.7, -3.1]*
+  unlock: binary 0/193, full_trace 0/193, minimal_history 0/193, self_critique 5/193, binary_coverage 52/193, full_trace_coverage 45/193, minimal_history_coverage 55/193, full_trace_coverage_state 56/193
+  lock: binary 0/1, full_trace 0/1, minimal_history 0/1, self_critique 1/1, binary_coverage 1/1, full_trace_coverage 1/1, minimal_history_coverage 1/1, full_trace_coverage_state 1/1
+  comp: 
+  mixed: binary 0/76, full_trace 0/76, minimal_history 0/76, self_critique 5/76, binary_coverage 44/76, full_trace_coverage 41/76, minimal_history_coverage 49/76, full_trace_coverage_state 62/76
+  repairs that returned the same plan every round: {'binary': 0, 'full_trace': 0, 'minimal_history': 0, 'self_critique': 259, 'binary_coverage': 173, 'full_trace_coverage': 183, 'minimal_history_coverage': 163, 'full_trace_coverage_state': 150}
+
+new rule violations introduced by a repair: {'full_trace_coverage': 1, 'full_trace_coverage_state': 4, 'minimal_history_coverage': 2, 'binary_coverage': 1, 'self_critique': 1}
+unusable outputs in repairs: 0
+initial: 816 API calls, $0.88
+repair: 3711 API calls, $2.95
+total $3.83

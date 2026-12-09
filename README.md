@@ -1,6 +1,6 @@
 # plan-monitor-fixer — Agentic Tool-Use Plan Monitor and Fixer
 
-CS846 Fall 2026 project (Fadi Zaqout, Mohammed Zakout, Mazen El Sedfy).
+CS846 Fall 2026 project (Fadi Zaqout, Mohammad Zakout, Mazen El Sedfy).
 The Python package is `planfix` (`src/planfix`).
 Design, schedule and roles: [project.md](project.md).
 
